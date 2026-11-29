@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react";
 import "@/App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Analytics } from "@vercel/analytics/react";
 import { Toaster } from "./components/ui/sonner";
 import { SmoothScroll } from "./components/SmoothScroll";
 import { Nav } from "./components/Nav";
@@ -52,6 +53,7 @@ function App() {
   </Routes>
 </Suspense>
       <Toaster position="top-center" />
+      <Analytics />
     </BrowserRouter>
   );
 }
