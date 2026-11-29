@@ -5,7 +5,6 @@ G = "https://static.prod-images.emergentagent.com/jobs/1fda9af5-46c1-4bb0-bbb3-7
 # id -> (popular name, short care summary, rare, variegated)
 META = {
     "m-deliciosa": ("Costela-de-Adão", "Fácil de cuidar: luz clara sem sol forte e rega quando o topo do substrato secar.", False, False),
-    "m-adansonii": ("Monstera Furada, Janela-de-Adão", "Pendente e rápida. Gosta de umidade e luz indireta; ótima em vasos suspensos.", False, False),
     "m-thai": ("Costela-de-Adão Variegata", "Variegada estável: precisa de bastante luz filtrada e substrato bem aerado.", True, True),
     "m-vaso": ("Costela-de-Adão", "Já formada e pronta para presentear. Luz difusa e rega semanal.", False, False),
     "m-albo": ("Costela-de-Adão Albo", "As partes brancas são sensíveis: muita luz indireta, nunca sol forte.", True, True),
@@ -55,7 +54,23 @@ NEW = [
      "Meia-sombra a luz indireta", "Quando o topo do substrato secar", "3edb7208457cbc67b0ed44e945501ccb09d455840cd6dd42f8a9edbee21e3f5b", False, False, True),
     ("agl-silver", "outras", "Aglaonema Silver Bay", "Prateada", "Nova-vida Prata", "Folhas largas verdes com centro prateado. Tolera pouca luz e é super resistente.",
      "Meia-sombra, tolera pouca luz", "Rega moderada, deixe secar entre regas", "6f38759bb39858c3a422c99fd2cc99a3ea22a845e7b58bd54197bf9963afcc74", False, False, True),
+    ("o-jiboia", "outras", "Jiboia", "Pendente", "Jiboia-dourada, Hera-do-diabo", "Folhas de coração verdes mescladas de amarelo. Crescimento rápido e super resistente.",
+     "Meia-sombra a luz indireta, tolera pouca luz", "Quando o topo do substrato secar", "504d5bb655366531b763e13e90ef6d158a9654fd657148305c1d34920376b130", False, False, True),
+    ("o-jiboia-marble", "outras", "Jiboia Marble Queen", "Variegada", "Jiboia Rainha de Mármore", "Folhas marmorizadas de branco e verde. Linda pendente ou em tutor.",
+     "Luz indireta clara (mais luz = mais branco)", "Quando o topo secar, sem encharcar", "cb5a4eb6c0c8637b82ca2d3686f142a083ead5174dddabc056e99ff551812c27", False, True, True),
+    ("o-jiboia-neon", "outras", "Jiboia Neon", "Verde-limão", "Jiboia Neon", "Folhas verde-limão vibrantes. Quanto mais luz suave, mais neon ficam.",
+     "Luz indireta clara", "Quando o topo do substrato secar", "24214648ef8aa2177c5fd67dbc6397d550e473db213d74dbc7bc8912e2fe575f", False, False, True),
+    ("o-samambaia", "outras", "Samambaia Americana", "Clássica", "Samambaia-espada, Paulistinha", "Fronde cheia e arqueada de verde vivo. Adora umidade e luz suave.",
+     "Meia-sombra, luz indireta suave", "Substrato sempre úmido + umidade alta", "91cdae8a264ca3f053dc941f2a297a9e14881b1acbf31e0251ee5a826878a2f3", False, False, True),
+    ("o-samambaia-azul", "outras", "Samambaia Azul", "Azulada", "Blue Star Fern, Phlebodium", "Frondes onduladas de tom azul-esverdeado e rizomas felpudos. Mais fácil que a maioria das samambaias.",
+     "Luz indireta clara a meia-sombra", "Deixe o topo secar levemente entre regas", "5ae73bd6830b5679ef0fcd41d0a96ce7281568242107dbdaf5ec8761a8e9bc02", False, False, True),
+    ("o-samambaia-metro", "outras", "Samambaia Metro", "Compacta", "Samambaia-renda", "Frondes delicadas e rendadas, porte compacto. Perfeita para banheiros iluminados.",
+     "Meia-sombra luminosa", "Substrato sempre úmido, nunca secar de todo", "fa0fe506717d64597fb857b31a22ec720ae6289be2cb70f8ca37698ccb8feff3", False, False, True),
+    ("co-illustris", "alocasias", "Colocasia Illustris", "Folhas negras", "Taro Imperial, Orelha-de-elefante-negra", "Folhas aveludadas quase pretas com nervuras verdes. Ama calor, luz e muita água.",
+     "Sol da manhã ou meia-sombra", "Solo sempre úmido, gosta de muita água", "174561a6be986018735f38c2d23c43b9f4744922f4c84f96dcc83fa70225cd0d", False, False, True),
 ]
+
+REMOVED = {"m-adansonii"}
 
 # more natural-looking photos for previously generated images
 IMG_OVERRIDES = {
@@ -85,6 +100,13 @@ NEW_TIPS = {
     "cal-carolyn": "Quanto mais calor e umidade, mais vibrante fica. Protege do vento frio e do sol direto do meio-dia.",
     "agl-red": "Ótima para quem é iniciante: tolera esquecimentos e pouca luz. Para as cores ficarem intensas, dê luz indireta clara.",
     "agl-silver": "Super resistente e tolera cantos com pouca luz. Deixe o substrato secar um pouco entre as regas para não apodrecer a raiz.",
+    "o-jiboia": "Praticamente indestrutível e de crescimento rápido. Fica linda pendente ou subindo em tutor de musgo. Pode enraizar na água.",
+    "o-jiboia-marble": "Para manter o branco, dê bastante luz indireta; com pouca luz volta a ficar mais verde. Belisque as pontas para encorpar.",
+    "o-jiboia-neon": "As folhas novas são as mais neon. Luz clara indireta realça a cor; sol direto queima. Deixe secar um pouco entre as regas.",
+    "o-samambaia": "O segredo é umidade: borrife as frondes, use pratinho com pedras e água ou deixe num banheiro iluminado. Nunca deixe secar por completo.",
+    "o-samambaia-azul": "Phlebodium perdoa esquecimentos e aceita mais luz. Os rizomas azulados rastejam pela superfície — não os enterre. Use substrato bem aerado.",
+    "o-samambaia-metro": "Gosta de ar úmido e luz suave. Mantenha o substrato sempre úmido e longe de ar-condicionado e vento seco.",
+    "co-illustris": "Quanto mais luz suave, mais escura e aveludada fica a folha. Adora água e calor; no inverno pode descansar e rebrota na primavera.",
 }
 
 

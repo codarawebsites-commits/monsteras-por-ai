@@ -35,7 +35,7 @@ export const CareDialog = ({ plant, onClose }) => {
                 <Row testid="care-water" icon={Droplets} label="Rega" text={plant.water ?? plant.care} />
                 <Row testid="care-tips" icon={Leaf} label="Dica da casa" text={plant.tips} />
               </div>
-              <a data-testid="care-order-btn" href={waLink(plant.name, sold)} target="_blank" rel="noreferrer"
+              <a data-testid="care-order-btn" href={waLink(plant.name, sold, plant.rare)} target="_blank" rel="noreferrer"
                 className="mt-6 flex items-center justify-center gap-2 h-12 rounded-full bg-vivo text-white text-sm font-semibold hover:bg-forest transition-colors duration-300">
                 <WhatsIcon className="w-4 h-4" /> {sold ? "Avisar quando chegar" : "Quero essa!"}
               </a>

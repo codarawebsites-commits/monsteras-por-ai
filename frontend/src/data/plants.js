@@ -11,9 +11,11 @@ export const STORE = {
   city: "Goiatuba · Goiás",
 };
 
-export const waLink = (plant, sold = false) => {
+export const waLink = (plant, sold = false, rare = false) => {
   const msg = plant && sold
     ? `Olá, Monsteras por aí! Vi que a muda de ${plant} está esgotada. Podem me avisar quando chegar?`
+    : rare
+    ? "Olá, Monsteras por aí! Quero encomendar uma muda de uma planta rara, qual me recomendaria, alguma que tenha no ateliê?"
     : plant
     ? `Olá, Monsteras por aí! Quero encomendar uma muda de ${plant}. Está disponível?`
     : "Olá, Monsteras por aí! Quero conhecer as mudas disponíveis.";
@@ -41,7 +43,6 @@ export const CATEGORIES = [
 
 export const PLANTS = [
   { id: "m-deliciosa", cat: "monsteras", name: "Monstera Deliciosa", tag: "Clássico", light: "Luz difusa", care: "Rega moderada", img: u("1525498128493-380d1990a112") },
-  { id: "m-adansonii", cat: "monsteras", name: "Monstera Adansonii", tag: "Pendente", light: "Meia-sombra", care: "Gosta de umidade", img: u("1493673272479-a20888bcee10") },
   { id: "m-thai", cat: "monsteras", name: "Monstera Thai Constellation", tag: "Rara", light: "Luz filtrada", care: "Substrato aerado", img: u("1636525653613-2a3a05c00759") },
   { id: "m-vaso", cat: "monsteras", name: "Monstera Deliciosa em vaso", tag: "Pronta p/ presente", light: "Luz difusa", care: "Rega semanal", img: u("1614594975525-e45190c55d0b") },
   { id: "a-clarinervium", cat: "anthurios", name: "Anthurium Clarinervium", tag: "Veludo", light: "Luz suave", care: "Substrato drenável", img: u("1603436326446-74e2d65f3168") },
@@ -58,4 +59,4 @@ export const PLANTS = [
   { id: "o-mix", cat: "outras", name: "Mix de folhagens", tag: "Sob consulta", light: "Variada", care: "Orientamos você", img: u("1599396929409-04afdd5e2a21") },
 ];
 
-export const MARQUEE = ["Monstera Deliciosa", "Anthurium Clarinervium", "Philodendron Melanochrysum", "Begônia Maculata", "Alocasia", "Calathea", "Thai Constellation", "Adansonii"];
+export const MARQUEE = ["Monstera Deliciosa", "Anthurium Clarinervium", "Philodendron Melanochrysum", "Begônia Maculata", "Alocasia", "Calathea", "Thai Constellation", "Jiboia", "Samambaia"];

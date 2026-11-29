@@ -13,7 +13,6 @@ TIPS = {
 
 RAW = [
     ("m-deliciosa", "monsteras", "Monstera Deliciosa", "Clássico", "Luz difusa abundante, sem sol direto forte", "1 a 2x por semana, sem encharcar", "1525498128493-380d1990a112"),
-    ("m-adansonii", "monsteras", "Monstera Adansonii", "Pendente", "Meia-sombra luminosa", "2x por semana no calor", "1493673272479-a20888bcee10"),
     ("m-thai", "monsteras", "Monstera Thai Constellation", "Rara", "Luz filtrada intensa", "Quando o topo do substrato secar", "1640039986048-885b4234b749"),
     ("m-vaso", "monsteras", "Monstera Deliciosa em vaso", "Pronta p/ presente", "Luz difusa", "1x por semana", "1614594975525-e45190c55d0b"),
     ("a-clarinervium", "anthurios", "Anthurium Clarinervium", "Veludo", "Luz suave e indireta", "Substrato levemente úmido, nunca encharcado", "1603436326446-74e2d65f3168"),

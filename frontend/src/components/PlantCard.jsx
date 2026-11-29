@@ -33,7 +33,7 @@ export const PlantCard = ({ p, i, onCare }) => {
           <span className="flex items-center gap-1.5"><Droplets className="w-4 h-4 text-vivo" />{p.water ?? p.care}</span>
         </div>
         <div className="mt-auto pt-4 flex items-center gap-2">
-          <a data-testid={`order-btn-${p.id}`} href={waLink(p.name, sold)} target="_blank" rel="noreferrer"
+          <a data-testid={`order-btn-${p.id}`} href={waLink(p.name, sold, p.rare)} target="_blank" rel="noreferrer"
             className={`flex-1 flex items-center justify-center gap-2 h-11 rounded-full text-white text-sm font-semibold transition-colors duration-300 ${sold ? "bg-brown hover:bg-forest" : "bg-vivo hover:bg-forest"}`}>
             <WhatsIcon className="w-4 h-4" /> {sold ? "Avisar quando chegar" : "Quero essa!"}
           </a>

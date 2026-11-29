@@ -8,7 +8,7 @@ from dotenv import load_dotenv  # noqa: E402
 
 load_dotenv("/app/backend/.env")
 from motor.motor_asyncio import AsyncIOMotorClient  # noqa: E402
-from seed_extra import SEED  # noqa: E402
+from seed_extra import SEED, REMOVED  # noqa: E402
 
 FIELDS = ("popular", "summary", "rare", "variegated", "novidade", "img", "name", "order", "tag", "tips", "light", "water")
 
@@ -21,6 +21,8 @@ async def main():
             await db.plants.insert_one(dict(p))
         else:
             await db.plants.update_one({"id": p["id"]}, {"$set": {k: p[k] for k in FIELDS}})
+    for rid in REMOVED:
+        await db.plants.update_one({"id": rid}, {"$set": {"deleted": True}})
     print(await db.plants.count_documents({"deleted": {"$ne": True}}))
 
 
