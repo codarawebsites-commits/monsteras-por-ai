@@ -1,0 +1,103 @@
+import { useRef } from "react";
+import { motion, useScroll, useTransform, useMotionValue, useSpring } from "framer-motion";
+import { ArrowDownRight } from "lucide-react";
+import { WhatsIcon, InstaIcon } from "./Icons";
+import { LeafMark } from "./Logo";
+import { IMG, STORE, waLink } from "../data/plants";
+
+const ease = [0.22, 1, 0.36, 1];
+const lines = [
+  [<>Folhas que</>, ""],
+  [<>mudam a sua</>, "pl-[8vw]"],
+  [<em className="italic text-vivo font-light">casa inteira.</em>, ""],
+];
+
+const Line = ({ children, i, className }) => (
+  <span className={`block overflow-hidden pb-[0.08em] ${className}`}>
+    <motion.span className="block" initial={{ y: "110%", rotate: 3 }} animate={{ y: "0%", rotate: 0 }}
+      transition={{ duration: 1.2, delay: 0.35 + i * 0.14, ease }}>
+      {children}
+    </motion.span>
+  </span>
+);
+
+const Badge = () => (
+  <div className="absolute -left-10 bottom-10 w-32 h-32 sm:w-36 sm:h-36 z-20">
+    <svg viewBox="0 0 100 100" className="w-full h-full animate-spin-slow">
+      <defs><path id="circ" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0" /></defs>
+      <circle cx="50" cy="50" r="49" fill="#84cc16" />
+      <text fontSize="9.2" letterSpacing="2.4" fill="#064e3b" fontFamily="Bricolage Grotesque" fontWeight="700">
+        <textPath href="#circ">MUDAS SOB ENCOMENDA • GOIATUBA GO •</textPath>
+      </text>
+    </svg>
+    <div className="absolute inset-0 grid place-items-center"><LeafMark className="w-10 h-10" leaf="#064e3b" cut="#84cc16" /></div>
+  </div>
+);
+
+export const Hero = () => {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const imgY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
+  const textY = useTransform(scrollYProgress, [0, 1], ["0%", "-25%"]);
+  const mx = useMotionValue(0), my = useMotionValue(0);
+  const rx = useSpring(useTransform(my, [-0.5, 0.5], [7, -7]), { stiffness: 120, damping: 18 });
+  const ry = useSpring(useTransform(mx, [-0.5, 0.5], [-9, 9]), { stiffness: 120, damping: 18 });
+  const onMove = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    mx.set((e.clientX - r.left) / r.width - 0.5);
+    my.set((e.clientY - r.top) / r.height - 0.5);
+  };
+
+  return (
+    <section id="topo" ref={ref} data-testid="hero-section" className="relative min-h-[100svh] overflow-hidden bg-paper pt-28 sm:pt-32">
+      <div className="absolute inset-0 grain pointer-events-none" />
+      <div className="absolute -top-40 -right-40 w-[42rem] h-[42rem] rounded-full bg-mint blur-3xl opacity-80" />
+      <div className="relative mx-auto max-w-[1400px] px-5 sm:px-8 grid lg:grid-cols-12 gap-10 lg:gap-6 items-center">
+        <motion.div style={{ y: textY }} className="lg:col-span-7 relative z-10">
+          <motion.p initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2, duration: 0.8, ease }}
+            className="font-mono text-xs uppercase tracking-[0.3em] text-emerald-700 flex items-center gap-3 mb-6">
+            <span className="w-10 h-px bg-vivo" /> Ateliê de folhagens · {STORE.city}
+          </motion.p>
+          <h1 data-testid="hero-title" className="font-display text-forest text-[13vw] sm:text-7xl lg:text-[7.4rem] leading-[0.9] tracking-[-0.035em]">
+            {lines.map(([c, cls], i) => <Line key={i} i={i} className={cls}>{c}</Line>)}
+          </h1>
+          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.95, duration: 0.9, ease }}
+            className="mt-8 max-w-md text-base sm:text-lg text-forest/75 leading-relaxed">
+            Monsteras, Anthurios, Philodendros, Begônias e folhagens raras. Mudas selecionadas uma a uma — encomende direto pelo WhatsApp.
+          </motion.p>
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.1, duration: 0.9, ease }}
+            className="mt-10 flex flex-wrap gap-3">
+            <a data-testid="hero-whatsapp-btn" href={waLink()} target="_blank" rel="noreferrer"
+              className="group inline-flex items-center gap-3 rounded-full bg-vivo text-white h-14 pl-5 pr-7 font-semibold shadow-[0_18px_40px_-14px_rgba(22,163,74,0.7)] hover:bg-forest transition-colors duration-300">
+              <span className="grid place-items-center w-9 h-9 rounded-full bg-white/15 transition-transform duration-500 group-hover:rotate-[360deg]"><WhatsIcon /></span>
+              Encomendar pelo WhatsApp
+            </a>
+            <a data-testid="hero-instagram-btn" href={STORE.instagramUrl} target="_blank" rel="noreferrer"
+              className="inline-flex items-center gap-3 rounded-full border border-forest/20 text-forest h-14 px-6 font-semibold hover:bg-forest hover:text-white transition-colors duration-300">
+              <InstaIcon /> {STORE.instagram}
+            </a>
+          </motion.div>
+        </motion.div>
+
+        <div className="lg:col-span-5 relative [perspective:1200px]" onMouseMove={onMove} onMouseLeave={() => { mx.set(0); my.set(0); }}>
+          <motion.div initial={{ clipPath: "inset(100% 0% 0% 0% round 999px 999px 32px 32px)" }}
+            animate={{ clipPath: "inset(0% 0% 0% 0% round 999px 999px 32px 32px)" }}
+            transition={{ duration: 1.5, delay: 0.5, ease }} style={{ rotateX: rx, rotateY: ry }}
+            className="relative mx-auto w-[82%] sm:w-[70%] lg:w-full aspect-[3/4] overflow-hidden bg-forest shadow-[0_40px_80px_-30px_rgba(6,78,59,0.55)]">
+            <motion.img style={{ y: imgY, scale: 1.18 }} src={IMG.canopy} alt="Folhas de Monstera" className="w-full h-full object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#064e3b]/70 via-transparent to-transparent" />
+            <div className="absolute bottom-6 right-6 left-6 top-6 flex flex-col items-end justify-between text-white">
+              <span className="font-mono text-[11px] tracking-widest uppercase opacity-90 self-start">N° 001</span>
+              <span className="font-display italic text-2xl text-right">Monstera<br />Deliciosa</span>
+            </div>
+          </motion.div>
+          <Badge />
+        </div>
+      </div>
+      <button data-testid="hero-scroll-btn" onClick={() => window.__lenis?.scrollTo("#banners", { offset: -70 })}
+        className="relative mx-auto max-w-[1400px] px-5 sm:px-8 mt-12 pb-10 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.3em] text-forest/70 hover:text-vivo transition-colors">
+        <ArrowDownRight className="w-4 h-4 animate-bounce" /> Role para explorar
+      </button>
+    </section>
+  );
+};

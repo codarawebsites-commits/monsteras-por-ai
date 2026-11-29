@@ -1,0 +1,282 @@
+{
+  "project_name": "Monsteras por aí",
+  "store_details": {
+    "name": "Monsteras por aí",
+    "whatsapp_number": "5564992998746",
+    "whatsapp_display": "(64) 99299-8746",
+    "instagram_handle": "@monsterasporao",
+    "instagram_url": "https://instagram.com/monsterasporao",
+    "location": "Goiatuba - Goiás, Brasil",
+    "business_model": "Venda sob encomenda de mudas e folhagens selecionadas via WhatsApp. Sem checkout direto no site - clique leva para conversa direta no WhatsApp com mensagem pré-preenchida com nome da planta."
+  },
+  "design_philosophy": {
+    "archetype": "Organic Botanical Haute Elegance meets Modern Brazilian Plant Atelier",
+    "theme": "Light theme centered on lush vibrant foliage greens, airy mint/pistachio tints, ivory paper backgrounds and deep forest contrast",
+    "fonts": {
+      "heading_font": "Playfair Display, Cormorant Garamond, serif",
+      "body_font": "Plus Jakarta Sans, Inter, sans-serif",
+      "accent_font": "JetBrains Mono, monospace"
+    },
+    "color_palette": {
+      "verde_vivo": "#16a34a",
+      "verde_esmeralda": "#059669",
+      "verde_musgo_profundo": "#064e3b",
+      "verde_claro_bg": "#ecfdf5",
+      "verde_folha_suave": "#d1fae5",
+      "verde_lima_acento": "#84cc16",
+      "fundo_papel_marfim": "#fbfcf8",
+      "branco_puro": "#ffffff",
+      "cinza_grafite": "#1c2e24",
+      "whatsapp_green": "#25D366"
+    }
+  },
+  "image_assets": {
+    "hero_banner": {
+      "url": "https://images.unsplash.com/photo-1525498128493-380d1990a112?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzh8MHwxfHNlYXJjaHwxfHxtb25zdGVyYSUyMGRlbGljaW9zYSUyMGxlYWZ8ZW58MHx8fHwxNzk1OTE5MzAyfDA&ixlib=rb-4.1.0&q=85",
+      "description": "Lush Monstera Deliciosa leaves on clean botanical backdrop"
+    },
+    "hero_secondary_banner": {
+      "url": "https://images.unsplash.com/photo-1636525653613-2a3a05c00759?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzh8MHwxfHNlYXJjaHwyfHxtb25zdGVyYSUyMGRlbGljaW9zYSUyMGxlYWZ8ZW58MHx8fHwxNzk1OTE5MzAyfDA&ixlib=rb-4.1.0&q=85",
+      "description": "Dense tropical canopy of vibrant fenestrated monstera foliage"
+    },
+    "categories": {
+      "monsteras": {
+        "title": "Monsteras",
+        "description": "Rainhas das fenestrações, do porte imponente às variedades mais raras",
+        "image": "https://images.unsplash.com/photo-1525498128493-380d1990a112?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzh8MHwxfHNlYXJjaHwxfHxtb25zdGVyYSUyMGRlbGljaW9zYSUyMGxlYWZ8ZW58MHx8fHwxNzk1OTE5MzAyfDA&ixlib=rb-4.1.0&q=85"
+      },
+      "anthurios": {
+        "title": "Anthurios de Folhagem",
+        "description": "Texturas aveludadas, nervuras prateadas e exuberância escultural",
+        "image": "https://images.unsplash.com/photo-1603436326446-74e2d65f3168?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTN8MHwxfHNlYXJjaHwxfHxhbnRodXJpdW0lMjBjbGFyaW5lcnZpdW0lMjBwbGFudHxlbnwwfHx8fDE3OTU5MTkzMDJ8MA&ixlib=rb-4.1.0&q=85"
+      },
+      "philodendros": {
+        "title": "Philodendros",
+        "description": "Folhas largas, formatos dramáticos e crescimento vigoroso",
+        "image": "https://images.unsplash.com/photo-1604866830513-d54766457f45?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODl8MHwxfHNlYXJjaHwxfHxwaGlsb2RlbmRyb24lMjBmb2xpYWdlJTIwcGxhbnR8ZW58MHx8fHwxNzk1OTE5MzAyfDA&ixlib=rb-4.1.0&q=85"
+      },
+      "begonias": {
+        "title": "Begônias Maculata & Rex",
+        "description": "Pintas prateadas, versos avermelhados e padrões hipnotizantes",
+        "image": "https://images.unsplash.com/photo-1715887643348-4d8f945cb0e3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTN8MHwxfHNlYXJjaHwyfHxhbnRodXJpdW0lMjBjbGFyaW5lcnZpdW0lMjBwbGFudHxlbnwwfHx8fDE3OTU5MTkzMDJ8MA&ixlib=rb-4.1.0&q=85"
+      },
+      "outras_folhagens": {
+        "title": "Outras Folhagens Especiais",
+        "description": "Alocasias, Calatheas, Syngoniums e preciosidades botânicas",
+        "image": "https://images.unsplash.com/photo-1530049478161-0780526964f4?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzh8MHwxfHNlYXJjaHw0fHxtb25zdGVyYSUyMGRlbGljaW9zYSUyMGxlYWZ8ZW58MHx8fHwxNzk1OTE5MzAyfDA&ixlib=rb-4.1.0&q=85"
+      }
+    },
+    "catalog_products": [
+      {
+        "id": "m-deliciosa",
+        "name": "Monstera Deliciosa (Costela-de-Adão)",
+        "category": "Monsteras",
+        "rarity": "Clássico Essencial",
+        "light": "Luz difusa abundante",
+        "care": "Rega moderada e suporte tutor",
+        "image": "https://images.unsplash.com/photo-1525498128493-380d1990a112?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzh8MHwxfHNlYXJjaHwxfHxtb25zdGVyYSUyMGRlbGljaW9zYSUyMGxlYWZ8ZW58MHx8fHwxNzk1OTE5MzAyfDA&ixlib=rb-4.1.0&q=85",
+        "description": "Mudas vigorosas já iniciando fenestração, perfeitas para salas e varandas com luz indireta."
+      },
+      {
+        "id": "m-adansonii",
+        "name": "Monstera Adansonii (Monkey Mask)",
+        "category": "Monsteras",
+        "rarity": "Favorito Pendente",
+        "light": "Meia-sombra luminosa",
+        "care": "Gosta de umidade ambiente alta",
+        "image": "https://images.unsplash.com/photo-1493673272479-a20888bcee10?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzh8MHwxfHNlYXJjaHwzfHxtb25zdGVyYSUyMGRlbGljaW9zYSUyMGxlYWZ8ZW58MHx8fHwxNzk1OTE5MzAyfDA&ixlib=rb-4.1.0&q=85",
+        "description": "Pendente exuberante com furos rendados por toda a lâmina foliar. Crescimento rápido e gracioso."
+      },
+      {
+        "id": "m-thai-constellation",
+        "name": "Monstera Deliciosa 'Thai Constellation'",
+        "category": "Monsteras",
+        "rarity": "Coleção Rara",
+        "light": "Luz filtrada intensa",
+        "care": "Substrato muito aerado com perlita e casca",
+        "image": "https://images.unsplash.com/photo-1636525653613-2a3a05c00759?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzh8MHwxfHNlYXJjaHwyfHxtb25zdGVyYSUyMGRlbGljaW9zYSUyMGxlYWZ8ZW58MHx8fHwxNzk1OTE5MzAyfDA&ixlib=rb-4.1.0&q=85",
+        "description": "Variegata estável salpicada de constelações em tom creme e amarelo manteiga. Uma verdadeira joia botânica."
+      },
+      {
+        "id": "ant-clarinervium",
+        "name": "Anthurium Clarinervium",
+        "category": "Anthurios",
+        "rarity": "Escultural de Veludo",
+        "light": "Luz suave filtrada",
+        "care": "Substrato epífito bem drenável",
+        "image": "https://images.unsplash.com/photo-1603436326446-74e2d65f3168?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTN8MHwxfHNlYXJjaHwxfHxhbnRodXJpdW0lMjBjbGFyaW5lcnZpdW0lMjBwbGFudHxlbnwwfHx8fDE3OTU5MTkzMDJ8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Folhas em formato de coração verde-escuro profundo com nervuras prateadas de textura aveludada impecável."
+      },
+      {
+        "id": "ant-crystallinum",
+        "name": "Anthurium Crystallinum",
+        "category": "Anthurios",
+        "rarity": "Jóia Tropical",
+        "light": "Sombra bem iluminada",
+        "care": "Borrifar folhas ou ambiente úmido",
+        "image": "https://images.unsplash.com/photo-1740499744834-2cd18184aacf?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTN8MHwxfHNlYXJjaHwzfHxhbnRodXJpdW0lMjBjbGFyaW5lcnZpdW0lMjBwbGFudHxlbnwwfHx8fDE3OTU5MTkzMDJ8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Nervuras cristalinas que reluzem na luz, com folhas jovens avermelhadas que amadurecem para o verde floresta."
+      },
+      {
+        "id": "philo-gloriosum",
+        "name": "Philodendron Gloriosum",
+        "category": "Philodendros",
+        "rarity": "Rasteiro Aveludado",
+        "light": "Meia-sombra",
+        "care": "Vaso retangular para rizoma rasteiro",
+        "image": "https://images.unsplash.com/photo-1604866830513-d54766457f45?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODl8MHwxfHNlYXJjaHwxfHxwaGlsb2RlbmRyb24lMjBmb2xpYWdlJTIwcGxhbnR8ZW58MHx8fHwxNzk1OTE5MzAyfDA&ixlib=rb-4.1.0&q=85",
+        "description": "Crescimento rizomatoso com lâminas gigantes, margem rosa e nervura branca proeminente."
+      },
+      {
+        "id": "philo-verrucosum",
+        "name": "Philodendron Verrucosum",
+        "category": "Philodendros",
+        "rarity": "Cobiçado por Colecionadores",
+        "light": "Luz filtrada sem sol direto",
+        "care": "Tutor de musgo esfagno úmido",
+        "image": "https://images.unsplash.com/photo-1551999158-75d41e4860a5?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODl8MHwxfHNlYXJjaHwyfHxwaGlsb2RlbmRyb24lMjBmb2xpYWdlJTIwcGxhbnR8ZW58MHx8fHwxNzk1OTE5MzAyfDA&ixlib=rb-4.1.0&q=85",
+        "description": "Pecíolos aveludados com cerdas fúcsia e verso foliar em tom vinho espetacular."
+      },
+      {
+        "id": "beg-maculata",
+        "name": "Begônia Maculata Wightii",
+        "category": "Begônias",
+        "rarity": "Ícone de Design de Interiores",
+        "light": "Luz indireta abundante",
+        "care": "Água quando o solo estiver seco no topo",
+        "image": "https://images.unsplash.com/photo-1715887643348-4d8f945cb0e3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTN8MHwxfHNlYXJjaHwyfHxhbnRodXJpdW0lMjBjbGFyaW5lcnZpdW0lMjBwbGFudHxlbnwwfHx8fDE3OTU5MTkzMDJ8MA&ixlib=rb-4.1.0&q=85",
+        "description": "A famosa 'begônia polca dot' com asas de anjo, pintas prateadas e dorso carmim vibrante."
+      },
+      {
+        "id": "alocasia-zebrina",
+        "name": "Alocasia Zebrina & Especiais",
+        "category": "Outras folhagens",
+        "rarity": "Destaque Visual",
+        "light": "Muita claridade filtrada",
+        "care": "Substrato drenável e umidade média",
+        "image": "https://images.unsplash.com/photo-1530049478161-0780526964f4?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzh8MHwxfHNlYXJjaHw0fHxtb25zdGVyYSUyMGRlbGljaW9zYSUyMGxlYWZ8ZW58MHx8fHwxNzk1OTE5MzAyfDA&ixlib=rb-4.1.0&q=85",
+        "description": "Hastes rajadas em preto e bege como zebra, folhas em seta brilhantes e presença inconfundível."
+      }
+    ]
+  },
+  "sections_breakdown": [
+    {
+      "section_id": "top-bar-and-nav",
+      "type": "Navbar",
+      "features": [
+        "Brand Logo: 'Monsteras por aí' in rich serif typography with green leaf badge",
+        "Location tag: 'Goiatuba - Goiás' with pinpoint badge",
+        "Nav Links: Início, Coleções, Espécies, Como Encomendar, Sobre Nós",
+        "Action Buttons: WhatsApp direto e Instagram @monsterasporao com ícone",
+        "Sticky Glassmorphism: bg-white/85 backdrop-blur-md border-b border-emerald-100 z-50",
+        "data-testid: 'main-navigation-bar', 'whatsapp-nav-button', 'instagram-nav-button'"
+      ]
+    },
+    {
+      "section_id": "kinetic-hero",
+      "type": "Hero Section",
+      "features": [
+        "Masked line-by-line reveal animation using framer-motion",
+        "Key headline: 'Folhagens esculturais que transformam qualquer espaço em refúgio vivo.'",
+        "Subheadline emphasizing: 'Mudas e exemplares selecionados de Monsteras, Anthurios, Philodendros e Begônias cultivados com carinho em Goiatuba, Goiás.'",
+        "CTAs: 'Falar no WhatsApp' (verde vivo pulsante) and 'Ver Catálogo de Mudas' (outline verde floresta)",
+        "Organic badges: 'Cultivo Saudável', 'Envio Cuidadoso', 'Atendimento Humanizado'",
+        "High-contrast photographic hero banner with soft floating foliage cards",
+        "data-testid: 'hero-section', 'hero-whatsapp-cta', 'hero-catalog-cta'"
+      ]
+    },
+    {
+      "section_id": "editorial-marquee",
+      "type": "Ticker Ribbon",
+      "features": [
+        "Infinite smooth slow drift with plant species & botanical badges",
+        "Items: Monstera Deliciosa • Anthurium Clarinervium • Philodendron Gloriosum • Begônia Maculata • Mudas Enraizadas • Cultivado em Goiatuba - GO • Encomendas via WhatsApp (64) 99299-8746 • Folhas selecionadas uma a uma",
+        "Style: Pale sage background (#ecfdf5), deep forest green text, delicate botanical dots",
+        "data-testid: 'botanical-marquee-ribbon'"
+      ]
+    },
+    {
+      "section_id": "bento-highlights",
+      "type": "Bento Grid Showcase",
+      "features": [
+        "Asymmetrical Tetris Bento layout (col-span-8, col-span-4, tall highlights)",
+        "Highlight 1: 'O Fascínio das Folhagens Tropicais' with large high-res leaf visual",
+        "Highlight 2: 'Sem Intermediários - De Goiatuba para o seu lar' (local pride badge)",
+        "Highlight 3: 'Como funciona a precificação: Valores justos sob consulta pelo WhatsApp de acordo com o tamanho e maturação da muda'",
+        "Highlight 4: 'Acompanhamento do cultivo e dicas de cuidados personalizadas'",
+        "data-testid: 'bento-highlights-section'"
+      ]
+    },
+    {
+      "section_id": "category-filter-catalog",
+      "type": "Category Tabs & Product Grid",
+      "features": [
+        "Tabs: Todas as Folhagens, Monsteras, Anthurios, Philodendros, Begônias, Outras folhagens",
+        "Search and filter by category with instantaneous responsive filtering",
+        "Product Card design: High quality plant photo, rarity badge, requirements pill (Luz, Rega), short botanical description",
+        "Price policy: 'Consulte valor e disponibilidade via WhatsApp'",
+        "WhatsApp Direct Order button on every card generating WhatsApp link with encoded text: 'Olá! Gostaria de consultar valores e encomendar uma muda de [Nome da Planta] vista no site Monsteras por aí.'",
+        "Modal de Detalhes da Planta com guia rápido de rega, substrato, iluminação e botão ampliado de WhatsApp",
+        "data-testid: 'category-filter-tabs', 'product-catalog-grid', 'product-card-[id]', 'product-whatsapp-order-[id]'"
+      ]
+    },
+    {
+      "section_id": "plant-banners-gallery",
+      "type": "Visual Banners",
+      "features": [
+        "Large immersive editorial banners showing foliage details and closeups",
+        "Card banners for 'Espaço Verde em Casa', 'Coleções Botânicas Raras', 'Guia de Aclimação'",
+        "Direct CTA: 'Siga no Instagram @monsterasporao' with live link and visual social card",
+        "data-testid: 'plant-banners-section', 'instagram-banner-cta'"
+      ]
+    },
+    {
+      "section_id": "how-to-order-steps",
+      "type": "Interactive Guide",
+      "features": [
+        "Step 1: 'Escolha suas folhagens favoritas no catálogo'",
+        "Step 2: 'Clique em Encomendar Muda pelo WhatsApp'",
+        "Step 3: 'Enviamos fotos reais e vídeos da muda disponível no dia'",
+        "Step 4: 'Combinamos a retirada em Goiatuba - GO ou a melhor forma de envio'",
+        "data-testid: 'how-to-order-section'"
+      ]
+    },
+    {
+      "section_id": "about-goiatuba",
+      "type": "Storytelling Section",
+      "features": [
+        "The story behind 'Monsteras por aí': paixão goiana por cultivar raridades foliares e espalhar verde pelas casas",
+        "Direct contact banner with WhatsApp (64) 99299-8746, Goiatuba - GO, e Instagram @monsterasporao",
+        "data-testid: 'about-store-section'"
+      ]
+    },
+    {
+      "section_id": "floating-whatsapp",
+      "type": "Floating Action Button",
+      "features": [
+        "Fixed bottom-right pulsating WhatsApp button with tooltip 'Fale com a gente no WhatsApp'",
+        "Badge displaying '(64) 99299-8746 - Online para encomendas'",
+        "Quick popup or direct click opening wa.me link",
+        "data-testid: 'floating-whatsapp-button'"
+      ]
+    },
+    {
+      "section_id": "footer",
+      "type": "Footer",
+      "features": [
+        "High contrast dark forest green container (#064e3b) with emerald accents",
+        "Location prominence: Goiatuba - Goiás • Brasil",
+        "Social links: Instagram @monsterasporao and WhatsApp (64) 99299-8746",
+        "Care advice disclaimer and hours of atendimento via WhatsApp",
+        "data-testid: 'footer-section'"
+      ]
+    }
+  ],
+  "technical_and_ux_rules": {
+    "react_language": "JavaScript (.js and .jsx files)",
+    "interactive_elements": "Include data-testid on every interactive element",
+    "whatsapp_helper": "Utility function creating pre-filled WhatsApp links with encodeURIComponent: `https://wa.me/5564992998746?text=${encodeURIComponent(text)}`",
+    "toast_notifications": "Sonner toast triggered on copy of WhatsApp number or Instagram link",
+    "transitions": "Use specific transition properties like `transition: transform 0.2s ease, opacity 0.2s ease` never `transition: all`"
+  }
+}
