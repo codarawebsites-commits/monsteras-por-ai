@@ -12,7 +12,7 @@ from pydantic import BaseModel, Field
 
 from auth import verify_password, create_access_token, make_current_admin, seed_admin
 from storage import put_object, get_object, init_storage, APP_NAME
-from seed_plants import SEED
+from seed_extra import SEED
 
 log = logging.getLogger("shop")
 Cat = Literal["monsteras", "anthurios", "philodendros", "alocasias", "begonias", "outras"]
@@ -22,6 +22,10 @@ class PlantIn(BaseModel):
     name: str = Field(min_length=2, max_length=80)
     cat: Cat
     tag: str = Field(default="", max_length=40)
+    popular: str = Field(default="", max_length=120)
+    summary: str = Field(default="", max_length=300)
+    rare: bool = False
+    variegated: bool = False
     light: str = Field(default="", max_length=120)
     water: str = Field(default="", max_length=120)
     tips: str = Field(default="", max_length=800)
@@ -33,6 +37,10 @@ class PlantPatch(BaseModel):
     name: Optional[str] = None
     cat: Optional[Cat] = None
     tag: Optional[str] = None
+    popular: Optional[str] = None
+    summary: Optional[str] = None
+    rare: Optional[bool] = None
+    variegated: Optional[bool] = None
     light: Optional[str] = None
     water: Optional[str] = None
     tips: Optional[str] = None

@@ -6,6 +6,8 @@ export const STORE = {
   whatsappDisplay: "(64) 99299-8746",
   instagram: "@monsterasporai",
   instagramUrl: "https://instagram.com/monsterasporai",
+  facebookUrl: "https://www.facebook.com/share/g/1QB7GW1DUG/?mibextid=wwXIfr",
+  pickup: "Retire em Goiatuba ou combine a entrega.",
   city: "Goiatuba · Goiás",
 };
 
@@ -32,6 +34,7 @@ export const CATEGORIES = [
   { id: "philodendros", label: "Philodendros", blurb: "Folhas largas, dramáticas e de crescimento vigoroso." },
   { id: "alocasias", label: "Alocasias & Colocasias", blurb: "Orelhas-de-elefante, taros e folhas gigantes e esculturais." },
   { id: "begonias", label: "Begônias", blurb: "Pintas, versos vinho e padrões hipnotizantes." },
+  { id: "variegadas", label: "Variegadas", blurb: "Folhas pintadas de branco, creme e rosa — as joias da coleção." },
   { id: "outras", label: "Outras folhagens", blurb: "Calatheas e outras preciosidades de folha." },
 ];
 

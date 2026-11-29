@@ -8,7 +8,7 @@ export const Reveal = ({ children, delay = 0, className = "", y = 40 }) => (
 );
 
 export const Eyebrow = ({ children, light }) => (
-  <p className={`font-mono text-xs uppercase tracking-[0.3em] flex items-center gap-3 ${light ? "text-lime" : "text-emerald-700"}`}>
-    <span className={`w-10 h-px ${light ? "bg-lime" : "bg-vivo"}`} /> {children}
+  <p className={`font-mono text-xs uppercase tracking-[0.3em] flex items-center gap-3 ${light ? "text-lime" : "text-brown"}`}>
+    <span className={`w-10 h-px ${light ? "bg-lime" : "bg-tan"}`} /> {children}
   </p>
 );

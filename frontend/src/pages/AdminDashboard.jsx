@@ -15,7 +15,7 @@ const Item = ({ p, onEdit, onToggle, onDelete }) => (
     <img src={imgSrc(p.img)} alt="" className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl object-cover bg-mint shrink-0" />
     <div className="min-w-0 flex-1">
       <p className="font-display text-forest text-base sm:text-lg leading-tight line-clamp-2">{p.name}</p>
-      <p className="text-xs text-forest/70">{catLabel(p.cat)}{p.tag ? ` · ${p.tag}` : ""}</p>
+      <p className="text-xs text-forest/70">{catLabel(p.cat)}{p.tag ? ` · ${p.tag}` : ""}{p.rare ? " · Rara" : ""}{p.variegated ? " · Variegada" : ""}</p>
     </div>
     <label className="hidden sm:flex items-center gap-2 text-xs text-forest/80">
       {p.available ? "Disponível" : "Esgotada"}

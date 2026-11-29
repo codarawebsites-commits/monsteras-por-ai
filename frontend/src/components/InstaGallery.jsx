@@ -14,7 +14,7 @@ export const InstaGallery = () => {
   if (!shown.length) return null;
 
   return (
-    <section id="instagram" data-testid="instagram-section" className="bg-paper py-24 sm:py-32">
+    <section id="instagram" data-testid="instagram-section" className="py-24 sm:py-32">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
         <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>

@@ -1,14 +1,36 @@
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 
-html, body { background: #fbfcf8; overflow-x: clip; }
+html, body { background: #faf6ef; overflow-x: clip; }
 ::selection { background: #84cc16; color: #064e3b; }
 
 .font-display { font-family: "Fraunces", serif; font-optical-sizing: auto; font-variation-settings: "SOFT" 100; }
 .font-body { font-family: "Bricolage Grotesque", sans-serif; }
 .font-mono { font-family: "JetBrains Mono", monospace; }
 
-.bg-paper { background-color: #fbfcf8; }
+.bg-paper { background-color: #faf6ef; }
+.bg-sand { background-color: #efe2cc; }
+.bg-sand\/60 { background-color: rgba(239, 226, 204, 0.6); }
+.bg-sand\/85 { background-color: rgba(239, 226, 204, 0.85); }
+.bg-tan { background-color: #c9a27a; }
+.bg-brown { background-color: #8b5e3c; }
+.bg-pink { background-color: #f9c6d6; }
+.text-brown { color: #7a4f2e; }
+.text-tan-dark { color: #b07d4f; }
+.border-tan\/40 { border-color: rgba(201, 162, 122, 0.4); }
+.border-tan\/50 { border-color: rgba(201, 162, 122, 0.5); }
+.border-tan\/60 { border-color: rgba(201, 162, 122, 0.6); }
+.hover\:bg-sand:hover { background-color: #efe2cc; }
+.hover\:bg-brown:hover { background-color: #8b5e3c; }
+
+.page-leaf-bg {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-position: center; background-size: cover; background-repeat: no-repeat;
+  opacity: 0.1; filter: saturate(1.1);
+}
+@media (min-width: 1024px) {
+  .page-leaf-bg { background-size: 70% auto; background-position: right -10% center; opacity: 0.12; }
+}
 .bg-forest { background-color: #064e3b; }
 .bg-vivo { background-color: #16a34a; }
 .bg-lime { background-color: #84cc16; }

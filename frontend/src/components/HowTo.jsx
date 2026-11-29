@@ -1,13 +1,13 @@
 import { Reveal, Eyebrow } from "./Reveal";
 
 const steps = [
-  ["01", "Escolha a muda", "Navegue pelo catálogo e toque em “Encomendar muda” na planta que você quer."],
+  ["01", "Escolha a muda", "Navegue pelo catálogo e toque em “Quero essa!” na planta que você quer."],
   ["02", "Fale no WhatsApp", "A mensagem já vai pronta. Confirmamos disponibilidade, tamanho e valor."],
-  ["03", "Receba e cuide", "Retire em Goiatuba ou combine a entrega. Sua muda vai com dicas de cuidado."],
+  ["03", "Receba e cuide", "Retire em Goiatuba ou combine a entrega. Sua muda vai com guia de cuidados."],
 ];
 
 export const HowTo = () => (
-  <section id="como-encomendar" data-testid="howto-section" className="bg-mint py-24 sm:py-32">
+  <section id="como-encomendar" data-testid="howto-section" className="bg-sand/85 backdrop-blur-[2px] py-24 sm:py-32">
     <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
       <Reveal>
         <Eyebrow>Como encomendar</Eyebrow>
@@ -18,8 +18,8 @@ export const HowTo = () => (
       <div className="mt-16 grid md:grid-cols-3 gap-4">
         {steps.map(([n, t, d], i) => (
           <Reveal key={n} delay={i * 0.12}>
-            <div data-testid={`howto-step-${n}`} className="group h-full rounded-[28px] bg-white p-8 border border-vivo/10 hover:-translate-y-2 transition-transform duration-500">
-              <span className="font-display italic text-7xl text-vivo/90 group-hover:text-lime transition-colors duration-500">{n}</span>
+            <div data-testid={`howto-step-${n}`} className="group h-full rounded-[28px] bg-white/90 p-8 border border-tan/40 hover:-translate-y-2 transition-transform duration-500">
+              <span className="font-display italic text-7xl text-brown group-hover:text-vivo transition-colors duration-500">{n}</span>
               <h3 className="font-display text-forest text-3xl mt-8">{t}</h3>
               <p className="text-forest/70 mt-3 leading-relaxed">{d}</p>
             </div>

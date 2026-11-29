@@ -21,6 +21,7 @@ Plant lovers in Goiatuba/GO; rare-plant collectors; store owner (admin).
 - 2026-11-29: Plants in MongoDB, care-guide dialog, sold-out badge + "Avisar quando chegar", admin /admin/login + /admin (CRUD, photo upload, availability switch), Instagram gallery section (hidden until token set), handle fixed to @monsterasporai, Melanochrysum rename
 - 2026-11-29: Added Monstera Albo Variegata, Anthurium Ellipticum, Philodendron Erubescens (AI-generated photos for the last two); Thai Constellation photo replaced (19 plants)
 - 2026-11-29: Removed (soft-delete) Philodendron Bipinnatifidum & Xanadu; new category "Alocasias & Colocasias" with Alocasia Macrorrhiza, Colocasia Esculenta, Colocasia Black Magic (AI photo), Alocasia Zebrina (AI photo), + moved Alocasia Amazonica/Frydek (21 plants)
+- 2026-11-29: Redesign: soft fixed Philodendron gloriosum leaf background, light-brown/sand accents, light info cards over plant photos; fields popular name + care summary + rare + variegated; "Variegadas" tab; buttons "Quero essa!" / "Encomendar mudas"; Facebook group link (nav, hero, bento, footer); pickup phrase in care guide/footer; 7 new plants (Shangri-la, Mojito, Pink China, Pink Princess, Adansonii Var., Syngonium Albo, Frydek Var.); more natural AI photos; admin form extended. Seed source = backend/seed_extra.py; preview DB sync via scripts/sync_plants.py (28 plants)
 
 ## Backlog
 - P0: Instagram token (INSTAGRAM_ACCESS_TOKEN, INSTAGRAM_USER_ID) from user

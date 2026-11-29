@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform, useMotionValue, useSpring } from "framer-motion";
 import { ArrowDownRight } from "lucide-react";
-import { WhatsIcon, InstaIcon } from "./Icons";
+import { WhatsIcon, InstaIcon, FacebookIcon } from "./Icons";
 import { LeafMark } from "./Logo";
 import { IMG, STORE, waLink } from "../data/plants";
 
@@ -25,12 +25,12 @@ const Badge = () => (
   <div className="absolute -left-10 bottom-10 w-32 h-32 sm:w-36 sm:h-36 z-20">
     <svg viewBox="0 0 100 100" className="w-full h-full animate-spin-slow">
       <defs><path id="circ" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0" /></defs>
-      <circle cx="50" cy="50" r="49" fill="#84cc16" />
-      <text fontSize="9.2" letterSpacing="2.4" fill="#064e3b" fontFamily="Bricolage Grotesque" fontWeight="700">
+      <circle cx="50" cy="50" r="49" fill="#d9b98f" />
+      <text fontSize="9.2" letterSpacing="2.4" fill="#4a2f1a" fontFamily="Bricolage Grotesque" fontWeight="700">
         <textPath href="#circ">MUDAS SOB ENCOMENDA • GOIATUBA GO •</textPath>
       </text>
     </svg>
-    <div className="absolute inset-0 grid place-items-center"><LeafMark className="w-10 h-10" leaf="#064e3b" cut="#84cc16" /></div>
+    <div className="absolute inset-0 grid place-items-center"><LeafMark className="w-10 h-10" leaf="#064e3b" cut="#d9b98f" /></div>
   </div>
 );
 
@@ -49,14 +49,15 @@ export const Hero = () => {
   };
 
   return (
-    <section id="topo" ref={ref} data-testid="hero-section" className="relative min-h-[100svh] overflow-hidden bg-paper pt-28 sm:pt-32">
+    <section id="topo" ref={ref} data-testid="hero-section" className="relative min-h-[100svh] overflow-hidden pt-28 sm:pt-32">
       <div className="absolute inset-0 grain pointer-events-none" />
-      <div className="absolute -top-40 -right-40 w-[42rem] h-[42rem] rounded-full bg-mint blur-3xl opacity-80" />
+      <div className="absolute -top-40 -right-40 w-[42rem] h-[42rem] rounded-full bg-mint blur-3xl opacity-70" />
+      <div className="absolute top-1/2 -left-48 w-[30rem] h-[30rem] rounded-full bg-sand blur-3xl opacity-70" />
       <div className="relative mx-auto max-w-[1400px] px-5 sm:px-8 grid lg:grid-cols-12 gap-10 lg:gap-6 items-center">
         <motion.div style={{ y: textY }} className="lg:col-span-7 relative z-10">
           <motion.p initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2, duration: 0.8, ease }}
-            className="font-mono text-xs uppercase tracking-[0.3em] text-emerald-700 flex items-center gap-3 mb-6">
-            <span className="w-10 h-px bg-vivo" /> Ateliê de folhagens · {STORE.city}
+            className="font-mono text-xs uppercase tracking-[0.3em] text-brown flex items-center gap-3 mb-6">
+            <span className="w-10 h-px bg-tan" /> Ateliê de folhagens · {STORE.city}
           </motion.p>
           <h1 data-testid="hero-title" className="font-display text-forest text-[13vw] sm:text-7xl lg:text-[7.4rem] leading-[0.9] tracking-[-0.035em]">
             {lines.map(([c, cls], i) => <Line key={i} i={i} className={cls}>{c}</Line>)}
@@ -70,11 +71,15 @@ export const Hero = () => {
             <a data-testid="hero-whatsapp-btn" href={waLink()} target="_blank" rel="noreferrer"
               className="group inline-flex items-center gap-3 rounded-full bg-vivo text-white h-14 pl-5 pr-7 font-semibold shadow-[0_18px_40px_-14px_rgba(22,163,74,0.7)] hover:bg-forest transition-colors duration-300">
               <span className="grid place-items-center w-9 h-9 rounded-full bg-white/15 transition-transform duration-500 group-hover:rotate-[360deg]"><WhatsIcon /></span>
-              Encomendar pelo WhatsApp
+              Encomendar mudas
             </a>
             <a data-testid="hero-instagram-btn" href={STORE.instagramUrl} target="_blank" rel="noreferrer"
               className="inline-flex items-center gap-3 rounded-full border border-forest/20 text-forest h-14 px-6 font-semibold hover:bg-forest hover:text-white transition-colors duration-300">
               <InstaIcon /> {STORE.instagram}
+            </a>
+            <a data-testid="hero-facebook-btn" href={STORE.facebookUrl} target="_blank" rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-sand border border-tan/60 text-brown h-14 px-6 font-semibold hover:bg-brown hover:text-white transition-colors duration-300">
+              <FacebookIcon /> Grupo no Facebook
             </a>
           </motion.div>
         </motion.div>

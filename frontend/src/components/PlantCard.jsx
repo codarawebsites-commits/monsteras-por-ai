@@ -1,0 +1,47 @@
+import { motion } from "framer-motion";
+import { Sun, Droplets, BookOpen, Gem, Sparkles } from "lucide-react";
+import { WhatsIcon } from "./Icons";
+import { waLink } from "../data/plants";
+import { imgSrc } from "../lib/api";
+
+const Chip = ({ children, className = "", testid }) => (
+  <span data-testid={testid} className={`rounded-full px-3 py-1 font-mono text-[11px] uppercase tracking-widest flex items-center gap-1 ${className}`}>{children}</span>
+);
+
+export const PlantCard = ({ p, i, onCare }) => {
+  const sold = p.available === false;
+  return (
+    <motion.article layout data-testid={`plant-card-${p.id}`} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.6, delay: Math.min(i, 8) * 0.05, ease: [0.22, 1, 0.36, 1] }}
+      className="group flex flex-col">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[24px] bg-sand">
+        <img src={imgSrc(p.img)} alt={p.name} loading="lazy" className={`w-full h-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-110 ${sold ? "grayscale-[60%] opacity-80" : ""}`} />
+        <div className="absolute top-[16%] inset-x-4 flex flex-wrap gap-1.5">
+          <Chip className="bg-white/90 backdrop-blur text-forest">{p.tag || "Muda"}</Chip>
+          {p.rare && <Chip testid={`rare-badge-${p.id}`} className="bg-brown text-white"><Gem className="w-3 h-3" />Rara</Chip>}
+          {p.variegated && <Chip testid={`var-badge-${p.id}`} className="bg-pink text-forest"><Sparkles className="w-3 h-3" />Variegada</Chip>}
+          {sold && <Chip testid={`sold-badge-${p.id}`} className="bg-forest text-white">Esgotada</Chip>}
+        </div>
+      </div>
+      <div className="relative -mt-10 mx-2 flex-1 flex flex-col rounded-[22px] bg-white/95 backdrop-blur-md border border-tan/40 p-5 shadow-[0_20px_40px_-24px_rgba(107,68,35,0.45)]">
+        <h3 className="font-display text-forest text-2xl leading-tight">{p.name}</h3>
+        {p.popular && <p data-testid={`popular-${p.id}`} className="font-display italic text-brown text-base mt-0.5">({p.popular})</p>}
+        {p.summary && <p className="text-sm text-forest/80 mt-3 leading-relaxed">{p.summary}</p>}
+        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-forest/75">
+          <span className="flex items-center gap-1.5"><Sun className="w-4 h-4 text-tan-dark" />{p.light}</span>
+          <span className="flex items-center gap-1.5"><Droplets className="w-4 h-4 text-vivo" />{p.water ?? p.care}</span>
+        </div>
+        <div className="mt-auto pt-4 flex items-center gap-2">
+          <a data-testid={`order-btn-${p.id}`} href={waLink(p.name, sold)} target="_blank" rel="noreferrer"
+            className={`flex-1 flex items-center justify-center gap-2 h-11 rounded-full text-white text-sm font-semibold transition-colors duration-300 ${sold ? "bg-brown hover:bg-forest" : "bg-vivo hover:bg-forest"}`}>
+            <WhatsIcon className="w-4 h-4" /> {sold ? "Avisar quando chegar" : "Quero essa!"}
+          </a>
+          <button data-testid={`care-btn-${p.id}`} onClick={() => onCare(p)} aria-label="Guia de cuidados"
+            className="flex items-center gap-1.5 h-11 px-4 rounded-full border border-tan/60 bg-sand/60 text-brown text-sm font-semibold hover:bg-sand transition-colors">
+            <BookOpen className="w-4 h-4" /> Cuidados
+          </button>
+        </div>
+      </div>
+    </motion.article>
+  );
+};

@@ -17,7 +17,9 @@ import { FloatingWA } from "./components/FloatingWA";
 
 function Landing() {
   return (
-    <div className="App bg-paper font-body text-forest">
+    <div className="App relative bg-paper font-body text-forest">
+      <div aria-hidden="true" className="page-leaf-bg" style={{ backgroundImage: `url(${process.env.PUBLIC_URL}/bg-gloriosum.jpg)` }} />
+      <div className="relative z-[1]">
       <SmoothScroll />
       <Nav />
       <main>
@@ -31,6 +33,7 @@ function Landing() {
       </main>
       <Footer />
       <FloatingWA />
+      </div>
     </div>
   );
 }

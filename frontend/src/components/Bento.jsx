@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal, Eyebrow } from "./Reveal";
 import { IMG, PLANTS, STORE } from "../data/plants";
-import { InstaIcon } from "./Icons";
+import { InstaIcon, FacebookIcon } from "./Icons";
 import { scrollToId } from "./SmoothScroll";
 
 const img = (id) => PLANTS.find((p) => p.id === id)?.img;
@@ -26,7 +26,7 @@ const Tile = ({ src, title, sub, cat, className, testid }) => (
 );
 
 export const Bento = () => (
-  <section id="banners" data-testid="bento-section" className="bg-paper pt-28 sm:pt-36 pb-20">
+  <section id="banners" data-testid="bento-section" className="pt-28 sm:pt-36 pb-20 relative">
     <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
       <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
         <div>
@@ -41,18 +41,23 @@ export const Bento = () => (
         <Reveal className="md:col-span-2 md:row-span-2 h-full"><Tile testid="bento-monsteras" cat="monsteras" src={IMG.heroLeaf} sub="01 · Coleção" title="Monsteras" className="w-full h-full min-h-[420px]" /></Reveal>
         <Reveal delay={0.08} className="md:col-span-1 h-full"><Tile testid="bento-anthurios" cat="anthurios" src={img("a-clarinervium")} sub="02" title="Anthurios" className="w-full h-full" /></Reveal>
         <Reveal delay={0.16} className="md:col-span-1 h-full">
-          <div data-testid="bento-claim" className="h-full min-h-[260px] rounded-[28px] bg-lime p-7 flex flex-col justify-between">
-            <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-forest">Mudas sob encomenda</p>
-            <p className="font-display text-forest text-3xl leading-[1.05]">Cada muda sai com <em className="italic">dicas de cuidado</em> do nosso jeito.</p>
+          <div data-testid="bento-claim" className="h-full min-h-[260px] rounded-[28px] bg-[#d9b98f] p-7 flex flex-col justify-between">
+            <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-[#4a2f1a]">Mudas sob encomenda</p>
+            <p className="font-display text-[#3b2414] text-3xl leading-[1.05]">Cada muda sai com <em className="italic">guia de cuidados</em> do nosso jeito.</p>
           </div>
         </Reveal>
         <Reveal delay={0.1} className="md:col-span-1 h-full"><Tile testid="bento-begonias" cat="begonias" src={img("b-maculata")} sub="03" title="Begônias" className="w-full h-full" /></Reveal>
         <Reveal delay={0.18} className="md:col-span-1 h-full"><Tile testid="bento-philodendros" cat="philodendros" src={IMG.philo} sub="04" title="Philodendros" className="w-full h-full" /></Reveal>
       </div>
-      <Reveal delay={0.1} className="mt-4">
+      <Reveal delay={0.1} className="mt-4 grid md:grid-cols-2 gap-4">
         <a data-testid="bento-instagram-link" href={STORE.instagramUrl} target="_blank" rel="noreferrer"
           className="group flex items-center justify-between gap-4 rounded-[28px] bg-mint px-7 py-6 border border-vivo/20 hover:bg-forest hover:text-white text-forest transition-colors duration-500">
-          <span className="flex items-center gap-4 font-display text-2xl sm:text-3xl"><InstaIcon className="w-7 h-7" /> Veja as novidades em {STORE.instagram}</span>
+          <span className="flex items-center gap-4 font-display text-2xl sm:text-3xl"><InstaIcon className="w-7 h-7" /> Novidades em {STORE.instagram}</span>
+          <ArrowUpRight className="w-6 h-6 shrink-0 transition-transform duration-500 group-hover:rotate-45" />
+        </a>
+        <a data-testid="bento-facebook-link" href={STORE.facebookUrl} target="_blank" rel="noreferrer"
+          className="group flex items-center justify-between gap-4 rounded-[28px] bg-sand px-7 py-6 border border-tan/50 hover:bg-brown hover:text-white text-[#4a2f1a] transition-colors duration-500">
+          <span className="flex items-center gap-4 font-display text-2xl sm:text-3xl"><FacebookIcon className="w-7 h-7" /> Participe do grupo no Facebook</span>
           <ArrowUpRight className="w-6 h-6 shrink-0 transition-transform duration-500 group-hover:rotate-45" />
         </a>
       </Reveal>
