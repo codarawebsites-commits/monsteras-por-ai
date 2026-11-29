@@ -13,7 +13,7 @@ TIPS = {
 RAW = [
     ("m-deliciosa", "monsteras", "Monstera Deliciosa", "Clássico", "Luz difusa abundante, sem sol direto forte", "1 a 2x por semana, sem encharcar", "1525498128493-380d1990a112"),
     ("m-adansonii", "monsteras", "Monstera Adansonii", "Pendente", "Meia-sombra luminosa", "2x por semana no calor", "1493673272479-a20888bcee10"),
-    ("m-thai", "monsteras", "Monstera Thai Constellation", "Rara", "Luz filtrada intensa", "Quando o topo do substrato secar", "1636525653613-2a3a05c00759"),
+    ("m-thai", "monsteras", "Monstera Thai Constellation", "Rara", "Luz filtrada intensa", "Quando o topo do substrato secar", "1640039986048-885b4234b749"),
     ("m-vaso", "monsteras", "Monstera Deliciosa em vaso", "Pronta p/ presente", "Luz difusa", "1x por semana", "1614594975525-e45190c55d0b"),
     ("a-clarinervium", "anthurios", "Anthurium Clarinervium", "Veludo", "Luz suave e indireta", "Substrato levemente úmido, nunca encharcado", "1603436326446-74e2d65f3168"),
     ("a-crystallinum", "anthurios", "Anthurium Crystallinum", "Colecionável", "Luz filtrada", "2x por semana + umidade alta", "1744732062686-2664cf8c4a1f"),
@@ -33,4 +33,17 @@ SEED = [
     {"id": pid, "cat": cat, "name": name, "tag": tag, "light": light, "water": water,
      "tips": TIPS[cat], "img": u(img), "available": True, "order": i}
     for i, (pid, cat, name, tag, light, water, img) in enumerate(RAW)
+]
+
+G = "https://static.prod-images.emergentagent.com/jobs/1fda9af5-46c1-4bb0-bbb3-74c60d4dd7b9/images/"
+SEED += [
+    {"id": "m-albo", "cat": "monsteras", "name": "Monstera Albo Variegata", "tag": "Rara", "light": "Luz filtrada intensa, sem sol direto",
+     "water": "Quando o topo do substrato secar", "tips": "As partes brancas não fazem fotossíntese: dê bastante luz indireta e evite sol forte, que queima as manchas. Use tutor e substrato bem aerado.",
+     "img": u("1623325943583-d658515e0889"), "available": True, "order": 3.5},
+    {"id": "a-ellipticum", "cat": "anthurios", "name": "Anthurium Ellipticum", "tag": "Folhas longas", "light": "Luz indireta clara",
+     "water": "2x por semana, sem encharcar", "tips": "Folhas compridas e pendentes: fica lindo em vasos altos ou suspensos. Prefere substrato aerado com casca de pinus e umidade alta.",
+     "img": G + "29df28291b9eed1d0bcd53de79c4c28a2f99ee63d693aee1dcbbaa558166b93e.jpeg", "available": True, "order": 6.5},
+    {"id": "p-erubescens", "cat": "philodendros", "name": "Philodendron Erubescens", "tag": "Hastes vinho", "light": "Luz difusa ou meia-sombra",
+     "water": "Quando os 3 cm do topo secarem", "tips": "Trepadeira de hastes avermelhadas: ofereça um tutor para as folhas crescerem maiores. Limpe as folhas para manter o brilho.",
+     "img": G + "73f1614fd1caceede3f141965cfadee188bcfd5900bd0fa2bedf9d4e1154bc78.jpeg", "available": True, "order": 9.5},
 ]
