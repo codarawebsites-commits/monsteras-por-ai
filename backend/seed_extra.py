@@ -27,21 +27,34 @@ META = {
     "o-mix": ("Seleção da casa", "Combinações de folhagens escolhidas para o seu espaço. Orientamos os cuidados.", False, False),
 }
 
+# tuple: (id, cat, name, tag, popular, summary, light, water, img_hash, rare, variegated, novidade)
 NEW = [
     ("al-shangrila", "alocasias", "Alocasia Shangri-la", "Folhas onduladas", "Orelha-de-elefante Shangri-la", "Folhas grandes e onduladas. Luz clara, calor e solo úmido.",
-     "Luz difusa ou sol da manhã", "2x por semana no calor", "22a71c0b455c29f7016fcf07d46999b8fd1d5c8d83de8eef861c10b2a850ca43", False, False),
+     "Luz difusa ou sol da manhã", "2x por semana no calor", "22a71c0b455c29f7016fcf07d46999b8fd1d5c8d83de8eef861c10b2a850ca43", False, False, True),
     ("co-mojito", "alocasias", "Colocasia Mojito", "Manchada", "Taro Mojito", "Cada folha vem com manchas roxas únicas. Muita luz e solo sempre úmido.",
-     "Sol da manhã ou meia-sombra", "Solo sempre úmido", "b282e9cc32e9d0ed769eb43dda79219749034c076a1e83c7883c83ed6ee155e0", True, True),
+     "Sol da manhã ou meia-sombra", "Solo sempre úmido", "b282e9cc32e9d0ed769eb43dda79219749034c076a1e83c7883c83ed6ee155e0", True, True, True),
     ("co-pinkchina", "alocasias", "Colocasia Pink China", "Hastes rosas", "Taro Rosa", "Hastes rosa-choque e folhas verdes. Ama água: ótima perto de lagos.",
-     "Sol suave ou meia-sombra", "Muita água, solo encharcado ok", "2778c3667777bac49245f8c5cc0c77852507d018be6d6ed7bba1872f2c51fc37", True, False),
+     "Sol suave ou meia-sombra", "Muita água, solo encharcado ok", "2778c3667777bac49245f8c5cc0c77852507d018be6d6ed7bba1872f2c51fc37", True, False, True),
     ("p-pinkprincess", "philodendros", "Philodendron Pink Princess", "Variegada rosa", "Filodendro Princesa Rosa", "Folhas escuras com manchas rosa. Luz filtrada intensa mantém o rosa vivo.",
-     "Luz filtrada intensa", "Quando o topo secar", "0794ae4c9d2d7f738f7d158a7c8f70db2bd3a08989fe646fa130d4fbd1cbc1fc", True, True),
+     "Luz filtrada intensa", "Quando o topo secar", "0794ae4c9d2d7f738f7d158a7c8f70db2bd3a08989fe646fa130d4fbd1cbc1fc", True, True, True),
     ("m-adansonii-var", "monsteras", "Monstera Adansonii Variegata", "Variegada", "Monstera Furada Variegata", "Folhas furadas com manchas creme. Luz indireta forte e umidade.",
-     "Luz filtrada intensa", "2x por semana, sem encharcar", "cf42775838c95ab07b17f6600b739993b8ee76a7397c157d46779599ff97d23d", True, True),
+     "Luz filtrada intensa", "2x por semana, sem encharcar", "cf42775838c95ab07b17f6600b739993b8ee76a7397c157d46779599ff97d23d", True, True, True),
     ("o-syngonium-albo", "outras", "Syngonium Albo Variegata", "Variegada", "Singônio Albo", "Folhas metade brancas. Luz clara sem sol direto e rega moderada.",
-     "Luz indireta clara", "Quando o topo secar", "a0640693b934bbd7db3b6b0add662696b80014da194dbd55d00b671a42f609b8", True, True),
+     "Luz indireta clara", "Quando o topo secar", "a0640693b934bbd7db3b6b0add662696b80014da194dbd55d00b671a42f609b8", True, True, True),
     ("al-frydek-var", "alocasias", "Alocasia Frydek Variegata", "Variegada", "Alocasia Veludo Variegata", "Veludo verde com setores menta. Luz filtrada, calor e ar úmido.",
-     "Luz filtrada", "Quando o topo secar + umidade alta", "feb138c04262cd0b89714ad89f6e3f83b2a469fac5f1cd89e05f68af5160fd8f", True, True),
+     "Luz filtrada", "Quando o topo secar + umidade alta", "feb138c04262cd0b89714ad89f6e3f83b2a469fac5f1cd89e05f68af5160fd8f", True, True, True),
+    ("cal-red", "outras", "Caladium Red Flash", "Vermelha", "Coração-de-Jesus, Tinhorão", "Folhas de coração vermelho vivo com bordas verdes. Adora calor e umidade.",
+     "Luz filtrada, sem sol direto forte", "Solo levemente úmido, umidade alta", "c16346395fc6636633e241eff4da8506ea001a64e94eacab6c3bfceb4ae1e413", False, False, True),
+    ("cal-white", "outras", "Caladium White Queen", "Branca", "Coração-de-Jesus Branco", "Folhas brancas translúcidas com nervuras rosa e bordas verdes. Muito decorativa.",
+     "Luz filtrada", "Solo úmido, gosta de ambiente úmido", "8f99690922f3205ff45cb180c10c75842cd45d10bf75ae36f2fe7b80d7d4f44f", False, False, True),
+    ("cal-pink", "outras", "Caladium Rosa", "Rosa", "Coração-de-Jesus Rosa", "Folhas de coração rosa com borda verde. Cores vibrantes na primavera e verão.",
+     "Luz filtrada, sem sol direto", "Solo levemente úmido", "3d962c5269014262861256f26a1efd608f8de7132a453732c8dea189367bdcf2", False, False, True),
+    ("cal-carolyn", "outras", "Caladium Carolyn Whorton", "Pintada", "Coração-de-Jesus Pintado", "Folhas rosa salpicadas de vermelho com nervuras marcadas. Uma festa de cores.",
+     "Luz filtrada brilhante", "Solo úmido, umidade alta", "0b0cbad7ef2716c9ca68c3c54b59afa878642554706a67d1d872fc6b3e7b58c7", False, False, True),
+    ("agl-red", "outras", "Aglaonema Red Siam", "Vermelha", "Nova-vida, Aglaonema Vermelha", "Folhas verdes com bordas rosa e vermelho intenso. Resistente e fácil de cuidar.",
+     "Meia-sombra a luz indireta", "Quando o topo do substrato secar", "3edb7208457cbc67b0ed44e945501ccb09d455840cd6dd42f8a9edbee21e3f5b", False, False, True),
+    ("agl-silver", "outras", "Aglaonema Silver Bay", "Prateada", "Nova-vida Prata", "Folhas largas verdes com centro prateado. Tolera pouca luz e é super resistente.",
+     "Meia-sombra, tolera pouca luz", "Rega moderada, deixe secar entre regas", "6f38759bb39858c3a422c99fd2cc99a3ea22a845e7b58bd54197bf9963afcc74", False, False, True),
 ]
 
 # more natural-looking photos for previously generated images
@@ -66,19 +79,25 @@ NEW_TIPS = {
     "m-adansonii-var": "As partes creme queimam com sol direto. Mantenha umidade alta e substrato aerado; pode ser pendente ou com tutor.",
     "o-syngonium-albo": "Corte folhas que voltarem totalmente verdes para manter a variegação. Luz clara indireta e rega moderada.",
     "al-frydek-var": "Sensível a excesso de água: regue só com o topo seco. Umidade alta e luz filtrada mantêm o veludo bonito.",
+    "cal-red": "No inverno pode perder as folhas e entrar em repouso: reduza a rega que ela rebrota no calor. Gosta de muita umidade e calor.",
+    "cal-white": "As folhas finas pedem umidade alta: borrife ou use pratinho com pedras e água. Evite sol forte que queima as folhas claras.",
+    "cal-pink": "Planta de bulbo: no frio descansa e rebrota na primavera. Mantenha o solo úmido e o ambiente aquecido.",
+    "cal-carolyn": "Quanto mais calor e umidade, mais vibrante fica. Protege do vento frio e do sol direto do meio-dia.",
+    "agl-red": "Ótima para quem é iniciante: tolera esquecimentos e pouca luz. Para as cores ficarem intensas, dê luz indireta clara.",
+    "agl-silver": "Super resistente e tolera cantos com pouca luz. Deixe o substrato secar um pouco entre as regas para não apodrecer a raiz.",
 }
 
 
 def _enrich(p):
     popular, summary, rare, varieg = META.get(p["id"], ("", "", False, False))
-    return {**p, "popular": popular, "summary": summary, "rare": rare, "variegated": varieg,
+    return {**p, "popular": popular, "summary": summary, "rare": rare, "variegated": varieg, "novidade": False,
             "tag": "Colecionável" if p["tag"] == "Rara" else p["tag"],
             "img": IMG_OVERRIDES.get(p["id"], p["img"]), "name": NAME_OVERRIDES.get(p["id"], p["name"])}
 
 
 SEED = [_enrich(p) for p in BASE] + [
     {"id": i, "cat": c, "name": n, "tag": t, "popular": pop, "summary": s, "light": li, "water": w, "tips": NEW_TIPS[i],
-     "img": G + img + ".jpeg", "available": True, "rare": r, "variegated": v, "order": ORDER[c] * 100 + 50 + k}
-    for k, (i, c, n, t, pop, s, li, w, img, r, v) in enumerate(NEW)
+     "img": G + img + ".jpeg", "available": True, "rare": r, "variegated": v, "novidade": nov, "order": ORDER[c] * 100 + 50 + k}
+    for k, (i, c, n, t, pop, s, li, w, img, r, v, nov) in enumerate(NEW)
 ]
 SEED = [{**p, "order": p["order"] if p["id"] in {x[0] for x in NEW} else ORDER[p["cat"]] * 100 + idx} for idx, p in enumerate(SEED)]

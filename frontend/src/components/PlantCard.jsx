@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Sun, Droplets, BookOpen, Gem, Sparkles } from "lucide-react";
+import { Sun, Droplets, BookOpen, Gem, Sparkles, Star } from "lucide-react";
 import { WhatsIcon } from "./Icons";
 import { waLink } from "../data/plants";
 import { imgSrc } from "../lib/api";
@@ -17,6 +17,7 @@ export const PlantCard = ({ p, i, onCare }) => {
       <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[24px] bg-sand">
         <img src={imgSrc(p.img)} alt={p.name} loading="lazy" className={`w-full h-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-110 ${sold ? "grayscale-[60%] opacity-80" : ""}`} />
         <div className="absolute top-[16%] inset-x-4 flex flex-wrap gap-1.5">
+          {p.novidade && <Chip testid={`novidade-badge-${p.id}`} className="bg-[#f5a623] text-white shadow-lg animate-pulse"><Star className="w-3 h-3 fill-white" />Novidade</Chip>}
           <Chip className="bg-white/90 backdrop-blur text-forest">{p.tag || "Muda"}</Chip>
           {p.rare && <Chip testid={`rare-badge-${p.id}`} className="bg-brown text-white"><Gem className="w-3 h-3" />Rara</Chip>}
           {p.variegated && <Chip testid={`var-badge-${p.id}`} className="bg-pink text-forest"><Sparkles className="w-3 h-3" />Variegada</Chip>}

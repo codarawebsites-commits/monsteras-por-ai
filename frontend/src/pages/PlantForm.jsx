@@ -5,7 +5,7 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from "../compon
 import { CATEGORIES } from "../data/plants";
 import { api, errMsg, imgSrc } from "../lib/api";
 
-const EMPTY = { name: "", popular: "", summary: "", cat: "monsteras", tag: "", light: "", water: "", tips: "", img: "", available: true, rare: false, variegated: false };
+const EMPTY = { name: "", popular: "", summary: "", cat: "monsteras", tag: "", light: "", water: "", tips: "", img: "", available: true, rare: false, variegated: false, novidade: false };
 const input = "w-full rounded-xl border border-[#064e3b]/15 bg-white px-4 py-3 text-forest text-sm outline-none focus:border-[#16a34a] transition-colors";
 
 const CATS = CATEGORIES.filter((c) => c.id !== "variegadas");
@@ -48,7 +48,7 @@ export const PlantForm = ({ plant, onClose, onSaved }) => {
     if (!f.img) return toast.error("Envie uma foto da planta");
     setSaving(true);
     try {
-      const body = { name: f.name, popular: f.popular, summary: f.summary, cat: f.cat, tag: f.tag, light: f.light, water: f.water, tips: f.tips, img: f.img, available: f.available, rare: f.rare, variegated: f.variegated };
+      const body = { name: f.name, popular: f.popular, summary: f.summary, cat: f.cat, tag: f.tag, light: f.light, water: f.water, tips: f.tips, img: f.img, available: f.available, rare: f.rare, variegated: f.variegated, novidade: f.novidade };
       if (f.id) await api.patch(`/admin/plants/${f.id}`, body);
       else await api.post("/admin/plants", body);
       toast.success("Planta salva");
@@ -96,6 +96,7 @@ export const PlantForm = ({ plant, onClose, onSaved }) => {
           </label>
           <Check testid="plant-rare-checkbox" label="Etiqueta “Rara”" checked={f.rare} onChange={(v) => setF({ ...f, rare: v })} />
           <Check testid="plant-variegated-checkbox" label="Variegada (aparece na aba Variegadas)" checked={f.variegated} onChange={(v) => setF({ ...f, variegated: v })} />
+          <Check testid="plant-novidade-checkbox" label="Novidade (mostra o selo “Novidade” no catálogo)" checked={f.novidade} onChange={(v) => setF({ ...f, novidade: v })} />
           <button data-testid="plant-save-btn" disabled={saving || uploading} className="w-full h-12 rounded-full bg-vivo text-white font-semibold hover:bg-forest transition-colors flex items-center justify-center gap-2">
             {saving && <Loader2 className="w-4 h-4 animate-spin" />} Salvar
           </button>

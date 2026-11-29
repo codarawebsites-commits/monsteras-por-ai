@@ -26,6 +26,7 @@ export const IMG = {
   dark: u("1493673272479-a20888bcee10"),
   jungle: u("1551970634-747846a548cb"),
   philo: u("1461887197298-4b315a1472f5"),
+  variegada: "https://static.prod-images.emergentagent.com/jobs/1fda9af5-46c1-4bb0-bbb3-74c60d4dd7b9/images/0794ae4c9d2d7f738f7d158a7c8f70db2bd3a08989fe646fa130d4fbd1cbc1fc.jpeg",
 };
 
 export const CATEGORIES = [

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Sparkles } from "lucide-react";
 import { Reveal, Eyebrow } from "./Reveal";
 import { IMG, PLANTS, STORE } from "../data/plants";
 import { InstaIcon, FacebookIcon } from "./Icons";
@@ -49,6 +49,21 @@ export const Bento = () => (
         <Reveal delay={0.1} className="md:col-span-1 h-full"><Tile testid="bento-begonias" cat="begonias" src={img("b-maculata")} sub="03" title="Begônias" className="w-full h-full" /></Reveal>
         <Reveal delay={0.18} className="md:col-span-1 h-full"><Tile testid="bento-philodendros" cat="philodendros" src={IMG.philo} sub="04" title="Philodendros" className="w-full h-full" /></Reveal>
       </div>
+      <Reveal delay={0.08} className="mt-4">
+        <button data-testid="bento-variegadas-banner" onClick={() => { window.dispatchEvent(new CustomEvent("pick-cat", { detail: "variegadas" })); scrollToId("catalogo"); }}
+          className="group relative w-full overflow-hidden rounded-[32px] min-h-[300px] text-left">
+          <img src={IMG.variegada} alt="Variegadas" className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#3b2414]/95 via-[#3b2414]/70 to-transparent" />
+          <div className="relative z-[1] max-w-xl p-8 sm:p-12 text-white">
+            <span className="inline-flex items-center gap-2 rounded-full bg-pink/90 text-forest px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.25em]"><Sparkles className="w-3.5 h-3.5" /> Edição rara</span>
+            <h3 className="font-display text-5xl sm:text-6xl lg:text-7xl leading-[0.95] mt-5">Variegadas</h3>
+            <p className="mt-4 text-white/85 text-base sm:text-lg max-w-md">Folhas pintadas de branco, creme e rosa — as joias mais raras e cobiçadas da nossa coleção.</p>
+            <span className="mt-6 inline-flex items-center gap-2 rounded-full bg-lime text-forest font-semibold px-6 h-12 text-sm transition-transform duration-500 group-hover:gap-3">
+              Ver variegadas <ArrowUpRight className="w-5 h-5 transition-transform duration-500 group-hover:rotate-45" />
+            </span>
+          </div>
+        </button>
+      </Reveal>
       <Reveal delay={0.1} className="mt-4 grid md:grid-cols-2 gap-4">
         <a data-testid="bento-instagram-link" href={STORE.instagramUrl} target="_blank" rel="noreferrer"
           className="group flex items-center justify-between gap-4 rounded-[28px] bg-mint px-7 py-6 border border-vivo/20 hover:bg-forest hover:text-white text-forest transition-colors duration-500">

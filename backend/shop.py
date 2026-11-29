@@ -26,6 +26,7 @@ class PlantIn(BaseModel):
     summary: str = Field(default="", max_length=300)
     rare: bool = False
     variegated: bool = False
+    novidade: bool = False
     light: str = Field(default="", max_length=120)
     water: str = Field(default="", max_length=120)
     tips: str = Field(default="", max_length=800)
@@ -41,6 +42,7 @@ class PlantPatch(BaseModel):
     summary: Optional[str] = None
     rare: Optional[bool] = None
     variegated: Optional[bool] = None
+    novidade: Optional[bool] = None
     light: Optional[str] = None
     water: Optional[str] = None
     tips: Optional[str] = None

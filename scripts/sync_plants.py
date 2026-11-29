@@ -10,7 +10,7 @@ load_dotenv("/app/backend/.env")
 from motor.motor_asyncio import AsyncIOMotorClient  # noqa: E402
 from seed_extra import SEED  # noqa: E402
 
-FIELDS = ("popular", "summary", "rare", "variegated", "img", "name", "order", "tag", "tips")
+FIELDS = ("popular", "summary", "rare", "variegated", "novidade", "img", "name", "order", "tag", "tips", "light", "water")
 
 
 async def main():
