@@ -19,7 +19,7 @@ export const Spotlight = () => {
             Procurando uma <em className="italic text-lime font-light">raridade</em>?
           </h2>
           <p className="mt-6 text-white/85 text-base sm:text-lg max-w-lg">
-            Thai Constellation, Crystallinum, Gloriosum… Conte qual planta você sonha ter e a gente procura a muda certa para você.
+            Thai Constellation, Crystallinum, Melanochrysum… Conte qual planta você sonha ter e a gente procura a muda certa para você.
           </p>
           <a data-testid="spotlight-whatsapp-btn" href={waLink("uma planta rara (me ajudem a encontrar)")} target="_blank" rel="noreferrer"
             className="mt-10 inline-flex items-center gap-3 rounded-full bg-lime text-forest h-14 px-7 font-semibold hover:bg-white transition-colors duration-300">

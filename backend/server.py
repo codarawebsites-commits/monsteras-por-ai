@@ -88,6 +88,9 @@ async def get_status_checks(limit: int = Query(20, ge=1, le=100)):
 
 # Include the router in the main app
 app.include_router(api_router)
+from shop import build_router  # noqa: E402
+shop_router = build_router(db)
+app.include_router(shop_router)
 
 app.add_middleware(
     CORSMiddleware,
@@ -107,6 +110,7 @@ logger = logging.getLogger(__name__)
 @app.on_event("startup")
 async def start_index_build():
     app.state.index_task = asyncio.create_task(ensure_indexes())  # background: a big index build must not block boot
+    await shop_router.startup()
 
 @app.on_event("shutdown")
 async def shutdown_db_client():

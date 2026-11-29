@@ -1,0 +1,94 @@
+import { useRef, useState } from "react";
+import { Loader2, Upload } from "lucide-react";
+import { toast } from "sonner";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "../components/ui/dialog";
+import { CATEGORIES } from "../data/plants";
+import { api, errMsg, imgSrc } from "../lib/api";
+
+const EMPTY = { name: "", cat: "monsteras", tag: "", light: "", water: "", tips: "", img: "", available: true };
+const input = "w-full rounded-xl border border-[#064e3b]/15 bg-white px-4 py-3 text-forest text-sm outline-none focus:border-[#16a34a] transition-colors";
+
+const Field = ({ label, children }) => (
+  <label className="block"><span className="block font-mono text-[11px] uppercase tracking-widest text-emerald-700 mb-1.5">{label}</span>{children}</label>
+);
+
+export const PlantForm = ({ plant, onClose, onSaved }) => {
+  const [f, setF] = useState(plant?.id ? plant : EMPTY);
+  const [uploading, setUploading] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const fileRef = useRef(null);
+  const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
+
+  const upload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploading(true);
+    try {
+      const fd = new FormData();
+      fd.append("file", file);
+      const { data } = await api.post("/admin/upload", fd);
+      setF((cur) => ({ ...cur, img: data.url }));
+    } catch (err) {
+      toast.error(errMsg(err));
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const save = async (e) => {
+    e.preventDefault();
+    if (!f.img) return toast.error("Envie uma foto da planta");
+    setSaving(true);
+    try {
+      const body = { name: f.name, cat: f.cat, tag: f.tag, light: f.light, water: f.water, tips: f.tips, img: f.img, available: f.available };
+      if (f.id) await api.patch(`/admin/plants/${f.id}`, body);
+      else await api.post("/admin/plants", body);
+      toast.success("Planta salva");
+      onSaved();
+    } catch (err) {
+      toast.error(errMsg(err));
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <Dialog open={!!plant} onOpenChange={(o) => { if (!o) onClose(); }}>
+      <DialogContent data-testid="plant-form-dialog" className="max-w-xl rounded-[28px] max-h-[92vh] overflow-y-auto font-body">
+        <DialogTitle className="font-display text-forest text-2xl font-normal">{f.id ? "Editar planta" : "Nova planta"}</DialogTitle>
+        <DialogDescription className="sr-only">Formulário da planta</DialogDescription>
+        <form onSubmit={save} className="space-y-4 mt-2">
+          <div className="flex gap-4 items-center">
+            <div className="w-24 h-28 shrink-0 rounded-t-full rounded-b-2xl bg-mint overflow-hidden">
+              {f.img && <img src={imgSrc(f.img)} alt="" className="w-full h-full object-cover" />}
+            </div>
+            <input ref={fileRef} type="file" accept="image/*" onChange={upload} className="hidden" data-testid="plant-image-input" />
+            <button type="button" data-testid="plant-image-upload-btn" onClick={() => fileRef.current?.click()}
+              className="flex items-center gap-2 h-11 px-5 rounded-full border border-[#064e3b]/20 text-forest text-sm font-semibold hover:bg-mint transition-colors">
+              {uploading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />} {f.img ? "Trocar foto" : "Enviar foto"}
+            </button>
+          </div>
+          <Field label="Nome"><input data-testid="plant-name-input" required minLength={2} value={f.name} onChange={set("name")} className={input} /></Field>
+          <div className="grid grid-cols-2 gap-3">
+            <Field label="Categoria">
+              <select data-testid="plant-cat-select" value={f.cat} onChange={set("cat")} className={input}>
+                {CATEGORIES.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
+              </select>
+            </Field>
+            <Field label="Etiqueta"><input data-testid="plant-tag-input" value={f.tag} onChange={set("tag")} placeholder="Ex: Rara" className={input} /></Field>
+          </div>
+          <Field label="Luz"><input data-testid="plant-light-input" value={f.light} onChange={set("light")} placeholder="Ex: Luz difusa, sem sol direto" className={input} /></Field>
+          <Field label="Rega"><input data-testid="plant-water-input" value={f.water} onChange={set("water")} placeholder="Ex: 2x por semana" className={input} /></Field>
+          <Field label="Dica de cuidado"><textarea data-testid="plant-tips-input" rows={3} value={f.tips} onChange={set("tips")} className={input} /></Field>
+          <label className="flex items-center gap-3 text-forest text-sm">
+            <input data-testid="plant-available-checkbox" type="checkbox" checked={f.available} onChange={(e) => setF({ ...f, available: e.target.checked })} className="w-5 h-5 accent-[#16a34a]" />
+            Disponível (desmarque para mostrar como esgotada)
+          </label>
+          <button data-testid="plant-save-btn" disabled={saving || uploading} className="w-full h-12 rounded-full bg-vivo text-white font-semibold hover:bg-forest transition-colors flex items-center justify-center gap-2">
+            {saving && <Loader2 className="w-4 h-4 animate-spin" />} Salvar
+          </button>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
+};

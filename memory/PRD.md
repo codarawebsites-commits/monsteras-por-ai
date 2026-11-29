@@ -2,27 +2,26 @@
 
 ## Original problem statement
 "quero criar um site com enfasectotal em vendas se plantas de folhas, monsteras, anthurios, philodendros, etc. quero uma lqnding page com botoes para whatsaap instagram, tudo em um tema verde vivo, verde claro, brqnco, e bannera de plqntas"
-Answers: Monsteras por ai / WhatsApp 64 99299-8746 / @monsterasporao / Goiatuba - GO. Categories with products + "encomendar mudas pelo WhatsApp" button. No prices. Include Begônias and other foliage plants.
+Answers: Monsteras por ai / WhatsApp 64 99299-8746 / Instagram @monsterasporai (corrected) / Goiatuba - GO. Categories with products + "encomendar mudas pelo WhatsApp". No prices. Include Begônias and other foliage.
+Iteration 2: Guia de cuidados per plant; Instagram gallery (official API, automatic); admin panel to add/edit/mark sold-out (photo upload; admin codarawebsites@gmail.com). Rename Philodendron Gloriosum -> Philodendron Melanochrysum.
 
 ## Architecture
-React landing page only (no backend use). framer-motion + lenis. Data in src/data/plants.js. Components in src/components/.
+React (framer-motion, lenis, react-router) + FastAPI + MongoDB. backend/shop.py (plants CRUD, upload, instagram proxy/cache), auth.py (JWT admin, bcrypt, brute-force), storage.py (Emergent object storage), seed_plants.py. Soft delete for plants.
 
 ## User personas
-Plant lovers in Goiatuba/GO region looking for foliage seedlings; collectors of rare plants.
+Plant lovers in Goiatuba/GO; rare-plant collectors; store owner (admin).
 
 ## Core requirements
-- Green vivid / light green / white theme, plant banners
-- WhatsApp + Instagram buttons
-- Categories: Monsteras, Anthurios, Philodendros, Begônias, Outras folhagens; product cards with pre-filled WhatsApp order link; no prices
+- Green/white theme, plant banners, WhatsApp + Instagram buttons
+- Catalog by category, WhatsApp order links, no prices
+- Care guide per plant; sold-out state; admin panel; Instagram feed
 
-## Implemented (2026-11-29)
-- Hero with masked line reveal, clipped arch image with parallax + 3D tilt, rotating badge
-- Slow plant-name marquee, bento collection banners (filter catalog on click), Instagram banner
-- Catalog with animated category tabs, 16 plants, "Encomendar muda" WhatsApp links
-- Rare-plant spotlight, 3-step how-to, footer contacts/location, floating WhatsApp button
-- Logo + SVG favicon; responsive at 390px
+## Implemented
+- 2026-11-29: Landing page (hero, marquee, bento, catalog, spotlight, how-to, footer, floating WA)
+- 2026-11-29: Plants in MongoDB, care-guide dialog, sold-out badge + "Avisar quando chegar", admin /admin/login + /admin (CRUD, photo upload, availability switch), Instagram gallery section (hidden until token set), handle fixed to @monsterasporai, Melanochrysum rename
 
 ## Backlog
-- P1: Replace stock photos with real store photos
-- P1: Admin to edit plants/availability
-- P2: Instagram feed embed, testimonials, delivery area info
+- P0: Instagram token (INSTAGRAM_ACCESS_TOKEN, INSTAGRAM_USER_ID) from user
+- P1: Claude AI feature (pending user answer: client plant assistant vs auto tips in admin)
+- P1: Real store photos; admin password change
+- P2: Testimonials, delivery info

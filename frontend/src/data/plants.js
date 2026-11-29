@@ -4,13 +4,15 @@ export const STORE = {
   name: "Monsteras por aí",
   whatsapp: "5564992998746",
   whatsappDisplay: "(64) 99299-8746",
-  instagram: "@monsterasporao",
-  instagramUrl: "https://instagram.com/monsterasporao",
+  instagram: "@monsterasporai",
+  instagramUrl: "https://instagram.com/monsterasporai",
   city: "Goiatuba · Goiás",
 };
 
-export const waLink = (plant) => {
-  const msg = plant
+export const waLink = (plant, sold = false) => {
+  const msg = plant && sold
+    ? `Olá, Monsteras por aí! Vi que a muda de ${plant} está esgotada. Podem me avisar quando chegar?`
+    : plant
     ? `Olá, Monsteras por aí! Quero encomendar uma muda de ${plant}. Está disponível?`
     : "Olá, Monsteras por aí! Quero conhecer as mudas disponíveis.";
   return `https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent(msg)}`;
@@ -40,7 +42,7 @@ export const PLANTS = [
   { id: "a-clarinervium", cat: "anthurios", name: "Anthurium Clarinervium", tag: "Veludo", light: "Luz suave", care: "Substrato drenável", img: u("1603436326446-74e2d65f3168") },
   { id: "a-crystallinum", cat: "anthurios", name: "Anthurium Crystallinum", tag: "Colecionável", light: "Luz filtrada", care: "Umidade alta", img: u("1744732062686-2664cf8c4a1f") },
   { id: "a-andraeanum", cat: "anthurios", name: "Anthurium Andraeanum", tag: "Florífero", light: "Luz indireta", care: "Rega moderada", img: u("1688481156464-4285423c8b39") },
-  { id: "p-gloriosum", cat: "philodendros", name: "Philodendron Gloriosum", tag: "Veludo", light: "Meia-sombra", care: "Rega moderada", img: u("1461887197298-4b315a1472f5") },
+  { id: "p-gloriosum", cat: "philodendros", name: "Philodendron Melanochrysum", tag: "Veludo", light: "Meia-sombra", care: "Rega moderada", img: u("1461887197298-4b315a1472f5") },
   { id: "p-bipinnatifidum", cat: "philodendros", name: "Philodendron Bipinnatifidum", tag: "Grande porte", light: "Luz difusa", care: "Rega semanal", img: u("1551970634-747846a548cb") },
   { id: "p-xanadu", cat: "philodendros", name: "Philodendron Xanadu", tag: "Compacto", light: "Luz indireta", care: "Solo úmido", img: u("1530049478161-0780526964f4") },
   { id: "b-maculata", cat: "begonias", name: "Begônia Maculata", tag: "Asa de anjo", light: "Luz filtrada", care: "Sem encharcar", img: u("1600958004829-16421f144fd0") },
@@ -51,4 +53,4 @@ export const PLANTS = [
   { id: "o-mix", cat: "outras", name: "Mix de folhagens", tag: "Sob consulta", light: "Variada", care: "Orientamos você", img: u("1599396929409-04afdd5e2a21") },
 ];
 
-export const MARQUEE = ["Monstera Deliciosa", "Anthurium Clarinervium", "Philodendron Gloriosum", "Begônia Maculata", "Alocasia", "Calathea", "Thai Constellation", "Adansonii"];
+export const MARQUEE = ["Monstera Deliciosa", "Anthurium Clarinervium", "Philodendron Melanochrysum", "Begônia Maculata", "Alocasia", "Calathea", "Thai Constellation", "Adansonii"];
