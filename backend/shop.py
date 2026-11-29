@@ -1,5 +1,6 @@
 import os
 import uuid
+import json
 import logging
 import asyncio
 from datetime import datetime, timezone
@@ -7,8 +8,9 @@ from typing import Optional, Literal
 
 import httpx
 from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, Request
-from fastapi.responses import Response
+from fastapi.responses import Response, StreamingResponse
 from pydantic import BaseModel, Field
+from emergentintegrations.llm.chat import LlmChat, UserMessage, TextDelta, StreamDone
 
 from auth import verify_password, create_access_token, make_current_admin, seed_admin
 from storage import put_object, get_object, init_storage, APP_NAME
@@ -27,6 +29,8 @@ class PlantIn(BaseModel):
     rare: bool = False
     variegated: bool = False
     novidade: bool = False
+    featured: bool = False
+    stock: int = Field(default=0, ge=0)
     light: str = Field(default="", max_length=120)
     water: str = Field(default="", max_length=120)
     tips: str = Field(default="", max_length=800)
@@ -43,6 +47,8 @@ class PlantPatch(BaseModel):
     rare: Optional[bool] = None
     variegated: Optional[bool] = None
     novidade: Optional[bool] = None
+    featured: Optional[bool] = None
+    stock: Optional[int] = Field(default=None, ge=0)
     light: Optional[str] = None
     water: Optional[str] = None
     tips: Optional[str] = None
@@ -55,9 +61,25 @@ class LoginIn(BaseModel):
     password: str
 
 
+class ChatIn(BaseModel):
+    session_id: str = Field(min_length=6, max_length=80)
+    message: str = Field(min_length=1, max_length=600)
+
+
 ALLOWED = {"image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/heic": "heic"}
 IG_FIELDS = "id,caption,media_type,media_url,thumbnail_url,permalink,timestamp"
 IG_CACHE_SECONDS = 1800
+IG_API = "https://graph.instagram.com/v25.0"
+ASSISTANT_MODEL = ("anthropic", "claude-haiku-5-5")
+ASSISTANT_SYSTEM = (
+    "Você é a atendente virtual da 'Monsteras por aí', um ateliê de plantas de folhagem em Goiatuba-GO. "
+    "Sua missão é ajudar o cliente a escolher a muda ideal conforme a LUZ e o ESPAÇO que ele descrever. "
+    "Recomende SOMENTE plantas que estão no catálogo abaixo, usando o nome exato. Sugira de 1 a 3 mudas, "
+    "explicando em poucas palavras por que combinam com o ambiente dele e um cuidado principal (luz/rega). "
+    "Seja calorosa, acolhedora e objetiva (máximo ~120 palavras). NÃO invente preços: para valores, diga para "
+    "consultar pelo WhatsApp. Se faltar informação, faça 1 pergunta curta sobre a luz ou o espaço. "
+    "Responda sempre em português do Brasil.\n\nCATÁLOGO DISPONÍVEL:\n{catalog}"
+)
 
 
 def build_router(db) -> APIRouter:
@@ -70,6 +92,7 @@ def build_router(db) -> APIRouter:
         await db.plants.create_index("order")
         await db.login_attempts.create_index("identifier")
         await db.instagram_media.create_index("id", unique=True)
+        await db.assistant_messages.create_index("session_id")
         await seed_admin(db)
         if await db.plants.count_documents({}) == 0:
             await db.plants.insert_many([dict(p) for p in SEED])
@@ -147,19 +170,40 @@ def build_router(db) -> APIRouter:
         data, ctype = await asyncio.to_thread(get_object, path)
         return Response(content=data, media_type=rec.get("content_type") or ctype, headers={"Cache-Control": "public, max-age=86400"})
 
+    async def resolve_ig_user_id(token: str) -> Optional[str]:
+        uid = os.environ.get("INSTAGRAM_USER_ID")
+        if uid:
+            return uid
+        meta = await db.meta.find_one({"key": "ig_user_id"})
+        if meta and meta.get("value"):
+            return meta["value"]
+        try:
+            async with httpx.AsyncClient(timeout=15) as c:
+                resp = await c.get(f"{IG_API}/me", params={"fields": "user_id,username", "access_token": token})
+            resp.raise_for_status()
+            uid = str(resp.json().get("user_id"))
+        except Exception:
+            log.error("Instagram /me lookup failed")
+            return None
+        await db.meta.update_one({"key": "ig_user_id"}, {"$set": {"value": uid}}, upsert=True)
+        return uid
+
     @r.get("/instagram/media")
     async def instagram():
-        token, uid = os.environ.get("INSTAGRAM_ACCESS_TOKEN"), os.environ.get("INSTAGRAM_USER_ID")
+        token = os.environ.get("INSTAGRAM_ACCESS_TOKEN")
         cached = await db.instagram_media.find({}, {"_id": 0}).sort("timestamp", -1).limit(8).to_list(8)
-        if not token or not uid:
+        if not token:
             return {"data": [], "configured": False}
+        uid = await resolve_ig_user_id(token)
+        if not uid:
+            return {"data": cached, "configured": True, "stale": True}
         meta = await db.meta.find_one({"key": "ig_cached_at"})
         fresh = meta and datetime.now(timezone.utc).timestamp() - meta["value"] < IG_CACHE_SECONDS
         if fresh and cached:
             return {"data": cached, "configured": True}
         try:
             async with httpx.AsyncClient(timeout=15) as c:
-                resp = await c.get(f"https://graph.instagram.com/v25.0/{uid}/media", params={"fields": IG_FIELDS, "limit": 8, "access_token": token})
+                resp = await c.get(f"{IG_API}/{uid}/media", params={"fields": IG_FIELDS, "limit": 8, "access_token": token})
             resp.raise_for_status()
             posts = resp.json().get("data", [])
         except Exception:
@@ -169,5 +213,55 @@ def build_router(db) -> APIRouter:
             await db.instagram_media.replace_one({"id": p["id"]}, dict(p), upsert=True)
         await db.meta.update_one({"key": "ig_cached_at"}, {"$set": {"value": datetime.now(timezone.utc).timestamp()}}, upsert=True)
         return {"data": posts[:8], "configured": True}
+
+    @r.post("/assistant/chat")
+    async def assistant_chat(body: ChatIn):
+        key = os.environ.get("EMERGENT_LLM_KEY")
+        if not key:
+            raise HTTPException(503, "Assistente indisponível no momento.")
+        plants = await db.plants.find(
+            {"deleted": {"$ne": True}, "available": {"$ne": False}},
+            {"_id": 0, "name": 1, "popular": 1, "cat": 1, "light": 1, "water": 1, "rare": 1},
+        ).sort("order", 1).to_list(200)
+        catalog = "\n".join(
+            f"- {p['name']}" + (f" ({p['popular']})" if p.get("popular") else "")
+            + f" | {p.get('cat','')} | luz: {p.get('light','')} | rega: {p.get('water','')}"
+            + (" | rara" if p.get("rare") else "")
+            for p in plants
+        ) or "- (catálogo vazio)"
+
+        history = await db.assistant_messages.find(
+            {"session_id": body.session_id}, {"_id": 0, "role": 1, "content": 1}
+        ).sort("ts", 1).to_list(20)
+        transcript = "".join(
+            f"\n{'Cliente' if m['role'] == 'user' else 'Atendente'}: {m['content']}" for m in history
+        )
+        system = ASSISTANT_SYSTEM.format(catalog=catalog)
+        if transcript:
+            system += "\n\nHISTÓRICO DA CONVERSA ATÉ AGORA:" + transcript
+
+        now = datetime.now(timezone.utc).isoformat()
+        await db.assistant_messages.insert_one({"session_id": body.session_id, "role": "user", "content": body.message, "ts": now})
+
+        chat = LlmChat(api_key=key, session_id=body.session_id, system_message=system).with_model(*ASSISTANT_MODEL)
+
+        async def gen():
+            parts = []
+            try:
+                async for event in chat.stream_message(UserMessage(text=body.message)):
+                    if isinstance(event, TextDelta):
+                        parts.append(event.content)
+                        yield f"data: {json.dumps({'delta': event.content})}\n\n"
+                    elif isinstance(event, StreamDone):
+                        break
+            except Exception as e:
+                log.error("Assistant stream failed: %s", e)
+                yield f"data: {json.dumps({'error': 'Desculpe, tive um problema. Tente novamente.'})}\n\n"
+            answer = "".join(parts).strip()
+            if answer:
+                await db.assistant_messages.insert_one({"session_id": body.session_id, "role": "assistant", "content": answer, "ts": datetime.now(timezone.utc).isoformat()})
+            yield f"data: {json.dumps({'done': True})}\n\n"
+
+        return StreamingResponse(gen(), media_type="text/event-stream", headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
 
     return r

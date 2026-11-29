@@ -5,7 +5,7 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from "../compon
 import { CATEGORIES } from "../data/plants";
 import { api, errMsg, imgSrc } from "../lib/api";
 
-const EMPTY = { name: "", popular: "", summary: "", cat: "monsteras", tag: "", light: "", water: "", tips: "", img: "", available: true, rare: false, variegated: false, novidade: false };
+const EMPTY = { name: "", popular: "", summary: "", cat: "monsteras", tag: "", light: "", water: "", tips: "", img: "", available: true, rare: false, variegated: false, novidade: false, featured: false, stock: 0 };
 const input = "w-full rounded-xl border border-[#064e3b]/15 bg-white px-4 py-3 text-forest text-sm outline-none focus:border-[#16a34a] transition-colors";
 
 const CATS = CATEGORIES.filter((c) => c.id !== "variegadas");
@@ -48,7 +48,7 @@ export const PlantForm = ({ plant, onClose, onSaved }) => {
     if (!f.img) return toast.error("Envie uma foto da planta");
     setSaving(true);
     try {
-      const body = { name: f.name, popular: f.popular, summary: f.summary, cat: f.cat, tag: f.tag, light: f.light, water: f.water, tips: f.tips, img: f.img, available: f.available, rare: f.rare, variegated: f.variegated, novidade: f.novidade };
+      const body = { name: f.name, popular: f.popular, summary: f.summary, cat: f.cat, tag: f.tag, light: f.light, water: f.water, tips: f.tips, img: f.img, available: f.available, rare: f.rare, variegated: f.variegated, novidade: f.novidade, featured: f.featured, stock: Number(f.stock) || 0 };
       if (f.id) await api.patch(`/admin/plants/${f.id}`, body);
       else await api.post("/admin/plants", body);
       toast.success("Planta salva");
@@ -90,10 +90,12 @@ export const PlantForm = ({ plant, onClose, onSaved }) => {
           <Field label="Luz"><input data-testid="plant-light-input" value={f.light} onChange={set("light")} placeholder="Ex: Luz difusa, sem sol direto" className={input} /></Field>
           <Field label="Rega"><input data-testid="plant-water-input" value={f.water} onChange={set("water")} placeholder="Ex: 2x por semana" className={input} /></Field>
           <Field label="Dica de cuidado (guia completo)"><textarea data-testid="plant-tips-input" rows={3} value={f.tips} onChange={set("tips")} className={input} /></Field>
+          <Field label="Mudas em estoque (mostra “restam X mudas” quando for de 1 a 5)"><input data-testid="plant-stock-input" type="number" min={0} value={f.stock} onChange={set("stock")} placeholder="Ex: 3" className={input} /></Field>
           <label className="flex items-center gap-3 text-forest text-sm">
             <input data-testid="plant-available-checkbox" type="checkbox" checked={f.available} onChange={(e) => setF({ ...f, available: e.target.checked })} className="w-5 h-5 accent-[#16a34a]" />
             Disponível (desmarque para mostrar como esgotada)
           </label>
+          <Check testid="plant-featured-checkbox" label="Destaque da semana (aparece no topo do catálogo)" checked={f.featured} onChange={(v) => setF({ ...f, featured: v })} />
           <Check testid="plant-rare-checkbox" label="Etiqueta “Rara”" checked={f.rare} onChange={(v) => setF({ ...f, rare: v })} />
           <Check testid="plant-variegated-checkbox" label="Variegada (aparece na aba Variegadas)" checked={f.variegated} onChange={(v) => setF({ ...f, variegated: v })} />
           <Check testid="plant-novidade-checkbox" label="Novidade (mostra o selo “Novidade” no catálogo)" checked={f.novidade} onChange={(v) => setF({ ...f, novidade: v })} />

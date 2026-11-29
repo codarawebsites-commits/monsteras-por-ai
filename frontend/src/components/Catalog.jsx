@@ -20,10 +20,22 @@ export const Catalog = () => {
   }, []);
   const list = cat === "todas" ? plants : cat === "variegadas" ? plants.filter((p) => p.variegated) : plants.filter((p) => p.cat === cat);
   const info = CATEGORIES.find((c) => c.id === cat);
+  const featured = plants.filter((p) => p.featured);
 
   return (
     <section id="catalogo" data-testid="catalog-section" className="bg-white/70 backdrop-blur-[2px] py-24 sm:py-32 rounded-t-[48px] relative">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
+        {featured.length > 0 && (
+          <Reveal className="mb-20" data-testid="featured-section">
+            <div className="flex items-center gap-3 mb-8">
+              <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-brown">★ Destaques da semana</span>
+              <span className="h-px flex-1 bg-tan/50" />
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-12">
+              {featured.slice(0, 4).map((p, i) => <Card key={p.id} p={p} i={i} onCare={setCare} />)}
+            </div>
+          </Reveal>
+        )}
         <Reveal className="grid lg:grid-cols-12 gap-8 items-end mb-12">
           <div className="lg:col-span-7">
             <Eyebrow>Catálogo de mudas</Eyebrow>

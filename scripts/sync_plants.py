@@ -20,7 +20,11 @@ async def main():
         if existing is None:
             await db.plants.insert_one(dict(p))
         else:
-            await db.plants.update_one({"id": p["id"]}, {"$set": {k: p[k] for k in FIELDS}})
+            upd = {k: p[k] for k in FIELDS}
+            for k in ("stock", "featured"):
+                if k not in existing and k in p:
+                    upd[k] = p[k]
+            await db.plants.update_one({"id": p["id"]}, {"$set": upd})
     for rid in REMOVED:
         await db.plants.update_one({"id": rid}, {"$set": {"deleted": True}})
     print(await db.plants.count_documents({"deleted": {"$ne": True}}))

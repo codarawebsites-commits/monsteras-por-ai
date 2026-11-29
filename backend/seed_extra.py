@@ -68,9 +68,15 @@ NEW = [
      "Meia-sombra luminosa", "Substrato sempre úmido, nunca secar de todo", "fa0fe506717d64597fb857b31a22ec720ae6289be2cb70f8ca37698ccb8feff3", False, False, True),
     ("co-illustris", "alocasias", "Colocasia Illustris", "Folhas negras", "Taro Imperial, Orelha-de-elefante-negra", "Folhas aveludadas quase pretas com nervuras verdes. Ama calor, luz e muita água.",
      "Sol da manhã ou meia-sombra", "Solo sempre úmido, gosta de muita água", "174561a6be986018735f38c2d23c43b9f4744922f4c84f96dcc83fa70225cd0d", False, False, True),
+    ("p-billietiae", "philodendros", "Philodendron Billietiae", "Pecíolo laranja", "Filodendro Billietiae", "Folhas longas e onduladas com pecíolos (hastes) laranja vibrante. Um colecionável de destaque.",
+     "Luz filtrada intensa, sem sol direto", "Quando os 3 cm do topo secarem", "bed02ba0af484e5341fda898d0c0e1528c4e0d27aa624f97fba22667ac484da2", True, False, True),
+    ("p-narrow", "philodendros", "Philodendron Narrow", "Folhas recortadas", "Filodendro Jungle Boogie", "Folhas compridas e profundamente serrilhadas, visual exuberante. Cresce bem com tutor.",
+     "Luz difusa ou meia-sombra", "Quando o topo do substrato secar", "c158fc922ed7679b6aa3b1243522f4e7541e6774f96cb072ae5d95309d341a70", False, False, True),
 ]
 
 REMOVED = {"m-adansonii"}
+ORDER_OVERRIDE = {"p-billietiae": -1}
+FEATURED = {"p-billietiae", "m-thai", "cal-red", "o-jiboia-marble"}
 
 # more natural-looking photos for previously generated images
 IMG_OVERRIDES = {
@@ -107,6 +113,8 @@ NEW_TIPS = {
     "o-samambaia-azul": "Phlebodium perdoa esquecimentos e aceita mais luz. Os rizomas azulados rastejam pela superfície — não os enterre. Use substrato bem aerado.",
     "o-samambaia-metro": "Gosta de ar úmido e luz suave. Mantenha o substrato sempre úmido e longe de ar-condicionado e vento seco.",
     "co-illustris": "Quanto mais luz suave, mais escura e aveludada fica a folha. Adora água e calor; no inverno pode descansar e rebrota na primavera.",
+    "p-billietiae": "O charme são os pecíolos laranja: dê luz filtrada forte para realçá-los. Use tutor de musgo e mantenha umidade alta.",
+    "p-narrow": "Folhas recortadas que adoram umidade e um tutor para subir. Luz indireta e rega quando o topo secar deixam a planta cheia.",
 }
 
 
@@ -119,7 +127,9 @@ def _enrich(p):
 
 SEED = [_enrich(p) for p in BASE] + [
     {"id": i, "cat": c, "name": n, "tag": t, "popular": pop, "summary": s, "light": li, "water": w, "tips": NEW_TIPS[i],
-     "img": G + img + ".jpeg", "available": True, "rare": r, "variegated": v, "novidade": nov, "order": ORDER[c] * 100 + 50 + k}
+     "img": G + img + ".jpeg", "available": True, "rare": r, "variegated": v, "novidade": nov,
+     "order": ORDER_OVERRIDE.get(i, ORDER[c] * 100 + 50 + k)}
     for k, (i, c, n, t, pop, s, li, w, img, r, v, nov) in enumerate(NEW)
 ]
 SEED = [{**p, "order": p["order"] if p["id"] in {x[0] for x in NEW} else ORDER[p["cat"]] * 100 + idx} for idx, p in enumerate(SEED)]
+SEED = [{**p, "stock": (3 if p.get("rare") else 4 if p.get("novidade") else 8), "featured": p["id"] in FEATURED} for p in SEED]

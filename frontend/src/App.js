@@ -11,6 +11,7 @@ import { Marquee } from "./components/Marquee";
 import { Bento } from "./components/Bento";
 import { Catalog } from "./components/Catalog";
 import { Spotlight } from "./components/Spotlight";
+import { PlantAssistant } from "./components/PlantAssistant";
 import { HowTo } from "./components/HowTo";
 import { Footer } from "./components/Footer";
 import { FloatingWA } from "./components/FloatingWA";
@@ -28,6 +29,7 @@ function Landing() {
         <Bento />
         <Catalog />
         <Spotlight />
+        <PlantAssistant />
         <HowTo />
         <InstaGallery />
       </main>
