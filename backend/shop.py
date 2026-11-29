@@ -15,7 +15,7 @@ from storage import put_object, get_object, init_storage, APP_NAME
 from seed_plants import SEED
 
 log = logging.getLogger("shop")
-Cat = Literal["monsteras", "anthurios", "philodendros", "begonias", "outras"]
+Cat = Literal["monsteras", "anthurios", "philodendros", "alocasias", "begonias", "outras"]
 
 
 class PlantIn(BaseModel):

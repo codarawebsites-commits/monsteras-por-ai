@@ -30,8 +30,9 @@ export const CATEGORIES = [
   { id: "monsteras", label: "Monsteras", blurb: "Fenestrações icônicas, do clássico ao colecionável." },
   { id: "anthurios", label: "Anthurios", blurb: "Veludo, nervuras prateadas e formas esculturais." },
   { id: "philodendros", label: "Philodendros", blurb: "Folhas largas, dramáticas e de crescimento vigoroso." },
+  { id: "alocasias", label: "Alocasias & Colocasias", blurb: "Orelhas-de-elefante, taros e folhas gigantes e esculturais." },
   { id: "begonias", label: "Begônias", blurb: "Pintas, versos vinho e padrões hipnotizantes." },
-  { id: "outras", label: "Outras folhagens", blurb: "Alocasias, Calatheas e preciosidades de folha." },
+  { id: "outras", label: "Outras folhagens", blurb: "Calatheas e outras preciosidades de folha." },
 ];
 
 export const PLANTS = [
