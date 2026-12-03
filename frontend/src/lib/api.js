@@ -9,7 +9,12 @@ api.interceptors.request.use((cfg) => {
   return cfg;
 });
 
-export const imgSrc = (img) => (!img ? "" : img.startsWith("http") ? img : `${BACKEND}${img}`);
+export const imgSrc = (img) => {
+  if (!img) return "";
+  if (img.startsWith("http")) return img;
+  if (img.startsWith("/images/")) return `${process.env.PUBLIC_URL || ""}${img}`;
+  return `${BACKEND}${img}`;
+};
 
 export const errMsg = (e) => {
   const d = e?.response?.data?.detail;

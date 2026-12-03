@@ -11,7 +11,7 @@ import { PlantForm } from "./PlantForm";
 const catLabel = (id) => CATEGORIES.find((c) => c.id === id)?.label ?? id;
 
 const Item = ({ p, onEdit, onToggle, onDelete }) => (
-  <li data-testid={`admin-plant-${p.id}`} className="flex items-center gap-2 sm:gap-4 bg-white rounded-2xl p-3 pr-2 sm:pr-4 border border-[#064e3b]/10">
+  <li data-testid={`admin-plant-${p.id}`} className="flex items-center gap-2 sm:gap-4 bg-white rounded-2xl p-3 pr-2 sm:pr-4 border border-[#203c32]/10">
     <img src={imgSrc(p.img)} alt="" className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl object-cover bg-mint shrink-0" />
     <div className="min-w-0 flex-1">
       <p className="font-display text-forest text-base sm:text-lg leading-tight line-clamp-2">{p.name}</p>
@@ -19,9 +19,9 @@ const Item = ({ p, onEdit, onToggle, onDelete }) => (
     </div>
     <label className="hidden sm:flex items-center gap-2 text-xs text-forest/80">
       {p.available ? "Disponível" : "Esgotada"}
-      <Switch className="data-[state=checked]:bg-[#16a34a]" data-testid={`admin-toggle-${p.id}`} checked={p.available} onCheckedChange={() => onToggle(p)} />
+      <Switch className="data-[state=checked]:bg-[#61785d]" data-testid={`admin-toggle-${p.id}`} checked={p.available} onCheckedChange={() => onToggle(p)} />
     </label>
-    <Switch className="sm:hidden data-[state=checked]:bg-[#16a34a]" data-testid={`admin-toggle-m-${p.id}`} checked={p.available} onCheckedChange={() => onToggle(p)} />
+    <Switch className="sm:hidden data-[state=checked]:bg-[#61785d]" data-testid={`admin-toggle-m-${p.id}`} checked={p.available} onCheckedChange={() => onToggle(p)} />
     <button data-testid={`admin-edit-${p.id}`} onClick={() => onEdit(p)} className="p-2 rounded-full hover:bg-mint text-forest" aria-label="Editar"><Pencil className="w-4 h-4" /></button>
     <button data-testid={`admin-delete-${p.id}`} onClick={() => onDelete(p)} className="p-2 rounded-full hover:bg-red-50 text-red-600" aria-label="Excluir"><Trash2 className="w-4 h-4" /></button>
   </li>
@@ -55,7 +55,7 @@ export default function AdminDashboard() {
 
   return (
     <div className="min-h-screen bg-mint font-body">
-      <header className="bg-white border-b border-[#064e3b]/10">
+      <header className="bg-white border-b border-[#203c32]/10">
         <div className="max-w-4xl mx-auto px-5 h-16 flex items-center justify-between">
           <Logo />
           <div className="flex items-center gap-1">

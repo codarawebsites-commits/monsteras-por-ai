@@ -6,7 +6,7 @@ const Row = () => (
     {MARQUEE.map((n) => (
       <span key={n} className="flex items-center gap-10">
         <span className="font-display italic text-4xl sm:text-6xl text-white whitespace-nowrap">{n}</span>
-        <LeafMark className="w-8 h-8 sm:w-10 sm:h-10" leaf="#84cc16" cut="#064e3b" />
+        <LeafMark className="w-8 h-8 sm:w-10 sm:h-10" leaf="#d8c59a" cut="#203c32" />
       </span>
     ))}
   </div>

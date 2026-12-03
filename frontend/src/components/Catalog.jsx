@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Reveal, Eyebrow } from "./Reveal";
 import { CareDialog } from "./CareDialog";
 import { PlantCard as Card } from "./PlantCard";
-import { CATEGORIES, PLANTS } from "../data/plants";
+import { CATEGORIES, PLANTS, STORE } from "../data/plants";
 import { api } from "../lib/api";
 
 export const Catalog = () => {
@@ -11,7 +11,17 @@ export const Catalog = () => {
   const [plants, setPlants] = useState(PLANTS);
   const [care, setCare] = useState(null);
   useEffect(() => {
-    api.get("/plants").then((r) => { if (Array.isArray(r.data) && r.data.length) setPlants(r.data); }).catch(() => {});
+    api.get("/plants").then((r) => {
+      if (!Array.isArray(r.data)) return;
+      const savedById = new Map(r.data.map((p) => [p.id, p]));
+      const curatedIds = new Set(PLANTS.map((p) => p.id));
+      const curated = PLANTS.map((p) => {
+        const saved = savedById.get(p.id);
+        return saved ? { ...p, available: saved.available ?? p.available, stock: saved.stock ?? p.stock } : p;
+      });
+      const additions = r.data.filter((p) => !curatedIds.has(p.id));
+      setPlants([...curated, ...additions]);
+    }).catch(() => {});
   }, []);
   useEffect(() => {
     const on = (e) => setCat(e.detail);
@@ -44,7 +54,12 @@ export const Catalog = () => {
             </h2>
           </div>
           <p data-testid="catalog-blurb" className="lg:col-span-5 text-forest/70 text-base lg:text-right">
-            {info ? info.blurb : "Todas as mudas são enviadas sob encomenda. Toque em “Quero essa!” e fale direto com a gente."}
+            <>
+              {info ? info.blurb : "Veja as plantas da nossa coleção e consulte disponibilidade, tamanho e valor pelo WhatsApp."}
+              <span className="mt-4 block rounded-2xl bg-sage/60 px-4 py-3 text-left text-sm text-forest">
+                {STORE.delivery}
+              </span>
+            </>
           </p>
         </Reveal>
         <div className="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-12 -mx-5 px-5 sm:mx-0 sm:px-0">

@@ -25,12 +25,12 @@ const Badge = () => (
   <div className="absolute -left-10 bottom-10 w-32 h-32 sm:w-36 sm:h-36 z-20">
     <svg viewBox="0 0 100 100" className="w-full h-full animate-spin-slow">
       <defs><path id="circ" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0" /></defs>
-      <circle cx="50" cy="50" r="49" fill="#d9b98f" />
+      <circle cx="50" cy="50" r="49" fill="#d8c59a" />
       <text fontSize="9.2" letterSpacing="2.4" fill="#4a2f1a" fontFamily="Bricolage Grotesque" fontWeight="700">
-        <textPath href="#circ">MUDAS SOB ENCOMENDA • GOIATUBA GO •</textPath>
+        <textPath href="#circ">FOTOS REAIS • ENTREGA EM GOIATUBA •</textPath>
       </text>
     </svg>
-    <div className="absolute inset-0 grid place-items-center"><LeafMark className="w-10 h-10" leaf="#064e3b" cut="#d9b98f" /></div>
+    <div className="absolute inset-0 grid place-items-center"><LeafMark className="w-10 h-10" leaf="#203c32" cut="#d8c59a" /></div>
   </div>
 );
 
@@ -57,19 +57,19 @@ export const Hero = () => {
         <motion.div style={{ y: textY }} className="lg:col-span-7 relative z-10">
           <motion.p initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2, duration: 0.8, ease }}
             className="font-mono text-xs uppercase tracking-[0.3em] text-brown flex items-center gap-3 mb-6">
-            <span className="w-10 h-px bg-tan" /> Ateliê de folhagens · {STORE.city}
+            <span className="w-10 h-px bg-tan" /> Curadoria de folhagens · {STORE.city}
           </motion.p>
           <h1 data-testid="hero-title" className="font-display text-forest text-[13vw] sm:text-7xl lg:text-[7.4rem] leading-[0.9] tracking-[-0.035em]">
             {lines.map(([c, cls], i) => <Line key={i} i={i} className={cls}>{c}</Line>)}
           </h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.95, duration: 0.9, ease }}
             className="mt-8 max-w-md text-base sm:text-lg text-forest/75 leading-relaxed">
-            Monsteras, Anthurios, Philodendros, Begônias e folhagens raras. Mudas selecionadas uma a uma — encomende direto pelo WhatsApp.
+            Plantas da nossa coleção, fotografadas por aqui e escolhidas com carinho. Entrega local em Goiatuba; para outras regiões, consulte disponibilidade e frete pelo WhatsApp.
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.1, duration: 0.9, ease }}
             className="mt-10 flex flex-wrap gap-3">
             <a data-testid="hero-whatsapp-btn" href={waLink()} target="_blank" rel="noreferrer"
-              className="group inline-flex items-center gap-3 rounded-full bg-vivo text-white h-14 pl-5 pr-7 font-semibold shadow-[0_18px_40px_-14px_rgba(22,163,74,0.7)] hover:bg-forest transition-colors duration-300">
+            className="group inline-flex items-center gap-3 rounded-full bg-vivo text-white h-14 pl-5 pr-7 font-semibold shadow-[0_18px_40px_-14px_rgba(32,60,50,0.38)] hover:bg-forest transition-colors duration-300">
               <span className="grid place-items-center w-9 h-9 rounded-full bg-white/15 transition-transform duration-500 group-hover:rotate-[360deg]"><WhatsIcon /></span>
               Encomendar mudas
             </a>
@@ -88,9 +88,9 @@ export const Hero = () => {
           <motion.div initial={{ clipPath: "inset(100% 0% 0% 0% round 999px 999px 32px 32px)" }}
             animate={{ clipPath: "inset(0% 0% 0% 0% round 999px 999px 32px 32px)" }}
             transition={{ duration: 1.5, delay: 0.5, ease }} style={{ rotateX: rx, rotateY: ry }}
-            className="relative mx-auto w-[82%] sm:w-[70%] lg:w-full aspect-[3/4] overflow-hidden bg-forest shadow-[0_40px_80px_-30px_rgba(6,78,59,0.55)]">
-            <motion.img style={{ y: imgY, scale: 1.18 }} src={IMG.canopy} alt="Folhas de Monstera" className="w-full h-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#064e3b]/70 via-transparent to-transparent" />
+            className="relative mx-auto w-[82%] sm:w-[70%] lg:w-full aspect-[3/4] overflow-hidden bg-forest shadow-[0_40px_80px_-30px_rgba(32,60,50,0.48)]">
+            <motion.img style={{ y: imgY, scale: 1.18 }} src={IMG.canopy} alt="Philodendron Gergaji Gold da coleção" className="w-full h-full object-cover object-center" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#203c32]/70 via-transparent to-transparent" />
             <div className="absolute bottom-6 right-6 left-6 top-6 flex flex-col items-end justify-between text-white">
               <span className="font-mono text-[11px] tracking-widest uppercase opacity-90 self-start">N° 001</span>
               <span className="font-display italic text-2xl text-right">Monstera<br />Deliciosa</span>

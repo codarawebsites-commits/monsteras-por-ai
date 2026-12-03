@@ -12,7 +12,7 @@ const Tile = ({ src, title, sub, cat, className, testid }) => (
     whileHover="hover" className={`group relative overflow-hidden rounded-[28px] bg-forest text-left min-h-[260px] ${className}`}>
     <motion.img variants={{ hover: { scale: 1.08 } }} transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
       src={src} alt={title} className="absolute inset-0 w-full h-full object-cover" />
-    <div className="absolute inset-0 bg-gradient-to-t from-[#064e3b]/95 via-[#064e3b]/35 to-transparent" />
+    <div className="absolute inset-0 bg-gradient-to-t from-[#203c32]/95 via-[#203c32]/35 to-transparent" />
     <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7 flex items-end justify-between gap-4 text-white">
       <div>
         <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-lime">{sub}</p>
@@ -39,21 +39,21 @@ export const Bento = () => (
       </Reveal>
       <div className="grid grid-cols-1 md:grid-cols-4 md:grid-rows-[300px_300px] gap-4">
         <Reveal className="md:col-span-2 md:row-span-2 h-full"><Tile testid="bento-monsteras" cat="monsteras" src={IMG.heroLeaf} sub="01 · Coleção" title="Monsteras" className="w-full h-full min-h-[420px]" /></Reveal>
-        <Reveal delay={0.08} className="md:col-span-1 h-full"><Tile testid="bento-anthurios" cat="anthurios" src={img("a-clarinervium")} sub="02" title="Anthurios" className="w-full h-full" /></Reveal>
+        <Reveal delay={0.08} className="md:col-span-1 h-full"><Tile testid="bento-anthurios" cat="anthurios" src={img("a-pentaphyllum")} sub="02" title="Anthurios" className="w-full h-full" /></Reveal>
         <Reveal delay={0.16} className="md:col-span-1 h-full">
-          <div data-testid="bento-claim" className="h-full min-h-[260px] rounded-[28px] bg-[#d9b98f] p-7 flex flex-col justify-between">
-            <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-[#4a2f1a]">Mudas sob encomenda</p>
+          <div data-testid="bento-claim" className="h-full min-h-[260px] rounded-[28px] bg-[#d8c59a] p-7 flex flex-col justify-between">
+            <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-[#4a2f1a]">Entrega local em Goiatuba</p>
             <p className="font-display text-[#3b2414] text-3xl leading-[1.05]">Cada muda sai com <em className="italic">guia de cuidados</em> do nosso jeito.</p>
           </div>
         </Reveal>
-        <Reveal delay={0.1} className="md:col-span-1 h-full"><Tile testid="bento-begonias" cat="begonias" src={img("b-maculata")} sub="03" title="Begônias" className="w-full h-full" /></Reveal>
+        <Reveal delay={0.1} className="md:col-span-1 h-full"><Tile testid="bento-outras" cat="outras" src={img("o-comigo-ninguem-pode")} sub="03" title="Outras folhagens" className="w-full h-full" /></Reveal>
         <Reveal delay={0.18} className="md:col-span-1 h-full"><Tile testid="bento-philodendros" cat="philodendros" src={IMG.philo} sub="04" title="Philodendros" className="w-full h-full" /></Reveal>
       </div>
       <Reveal delay={0.08} className="mt-4">
         <button data-testid="bento-variegadas-banner" onClick={() => { window.dispatchEvent(new CustomEvent("pick-cat", { detail: "variegadas" })); scrollToId("catalogo"); }}
           className="group relative w-full overflow-hidden rounded-[32px] min-h-[300px] text-left">
-          <img src={IMG.variegada} alt="Variegadas" className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#3b2414]/95 via-[#3b2414]/70 to-transparent" />
+          <img src={IMG.variegada} alt="Epipremnum Pinnatum Variegata" className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#203c32]/95 via-[#203c32]/70 to-transparent" />
           <div className="relative z-[1] max-w-xl p-8 sm:p-12 text-white">
             <span className="inline-flex items-center gap-2 rounded-full bg-pink/90 text-forest px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.25em]"><Sparkles className="w-3.5 h-3.5" /> Edição rara</span>
             <h3 className="font-display text-5xl sm:text-6xl lg:text-7xl leading-[0.95] mt-5">Variegadas</h3>

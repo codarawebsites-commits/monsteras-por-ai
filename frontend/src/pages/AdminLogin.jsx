@@ -26,7 +26,7 @@ export default function AdminLogin() {
     }
   };
 
-  const input = "w-full h-12 rounded-xl border border-[#064e3b]/15 bg-white px-4 text-forest outline-none focus:border-[#16a34a] transition-colors";
+  const input = "w-full h-12 rounded-xl border border-[#203c32]/15 bg-white px-4 text-forest outline-none focus:border-[#61785d] transition-colors";
   return (
     <div className="min-h-screen bg-mint font-body grid place-items-center px-5">
       <form onSubmit={submit} data-testid="admin-login-form" className="w-full max-w-sm bg-white rounded-[28px] p-8 shadow-[0_30px_60px_-30px_rgba(6,78,59,0.4)]">

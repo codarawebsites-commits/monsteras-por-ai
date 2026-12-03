@@ -1,4 +1,5 @@
 const u = (id) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1200&q=80`;
+const plantPhoto = (filename) => `/images/plants/${filename}.jpg`;
 
 export const STORE = {
   name: "Monsteras por aí",
@@ -7,42 +8,45 @@ export const STORE = {
   instagram: "@monsterasporai",
   instagramUrl: "https://instagram.com/monsterasporai",
   facebookUrl: "https://www.facebook.com/share/g/1QB7GW1DUG/?mibextid=wwXIfr",
-  pickup: "Retire em Goiatuba ou combine a entrega.",
+  pickup: "Retirada em Goiatuba ou entrega local. Para outras regiões, consulte disponibilidade e frete.",
+  delivery: "Entrega local em Goiatuba. Para outros endereços e cidades, consulte disponibilidade e frete pelo WhatsApp.",
   city: "Goiatuba · Goiás",
 };
 
 export const waLink = (plant, sold = false, rare = false) => {
   const msg = plant && sold
     ? `Olá, Monsteras por aí! Vi que a muda de ${plant} está esgotada. Podem me avisar quando chegar?`
-    : rare
-    ? "Olá, Monsteras por aí! Quero encomendar uma muda de uma planta rara, qual me recomendaria, alguma que tenha no ateliê?"
     : plant
-    ? `Olá, Monsteras por aí! Quero encomendar uma muda de ${plant}. Está disponível?`
-    : "Olá, Monsteras por aí! Quero conhecer as mudas disponíveis.";
+    ? `Olá, Monsteras por aí! Tenho interesse em ${plant}. Pode me informar disponibilidade, tamanho, valor e entrega?`
+    : rare
+    ? "Olá, Monsteras por aí! Quero conhecer as plantas raras disponíveis."
+    : "Olá, Monsteras por aí! Quero conhecer as mudas disponíveis e consultar a entrega para minha região.";
   return `https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent(msg)}`;
 };
 
 export const IMG = {
-  heroLeaf: u("1525498128493-380d1990a112"),
-  canopy: u("1636525653613-2a3a05c00759"),
-  dark: u("1493673272479-a20888bcee10"),
-  jungle: u("1551970634-747846a548cb"),
-  philo: u("1461887197298-4b315a1472f5"),
-  variegada: "https://static.prod-images.emergentagent.com/jobs/1fda9af5-46c1-4bb0-bbb3-74c60d4dd7b9/images/0794ae4c9d2d7f738f7d158a7c8f70db2bd3a08989fe646fa130d4fbd1cbc1fc.jpeg",
+  heroLeaf: plantPhoto("monstera-thai-constellation"),
+  canopy: plantPhoto("philodendron-gergaji-gold"),
+  dark: plantPhoto("philodendron-black-princess"),
+  jungle: plantPhoto("philodendron-melanochrysum"),
+  philo: plantPhoto("philodendron-melanochrysum"),
+  variegada: plantPhoto("epipremnum-pinnatum-variegata"),
 };
 
 export const CATEGORIES = [
-  { id: "monsteras", label: "Monsteras", blurb: "Fenestrações icônicas, do clássico ao colecionável." },
-  { id: "anthurios", label: "Anthurios", blurb: "Veludo, nervuras prateadas e formas esculturais." },
-  { id: "philodendros", label: "Philodendros", blurb: "Folhas largas, dramáticas e de crescimento vigoroso." },
-  { id: "alocasias", label: "Alocasias & Colocasias", blurb: "Orelhas-de-elefante, taros e folhas gigantes e esculturais." },
-  { id: "begonias", label: "Begônias", blurb: "Pintas, versos vinho e padrões hipnotizantes." },
-  { id: "variegadas", label: "Variegadas", blurb: "Folhas pintadas de branco, creme e rosa — as joias da coleção." },
-  { id: "outras", label: "Outras folhagens", blurb: "Calatheas e outras preciosidades de folha." },
+  { id: "monsteras", label: "Monsteras", blurb: "De folhas recortadas a padrões variegados: conheça as Monsteras da coleção." },
+  { id: "anthurios", label: "Antúrios", blurb: "Folhagens tropicais com formas marcantes e presença escultural." },
+  { id: "philodendros", label: "Philodendros", blurb: "Uma seleção de folhas expressivas, do verde intenso ao dourado." },
+  { id: "alocasias", label: "Alocasias & Colocasias", blurb: "Orelhas-de-elefante e folhas esculturais." },
+  { id: "begonias", label: "Begônias", blurb: "Folhas decorativas com padrões marcantes." },
+  { id: "outras", label: "Outras folhagens", blurb: "Jiboias, singônios, caládios e outras espécies para trazer mais verde para casa." },
+  { id: "variegadas", label: "Variegadas", blurb: "Folhas com desenhos e variações naturais de cor. Consulte disponibilidade pelo WhatsApp." },
 ];
 
+const basicCare = "Regue quando o topo do substrato começar a secar.";
+
 export const PLANTS = [
-  { id: "m-deliciosa", cat: "monsteras", name: "Monstera Deliciosa", tag: "Clássico", light: "Luz difusa", care: "Rega moderada", img: u("1525498128493-380d1990a112") },
+{ id: "m-deliciosa", cat: "monsteras", name: "Monstera Deliciosa", tag: "Clássico", light: "Luz difusa", care: "Rega moderada", img: u("1525498128493-380d1990a112") },
   { id: "m-thai", cat: "monsteras", name: "Monstera Thai Constellation", tag: "Rara", light: "Luz filtrada", care: "Substrato aerado", img: u("1636525653613-2a3a05c00759") },
   { id: "m-vaso", cat: "monsteras", name: "Monstera Deliciosa em vaso", tag: "Pronta p/ presente", light: "Luz difusa", care: "Rega semanal", img: u("1614594975525-e45190c55d0b") },
   { id: "a-clarinervium", cat: "anthurios", name: "Anthurium Clarinervium", tag: "Veludo", light: "Luz suave", care: "Substrato drenável", img: u("1603436326446-74e2d65f3168") },
@@ -57,6 +61,29 @@ export const PLANTS = [
   { id: "o-alocasia-polly", cat: "outras", name: "Alocasia Amazonica", tag: "Nervuras brancas", light: "Luz indireta", care: "Rega moderada", img: u("1675687774174-085f47ca9693") },
   { id: "o-alocasia", cat: "outras", name: "Alocasia Frydek", tag: "Escultural", light: "Luz filtrada", care: "Umidade alta", img: u("1743428634981-f8849a8a7824") },
   { id: "o-mix", cat: "outras", name: "Mix de folhagens", tag: "Sob consulta", light: "Variada", care: "Orientamos você", img: u("1599396929409-04afdd5e2a21") },
+  { id: "p-gergaji-gold", cat: "philodendros", name: "Philodendron Gergaji Gold", tag: "Folhas douradas", light: "Luz indireta clara", care: basicCare, img: plantPhoto("philodendron-gergaji-gold"), featured: true },
+  { id: "p-warscewiczii-aurea", cat: "philodendros", name: "Philodendron Warscewiczii 'Aurea'", popular: "Selloum Gold · Filodendro Neon Gold", tag: "Aurea", light: "Luz indireta clara", care: basicCare, img: plantPhoto("philodendron-warscewiczii-aurea"), rare: true },
+  { id: "cal-sheer-magic", cat: "outras", name: "Caladium Sheer Magic", tag: "Caladium", light: "Luz filtrada", care: "Mantenha o substrato levemente úmido.", img: plantPhoto("caladium-sheer-magic") },
+  { id: "o-jiboia-neon-gold", cat: "outras", name: "Jiboia Neon/Gold", tag: "Folhas neon", light: "Luz indireta", care: basicCare, img: plantPhoto("jiboia-neon-gold") },
+  { id: "m-adansonii", cat: "monsteras", name: "Monstera Adansonii", tag: "Folhas recortadas", light: "Luz indireta", care: "Regue quando o substrato começar a secar.", img: plantPhoto("monstera-adansonii") },
+  { id: "p-houtianum", cat: "philodendros", name: "Philodendron Houtianum", tag: "Folhagem tropical", light: "Luz indireta", care: basicCare, img: plantPhoto("philodendron-houtianum") },
+  { id: "p-roxo-congo", cat: "philodendros", name: "Roxo Congo", tag: "Folhas arroxeadas", light: "Luz indireta", care: basicCare, img: plantPhoto("roxo-congo") },
+  { id: "p-green-congo", cat: "philodendros", name: "Green Congo", tag: "Folhas verdes", light: "Luz indireta", care: basicCare, img: plantPhoto("green-congo") },
+  { id: "p-imperial-green", cat: "philodendros", name: "Imperial Green", tag: "Porte escultural", light: "Luz indireta", care: basicCare, img: plantPhoto("imperial-green") },
+  { id: "p-mamei", cat: "philodendros", name: "Philodendron Mamei", tag: "Folhas prateadas", light: "Luz indireta clara", care: basicCare, img: plantPhoto("philodendron-mamei") },
+  { id: "o-jiboia-variegata", cat: "outras", name: "Jiboia Variegata", tag: "Variegada", light: "Luz indireta clara", care: basicCare, img: plantPhoto("jiboia-variegata"), variegated: true },
+  { id: "p-black-princess", cat: "philodendros", name: "Black Princess", tag: "Folhagem escura", light: "Luz indireta", care: basicCare, img: plantPhoto("philodendron-black-princess"), featured: true },
+  { id: "o-epipremnum-pinnatum", cat: "outras", name: "Epipremnum Pinnatum Variegata", tag: "Variegada", light: "Luz indireta clara", care: basicCare, img: plantPhoto("epipremnum-pinnatum-variegata"), variegated: true },
+  { id: "a-pentaphyllum", cat: "anthurios", name: "Anthurium Pentaphyllum", tag: "Folhas recortadas", light: "Luz indireta", care: basicCare, img: plantPhoto("anthurium-pentaphyllum") },
+  { id: "o-singonio-variegata", cat: "outras", name: "Singônio Variegata", tag: "Variegada", light: "Luz indireta", care: basicCare, img: plantPhoto("singonio-variegata"), variegated: true },
+  { id: "p-anittae", cat: "philodendros", name: "Philodendron Anittae", tag: "Folhagem tropical", light: "Luz indireta", care: basicCare, img: plantPhoto("philodendron-anittae") },
+  { id: "o-comigo-ninguem-pode", cat: "outras", name: "Comigo Ninguém Pode", tag: "Folhagem tropical", light: "Luz indireta", care: basicCare, img: plantPhoto("comigo-ninguem-pode") },
+  { id: "p-cara-de-cavalo", cat: "philodendros", name: "Philodendron Cara-de-Cavalo", tag: "Folhas recortadas", light: "Luz indireta", care: basicCare, img: plantPhoto("philodendron-cara-de-cavalo") },
+  { id: "p-sp", cat: "philodendros", name: "Philodendron S.P.", tag: "Colecionável", light: "Luz indireta", care: basicCare, img: plantPhoto("philodendron-sp") },
+  { id: "o-singonio-variegata-verde", cat: "outras", name: "Singônio Variegata (Verde)", tag: "Variegada", light: "Luz indireta", care: basicCare, img: plantPhoto("singonio-variegata-verde"), variegated: true },
 ];
 
-export const MARQUEE = ["Monstera Deliciosa", "Anthurium Clarinervium", "Philodendron Melanochrysum", "Begônia Maculata", "Alocasia", "Calathea", "Thai Constellation", "Jiboia", "Samambaia"];
+export const MARQUEE = [
+  "Monstera Thai Constellation", "Philodendron Gergaji Gold", "Caladium Sheer Magic", "Anthurium Pentaphyllum",
+  "Jiboia Variegata", "Philodendron Mamei", "Singônio Variegata", "Monstera Adansonii",
+];

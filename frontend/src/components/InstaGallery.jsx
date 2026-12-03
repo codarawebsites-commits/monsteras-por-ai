@@ -33,11 +33,10 @@ export const InstaGallery = () => {
             <Reveal key={p.id} delay={(i % 4) * 0.06}>
               <a data-testid={`instagram-post-${i}`} href={p.permalink} target="_blank" rel="noreferrer"
                 className="group relative block aspect-square overflow-hidden rounded-[22px] bg-mint">
-                <img src={p.media_type === "VIDEO" ? p.thumbnail_url : p.media_url} alt={p.caption?.slice(0, 80) || "Post do Instagram"}
+                <img src={p.media_type === "VIDEO" ? p.thumbnail_url : p.media_url} alt="Foto de planta da Monsteras por aí"
                   loading="lazy" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
                 {p.media_type === "VIDEO" && <Play className="absolute top-3 right-3 w-5 h-5 text-white drop-shadow" />}
-                <div className="absolute inset-0 bg-[#064e3b]/0 group-hover:bg-[#064e3b]/70 transition-colors duration-500 flex items-end p-4">
-                  <p className="text-white text-sm line-clamp-3 opacity-0 group-hover:opacity-100 transition-opacity duration-500">{p.caption || "Ver no Instagram"}</p>
+                <div className="absolute inset-0 bg-[#203c32]/0 group-hover:bg-[#203c32]/30 transition-colors duration-500 flex items-end p-4">
                   <ArrowUpRight className="absolute top-3 left-3 w-5 h-5 text-white opacity-0 group-hover:opacity-100 transition-opacity" />
                 </div>
               </a>

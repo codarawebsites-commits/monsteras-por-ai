@@ -3,7 +3,7 @@ import { Reveal, Eyebrow } from "./Reveal";
 const steps = [
   ["01", "Escolha a muda", "Navegue pelo catálogo e toque em “Quero essa!” na planta que você quer."],
   ["02", "Fale no WhatsApp", "A mensagem já vai pronta. Confirmamos disponibilidade, tamanho e valor."],
-  ["03", "Receba e cuide", "Retire em Goiatuba ou combine a entrega. Sua muda vai com guia de cuidados."],
+  ["03", "Receba e cuide", "Fazemos entrega local em Goiatuba. Para outros endereços e cidades, consulte disponibilidade e frete pelo WhatsApp."],
 ];
 
 export const HowTo = () => (

@@ -1,27 +1,29 @@
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 
-html, body { background: #faf6ef; overflow-x: clip; }
-::selection { background: #84cc16; color: #064e3b; }
+html, body { background: #f5f2e9; overflow-x: clip; }
+::selection { background: #d8c59a; color: #203c32; }
 
 .font-display { font-family: "Fraunces", serif; font-optical-sizing: auto; font-variation-settings: "SOFT" 100; }
 .font-body { font-family: "Bricolage Grotesque", sans-serif; }
 .font-mono { font-family: "JetBrains Mono", monospace; }
 
-.bg-paper { background-color: #faf6ef; }
-.bg-sand { background-color: #efe2cc; }
-.bg-sand\/60 { background-color: rgba(239, 226, 204, 0.6); }
-.bg-sand\/85 { background-color: rgba(239, 226, 204, 0.85); }
-.bg-tan { background-color: #c9a27a; }
-.bg-brown { background-color: #8b5e3c; }
-.bg-pink { background-color: #f9c6d6; }
-.text-brown { color: #7a4f2e; }
-.text-tan-dark { color: #b07d4f; }
-.border-tan\/40 { border-color: rgba(201, 162, 122, 0.4); }
-.border-tan\/50 { border-color: rgba(201, 162, 122, 0.5); }
-.border-tan\/60 { border-color: rgba(201, 162, 122, 0.6); }
-.hover\:bg-sand:hover { background-color: #efe2cc; }
-.hover\:bg-brown:hover { background-color: #8b5e3c; }
+.bg-paper { background-color: #f5f2e9; }
+.bg-sand { background-color: #e9e5d9; }
+.bg-sand\/60 { background-color: rgba(233, 229, 217, 0.6); }
+.bg-sand\/85 { background-color: rgba(233, 229, 217, 0.85); }
+.bg-tan { background-color: #bdad93; }
+.bg-brown { background-color: #8b6248; }
+.bg-pink { background-color: #e7d7cf; }
+.bg-sage\/60 { background-color: rgba(218, 226, 213, 0.72); }
+.hover\:bg-sage\/60:hover { background-color: rgba(218, 226, 213, 0.72); }
+.text-brown { color: #805b43; }
+.text-tan-dark { color: #92775c; }
+.border-tan\/40 { border-color: rgba(189, 173, 147, 0.4); }
+.border-tan\/50 { border-color: rgba(189, 173, 147, 0.5); }
+.border-tan\/60 { border-color: rgba(189, 173, 147, 0.6); }
+.hover\:bg-sand:hover { background-color: #e9e5d9; }
+.hover\:bg-brown:hover { background-color: #8b6248; }
 
 .page-leaf-bg {
   position: fixed; inset: 0; z-index: 0; pointer-events: none;
@@ -31,19 +33,19 @@ html, body { background: #faf6ef; overflow-x: clip; }
 @media (min-width: 1024px) {
   .page-leaf-bg { background-size: 70% auto; background-position: right -10% center; opacity: 0.12; }
 }
-.bg-forest { background-color: #064e3b; }
-.bg-vivo { background-color: #16a34a; }
-.bg-lime { background-color: #84cc16; }
-.bg-mint { background-color: #ecfdf5; }
-.text-forest { color: #064e3b; }
-.text-vivo { color: #16a34a; }
-.text-lime { color: #a3e635; }
-.border-forest { border-color: #064e3b; }
-.hover\:bg-forest:hover { background-color: #064e3b; }
-.hover\:bg-lime:hover { background-color: #84cc16; }
-.hover\:bg-mint:hover { background-color: #ecfdf5; }
-.hover\:text-vivo:hover { color: #16a34a; }
-.hover\:text-forest:hover { color: #064e3b; }
+.bg-forest { background-color: #203c32; }
+.bg-vivo { background-color: #61785d; }
+.bg-lime { background-color: #d8c59a; }
+.bg-mint { background-color: #e5ede3; }
+.text-forest { color: #203c32; }
+.text-vivo { color: #61785d; }
+.text-lime { color: #e4d4a9; }
+.border-forest { border-color: #203c32; }
+.hover\:bg-forest:hover { background-color: #203c32; }
+.hover\:bg-lime:hover { background-color: #d8c59a; }
+.hover\:bg-mint:hover { background-color: #e5ede3; }
+.hover\:text-vivo:hover { color: #61785d; }
+.hover\:text-forest:hover { color: #203c32; }
 
 .grain { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E"); }
 

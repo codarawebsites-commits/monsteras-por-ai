@@ -20,7 +20,7 @@ const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
 function Landing() {
   return (
     <div className="App relative bg-paper font-body text-forest">
-      <div aria-hidden="true" className="page-leaf-bg" style={{ backgroundImage: `url(${process.env.PUBLIC_URL}/bg-gloriosum.jpg)` }} />
+      <div aria-hidden="true" className="page-leaf-bg" style={{ backgroundImage: `url(${process.env.PUBLIC_URL}/images/plants/philodendron-melanochrysum.jpg)` }} />
       <div className="relative z-[1]">
       <SmoothScroll />
       <Nav />

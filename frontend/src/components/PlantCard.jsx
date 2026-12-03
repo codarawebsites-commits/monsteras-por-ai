@@ -14,10 +14,10 @@ export const PlantCard = ({ p, i, onCare }) => {
   return (
     <motion.article layout data-testid={`plant-card-${p.id}`} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.6, delay: Math.min(i, 8) * 0.05, ease: [0.22, 1, 0.36, 1] }}
-      className="group flex flex-col">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[24px] bg-sand">
-        <img src={imgSrc(p.img)} alt={p.name} loading="lazy" className={`w-full h-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-110 ${sold ? "grayscale-[60%] opacity-80" : ""}`} />
-        <div className="absolute top-[16%] inset-x-4 flex flex-wrap gap-1.5">
+      className="group flex flex-col overflow-hidden rounded-[24px] border border-tan/40 bg-white/95 shadow-[0_18px_42px_-30px_rgba(32,62,52,0.48)] transition-transform duration-500 hover:-translate-y-1">
+      <div className="relative aspect-[4/5] overflow-hidden bg-sand">
+        <img src={imgSrc(p.img)} alt={p.name} loading="lazy" className={`w-full h-full object-cover object-center transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04] ${sold ? "grayscale-[60%] opacity-80" : ""}`} />
+        <div className="absolute top-4 inset-x-4 flex flex-wrap gap-1.5">
           {p.featured && <Chip testid={`featured-badge-${p.id}`} className="bg-forest text-lime"><Crown className="w-3 h-3" />Destaque</Chip>}
           {p.novidade && <Chip testid={`novidade-badge-${p.id}`} className="bg-[#f5a623] text-white shadow-lg animate-pulse"><Star className="w-3 h-3 fill-white" />Novidade</Chip>}
           <Chip className="bg-white/90 backdrop-blur text-forest">{p.tag || "Muda"}</Chip>
@@ -26,7 +26,7 @@ export const PlantCard = ({ p, i, onCare }) => {
           {sold && <Chip testid={`sold-badge-${p.id}`} className="bg-forest text-white">Esgotada</Chip>}
         </div>
       </div>
-      <div className="relative -mt-10 mx-2 flex-1 flex flex-col rounded-[22px] bg-white/95 backdrop-blur-md border border-tan/40 p-5 shadow-[0_20px_40px_-24px_rgba(107,68,35,0.45)]">
+      <div className="flex-1 flex flex-col p-5">
         <h3 className="font-display text-forest text-2xl leading-tight">{p.name}</h3>
         {p.popular && <p data-testid={`popular-${p.id}`} className="font-display italic text-brown text-base mt-0.5">({p.popular})</p>}
         {p.summary && <p className="text-sm text-forest/80 mt-3 leading-relaxed">{p.summary}</p>}
