@@ -27,7 +27,7 @@ const Badge = () => (
       <defs><path id="circ" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0" /></defs>
       <circle cx="50" cy="50" r="49" fill="#d8c59a" />
       <text fontSize="9.2" letterSpacing="2.4" fill="#4a2f1a" fontFamily="Bricolage Grotesque" fontWeight="700">
-        <textPath href="#circ">FOTOS REAIS • ENTREGA EM GOIATUBA •</textPath>
+        <textPath href="#circ">ENTREGA EM GOIATUBA • CONSULTE O FRETE •</textPath>
       </text>
     </svg>
     <div className="absolute inset-0 grid place-items-center"><LeafMark className="w-10 h-10" leaf="#203c32" cut="#d8c59a" /></div>
@@ -64,7 +64,7 @@ export const Hero = () => {
           </h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.95, duration: 0.9, ease }}
             className="mt-8 max-w-md text-base sm:text-lg text-forest/75 leading-relaxed">
-            Plantas da nossa coleção, fotografadas por aqui e escolhidas com carinho. Entrega local em Goiatuba; para outras regiões, consulte disponibilidade e frete pelo WhatsApp.
+            Plantas da nossa coleção, com orientação para você escolher as espécies certas para o seu espaço. Entrega local em Goiatuba; para outras regiões, consulte disponibilidade e frete pelo WhatsApp.
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.1, duration: 0.9, ease }}
             className="mt-10 flex flex-wrap gap-3">

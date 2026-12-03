@@ -26,7 +26,7 @@ export const waLink = (plant, sold = false, rare = false) => {
 
 export const IMG = {
   heroLeaf: plantPhoto("monstera-thai-constellation"),
-  canopy: plantPhoto("philodendron-gergaji-gold"),
+  canopy: u("1636525653613-2a3a05c00759"),
   dark: plantPhoto("philodendron-black-princess"),
   jungle: plantPhoto("philodendron-melanochrysum"),
   philo: plantPhoto("philodendron-melanochrysum"),
@@ -46,20 +46,20 @@ export const CATEGORIES = [
 const basicCare = "Regue quando o topo do substrato começar a secar.";
 
 export const PLANTS = [
-{ id: "m-deliciosa", cat: "monsteras", name: "Monstera Deliciosa", tag: "Clássico", light: "Luz difusa", care: "Rega moderada", img: u("1525498128493-380d1990a112") },
-  { id: "m-thai", cat: "monsteras", name: "Monstera Thai Constellation", tag: "Rara", light: "Luz filtrada", care: "Substrato aerado", img: u("1636525653613-2a3a05c00759") },
+  { id: "m-deliciosa", cat: "monsteras", name: "Monstera Deliciosa", tag: "Clássico", light: "Luz difusa", care: "Rega moderada", img: u("1636525653613-2a3a05c00759") },
+  { id: "m-thai", cat: "monsteras", name: "Monstera Thai Constellation", tag: "Rara", light: "Luz filtrada", care: "Substrato aerado", img: plantPhoto("monstera-thai-constellation") },
   { id: "m-vaso", cat: "monsteras", name: "Monstera Deliciosa em vaso", tag: "Pronta p/ presente", light: "Luz difusa", care: "Rega semanal", img: u("1614594975525-e45190c55d0b") },
   { id: "a-clarinervium", cat: "anthurios", name: "Anthurium Clarinervium", tag: "Veludo", light: "Luz suave", care: "Substrato drenável", img: u("1603436326446-74e2d65f3168") },
   { id: "a-crystallinum", cat: "anthurios", name: "Anthurium Crystallinum", tag: "Colecionável", light: "Luz filtrada", care: "Umidade alta", img: u("1744732062686-2664cf8c4a1f") },
   { id: "a-andraeanum", cat: "anthurios", name: "Anthurium Andraeanum", tag: "Florífero", light: "Luz indireta", care: "Rega moderada", img: u("1688481156464-4285423c8b39") },
   { id: "p-gloriosum", cat: "philodendros", name: "Philodendron Melanochrysum", tag: "Veludo", light: "Meia-sombra", care: "Rega moderada", img: u("1461887197298-4b315a1472f5") },
   { id: "p-bipinnatifidum", cat: "philodendros", name: "Philodendron Bipinnatifidum", tag: "Grande porte", light: "Luz difusa", care: "Rega semanal", img: u("1551970634-747846a548cb") },
-  { id: "p-xanadu", cat: "philodendros", name: "Philodendron Xanadu", tag: "Compacto", light: "Luz indireta", care: "Solo úmido", img: u("1530049478161-0780526964f4") },
+  { id: "p-xanadu", cat: "philodendros", name: "Philodendron Xanadu", tag: "Compacto", light: "Luz indireta", care: "Solo úmido", img: plantPhoto("philodendron-xanadu") },
   { id: "b-maculata", cat: "begonias", name: "Begônia Maculata", tag: "Asa de anjo", light: "Luz filtrada", care: "Sem encharcar", img: u("1600958004829-16421f144fd0") },
   { id: "b-maculata-vaso", cat: "begonias", name: "Begônia Maculata em vaso", tag: "Muda formada", light: "Meia-sombra", care: "Umidade média", img: u("1663647733214-3286521f6660") },
   { id: "o-calathea", cat: "outras", name: "Calathea Zebrina", tag: "Listrada", light: "Sombra luminosa", care: "Borrifar folhas", img: u("1644154800254-92f96a999712") },
-  { id: "o-alocasia-polly", cat: "outras", name: "Alocasia Amazonica", tag: "Nervuras brancas", light: "Luz indireta", care: "Rega moderada", img: u("1675687774174-085f47ca9693") },
-  { id: "o-alocasia", cat: "outras", name: "Alocasia Frydek", tag: "Escultural", light: "Luz filtrada", care: "Umidade alta", img: u("1743428634981-f8849a8a7824") },
+  { id: "o-alocasia-polly", cat: "outras", name: "Alocasia Amazonica", tag: "Nervuras brancas", light: "Luz indireta", care: "Rega moderada", img: plantPhoto("alocasia-amazonica") },
+  { id: "o-alocasia", cat: "outras", name: "Alocasia Frydek", tag: "Escultural", light: "Luz filtrada", care: "Umidade alta", img: plantPhoto("alocasia-frydek") },
   { id: "o-mix", cat: "outras", name: "Mix de folhagens", tag: "Sob consulta", light: "Variada", care: "Orientamos você", img: u("1599396929409-04afdd5e2a21") },
   { id: "p-gergaji-gold", cat: "philodendros", name: "Philodendron Gergaji Gold", tag: "Folhas douradas", light: "Luz indireta clara", care: basicCare, img: plantPhoto("philodendron-gergaji-gold"), featured: true },
   { id: "p-warscewiczii-aurea", cat: "philodendros", name: "Philodendron Warscewiczii 'Aurea'", popular: "Selloum Gold · Filodendro Neon Gold", tag: "Aurea", light: "Luz indireta clara", care: basicCare, img: plantPhoto("philodendron-warscewiczii-aurea"), rare: true },

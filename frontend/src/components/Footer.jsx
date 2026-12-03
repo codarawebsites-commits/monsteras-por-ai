@@ -34,6 +34,9 @@ export const Footer = () => (
         <span data-testid="footer-location" className="flex items-center gap-2"><MapPin className="w-4 h-4 shrink-0 text-lime" /> {STORE.city} · {STORE.pickup}</span>
         <span>© {new Date().getFullYear()} Monsteras por aí</span>
       </div>
+      <div className="mt-6 text-center text-xs text-white/60">
+        <a href="/creditos-imagens.html" className="underline underline-offset-4 hover:text-white">Créditos das imagens botânicas</a>
+      </div>
     </div>
   </footer>
 );

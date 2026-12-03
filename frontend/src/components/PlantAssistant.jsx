@@ -2,6 +2,7 @@ import { useRef, useState, useEffect } from "react";
 import { Sparkles, Send, Leaf, Loader2 } from "lucide-react";
 import { Reveal, Eyebrow } from "./Reveal";
 import { BACKEND } from "../lib/api";
+import { PLANTS } from "../data/plants";
 
 const SUGGESTIONS = [
   "Tenho pouca luz em casa",
@@ -17,6 +18,26 @@ const getSession = () => {
     localStorage.setItem("mpa_assist_session", s);
   }
   return s;
+};
+
+const localRecommendation = (message) => {
+  const query = message.toLocaleLowerCase("pt-BR").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  if (/pet|cachorro|cao|gato|gatinho/.test(query)) {
+    return "Não consigo confirmar quais plantas são seguras para cães e gatos. Posso ajudar a escolher pela luz e pelo espaço, mas confirme a segurança com seu veterinário e mantenha as plantas fora do alcance dos animais.";
+  }
+  if (/pouca luz|luz baixa|sem luz|escuro/.test(query)) {
+    return "As plantas do nosso catálogo precisam de alguma luz natural indireta. Se o espaço for escuro, aproximar o vaso de uma janela costuma ajudar. Você tem uma janela por perto e quanto de luz ela recebe?";
+  }
+
+  const wanted = /pequen|estante|pendente|pouco espaco/.test(query)
+    ? "Monstera Adansonii"
+    : /facil|iniciante|comecando|simples de cuidar/.test(query)
+    ? "Monstera Deliciosa"
+    : /grande|imponente|sala|destaque/.test(query)
+    ? "Philodendron Xanadu"
+    : "Jiboia Variegata";
+  const plant = PLANTS.find((item) => item.name === wanted) || PLANTS[0];
+  return `${plant.name} pode combinar com o que você descreveu. Ela prefere ${plant.light.toLocaleLowerCase("pt-BR")} e pede: ${plant.care.toLocaleLowerCase("pt-BR")} Para eu afinar a sugestão, me conta se o espaço recebe sol direto ou só claridade?`;
 };
 
 export const PlantAssistant = () => {
@@ -36,7 +57,19 @@ export const PlantAssistant = () => {
     setInput("");
     setBusy(true);
     setMessages((m) => [...m, { role: "user", content: msg }, { role: "assistant", content: "" }]);
+    const replyLocally = () => {
+      const answer = localRecommendation(msg);
+      setMessages((m) => {
+        const copy = [...m];
+        copy[copy.length - 1] = { role: "assistant", content: answer };
+        return copy;
+      });
+    };
     try {
+      if (!BACKEND) {
+        replyLocally();
+        return;
+      }
       const res = await fetch(`${BACKEND}/api/assistant/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -46,6 +79,7 @@ export const PlantAssistant = () => {
       const reader = res.body.getReader();
       const decoder = new TextDecoder();
       let buffer = "";
+      let answerText = "";
       while (true) {
         const { done, value } = await reader.read();
         if (done) break;
@@ -57,26 +91,20 @@ export const PlantAssistant = () => {
           if (!line.startsWith("data:")) continue;
           const payload = JSON.parse(line.slice(5).trim());
           if (payload.delta) {
+            answerText += payload.delta;
             setMessages((m) => {
               const copy = [...m];
               copy[copy.length - 1] = { role: "assistant", content: copy[copy.length - 1].content + payload.delta };
               return copy;
             });
           } else if (payload.error) {
-            setMessages((m) => {
-              const copy = [...m];
-              copy[copy.length - 1] = { role: "assistant", content: payload.error };
-              return copy;
-            });
+            throw new Error(payload.error);
           }
         }
       }
+      if (!answerText.trim()) replyLocally();
     } catch {
-      setMessages((m) => {
-        const copy = [...m];
-        copy[copy.length - 1] = { role: "assistant", content: "Desculpe, tive um problema para responder. Tente novamente em instantes." };
-        return copy;
-      });
+      replyLocally();
     } finally {
       setBusy(false);
     }
