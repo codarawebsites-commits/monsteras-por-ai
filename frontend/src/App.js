@@ -12,6 +12,8 @@ import { Spotlight } from "./components/Spotlight";
 import { HowTo } from "./components/HowTo";
 import { Footer } from "./components/Footer";
 import { FloatingWA } from "./components/FloatingWA";
+import { CartProvider } from "./components/CartContext";
+import { CartDrawer } from "./components/CartDrawer";
 const InstaGallery = lazy(() => import("./components/InstaGallery").then((m) => ({ default: m.InstaGallery })));
 const PlantAssistant = lazy(() => import("./components/PlantAssistant").then((m) => ({ default: m.PlantAssistant })));
 const AdminLogin = lazy(() => import("./pages/AdminLogin"));
@@ -20,7 +22,7 @@ const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
 function Landing() {
   return (
     <div className="App relative bg-paper font-body text-forest">
-      <div aria-hidden="true" className="page-leaf-bg" style={{ backgroundImage: `url(${process.env.PUBLIC_URL}/images/plants/philodendron-melanochrysum.jpg)` }} />
+      <div aria-hidden="true" className="page-leaf-bg" style={{ backgroundImage: `url(${process.env.PUBLIC_URL}/images/plants/philodendron-melanochrysum.webp)` }} />
       <div className="relative z-[1]">
       <SmoothScroll />
       <Nav />
@@ -44,13 +46,16 @@ function Landing() {
 function App() {
   return (
     <BrowserRouter>
-      <Suspense fallback={null}>
-  <Routes>
-    <Route path="/" element={<Landing />} />
-    <Route path="/admin/login" element={<AdminLogin />} />
-    <Route path="/admin" element={<AdminDashboard />} />
-  </Routes>
-</Suspense>
+      <CartProvider>
+        <Suspense fallback={null}>
+          <Routes>
+            <Route path="/" element={<Landing />} />
+            <Route path="/admin/login" element={<AdminLogin />} />
+            <Route path="/admin" element={<AdminDashboard />} />
+          </Routes>
+        </Suspense>
+        <CartDrawer />
+      </CartProvider>
       <Toaster position="top-center" />
     </BrowserRouter>
   );

@@ -3,13 +3,16 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Reveal, Eyebrow } from "./Reveal";
 import { CareDialog } from "./CareDialog";
 import { PlantCard as Card } from "./PlantCard";
-import { CATEGORIES, PLANTS, STORE } from "../data/plants";
+import { CATEGORIES, GENERA, PLANTS, STORE, USES, withExtras } from "../data/plants";
 import { api } from "../lib/api";
 
 export const Catalog = () => {
   const [cat, setCat] = useState("todas");
-  const [plants, setPlants] = useState(PLANTS);
+  const [use, setUse] = useState("todos");
+  const [genus, setGenus] = useState(null);
+  const [plants, setPlants] = useState(PLANTS.map(withExtras));
   const [care, setCare] = useState(null);
+  const [visibleCount, setVisibleCount] = useState(16);
   useEffect(() => {
     api.get("/plants").then((r) => {
       if (!Array.isArray(r.data)) return;
@@ -17,18 +20,28 @@ export const Catalog = () => {
       const curatedIds = new Set(PLANTS.map((p) => p.id));
       const curated = PLANTS.map((p) => {
         const saved = savedById.get(p.id);
-        return saved ? { ...p, available: saved.available ?? p.available, stock: saved.stock ?? p.stock } : p;
+        return withExtras(saved ? { ...p, available: saved.available ?? p.available, stock: saved.stock ?? p.stock } : p, saved?.img);
       });
-      const additions = r.data.filter((p) => !curatedIds.has(p.id));
+      const additions = r.data.filter((p) => !curatedIds.has(p.id)).map(withExtras);
       setPlants([...curated, ...additions]);
     }).catch(() => {});
   }, []);
   useEffect(() => {
-    const on = (e) => setCat(e.detail);
+    const on = (e) => { setCat(e.detail); setGenus(null); };
     window.addEventListener("pick-cat", on);
     return () => window.removeEventListener("pick-cat", on);
   }, []);
-  const list = cat === "todas" ? plants : cat === "variegadas" ? plants.filter((p) => p.variegated) : plants.filter((p) => p.cat === cat);
+  useEffect(() => {
+    const onGenus = (e) => { setGenus(e.detail); setCat("todas"); setUse("todos"); };
+    window.addEventListener("pick-genus", onGenus);
+    return () => window.removeEventListener("pick-genus", onGenus);
+  }, []);
+  useEffect(() => { setVisibleCount(16); }, [cat, use, genus]);
+  const byGenus = genus ? plants.filter((p) => p.genus === genus) : plants;
+  const byCat = cat === "todas" ? byGenus : cat === "variegadas" ? byGenus.filter((p) => p.variegated) : byGenus.filter((p) => p.cat === cat);
+  const genusLabel = genus ? (GENERA.find((g) => g.id === genus) || {}).label || genus : "";
+  const list = use === "todos" ? byCat : byCat.filter((p) => p.use === use);
+  const visible = list.slice(0, visibleCount);
   const info = CATEGORIES.find((c) => c.id === cat);
   const featured = plants.filter((p) => p.featured);
 
@@ -41,7 +54,7 @@ export const Catalog = () => {
               <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-brown">★ Destaques da semana</span>
               <span className="h-px flex-1 bg-tan/50" />
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-12">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-3 sm:gap-x-5 gap-y-6 sm:gap-y-12">
               {featured.slice(0, 4).map((p, i) => <Card key={p.id} p={p} i={i} onCare={setCare} />)}
             </div>
           </Reveal>
@@ -64,18 +77,43 @@ export const Catalog = () => {
         </Reveal>
         <div className="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-12 -mx-5 px-5 sm:mx-0 sm:px-0">
           {[{ id: "todas", label: "Todas" }, ...CATEGORIES].map((c) => (
-            <button key={c.id} data-testid={`category-tab-${c.id}`} onClick={() => setCat(c.id)}
+            <button key={c.id} data-testid={`category-tab-${c.id}`} onClick={() => { setCat(c.id); setGenus(null); }}
               className={`relative shrink-0 h-11 px-5 rounded-full text-sm font-semibold border transition-colors duration-300 ${cat === c.id ? "text-white border-forest" : "text-forest border-tan/60 bg-white/80 hover:border-vivo"}`}>
               {cat === c.id && <motion.span layoutId="tab-pill" className="absolute inset-0 rounded-full bg-forest" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
               <span className="relative">{c.label}</span>
             </button>
           ))}
         </div>
-        <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-12">
+        {genus && (
+          <div className="mb-8 -mt-6">
+            <button onClick={() => setGenus(null)}
+              className="inline-flex items-center gap-2 rounded-full bg-forest text-white pl-4 pr-3 h-10 text-sm font-semibold hover:bg-vivo transition-colors">
+              Gênero: {genusLabel} <span className="text-white/70">✕ Limpar</span>
+            </button>
+          </div>
+        )}
+        <div className="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-12 -mx-5 px-5 sm:mx-0 sm:px-0">
+          {[{ id: "todos", label: "Todos os usos" }, ...USES].map((c) => (
+            <button key={c.id} data-testid={`use-tab-${c.id}`} onClick={() => setUse(c.id)}
+              className={`shrink-0 h-9 px-4 rounded-full text-[13px] font-semibold border transition-colors duration-300 ${use === c.id ? "bg-vivo text-white border-vivo" : "text-forest border-tan/60 bg-white/80 hover:border-vivo"}`}>
+              {c.label}
+            </button>
+          ))}
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-3 sm:gap-x-5 gap-y-6 sm:gap-y-12">
           <AnimatePresence mode="popLayout">
-            {list.map((p, i) => <Card key={p.id} p={p} i={i} onCare={setCare} />)}
+            {visible.map((p, i) => <Card key={p.id} p={p} i={i} onCare={setCare} eager={i < 4} />)}
           </AnimatePresence>
-        </motion.div>
+        </div>
+        {visibleCount < list.length && (
+          <div className="mt-12 text-center">
+            <p className="text-sm text-forest/60 mb-4">Mostrando {visible.length} de {list.length} plantas</p>
+            <button onClick={() => setVisibleCount((n) => n + 16)}
+              className="h-12 px-8 rounded-full bg-forest text-white text-sm font-semibold hover:bg-vivo transition-colors">
+              Ver mais plantas
+            </button>
+          </div>
+        )}
       </div>
       <CareDialog plant={care} onClose={() => setCare(null)} />
     </section>

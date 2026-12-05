@@ -10,6 +10,7 @@ export const scrollToId = (id) => {
 
 export const SmoothScroll = () => {
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return; // sem Lenis: rolagem nativa
     const lenis = new Lenis({ lerp: 0.085, smoothWheel: true });
     window.__lenis = lenis;
     let raf;

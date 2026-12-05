@@ -1,6 +1,6 @@
-from seed_plants import SEED as BASE
+from seed_plants import SEED as BASE, TIPS
 
-G = "https://static.prod-images.emergentagent.com/jobs/1fda9af5-46c1-4bb0-bbb3-74c60d4dd7b9/images/"
+G = "/images/plants/"
 
 # id -> (popular name, short care summary, rare, variegated)
 META = {
@@ -28,7 +28,7 @@ META = {
 
 # tuple: (id, cat, name, tag, popular, summary, light, water, img_hash, rare, variegated, novidade)
 NEW = [
-    ("al-shangrila", "alocasias", "Alocasia Shangri-la", "Folhas onduladas", "Orelha-de-elefante Shangri-la", "Folhas grandes e onduladas. Luz clara, calor e solo úmido.",
+    ("al-shangrila", "alocasias", "Philodendron Shangri-la", "Folhas onduladas", "Orelha-de-elefante Shangri-la", "Folhas grandes e onduladas. Luz clara, calor e solo úmido.",
      "Luz difusa ou sol da manhã", "2x por semana no calor", "22a71c0b455c29f7016fcf07d46999b8fd1d5c8d83de8eef861c10b2a850ca43", False, False, True),
     ("co-mojito", "alocasias", "Colocasia Mojito", "Manchada", "Taro Mojito", "Cada folha vem com manchas roxas únicas. Muita luz e solo sempre úmido.",
      "Sol da manhã ou meia-sombra", "Solo sempre úmido", "b282e9cc32e9d0ed769eb43dda79219749034c076a1e83c7883c83ed6ee155e0", True, True, True),
@@ -74,18 +74,18 @@ NEW = [
      "Luz difusa ou meia-sombra", "Quando o topo do substrato secar", "c158fc922ed7679b6aa3b1243522f4e7541e6774f96cb072ae5d95309d341a70", False, False, True),
 ]
 
-REMOVED = {"m-adansonii"}
+REMOVED = {"m-adansonii", "o-jiboia-variegata", "o-syngonium-albo"}
 ORDER_OVERRIDE = {"p-billietiae": -1}
-FEATURED = {"p-billietiae", "m-thai", "cal-red", "o-jiboia-marble"}
+FEATURED = {"p-billietiae", "m-thai", "cal-red", "o-jiboia-marble", "p-black-princess", "p-gergaji-gold"}
 
 # more natural-looking photos for previously generated images
 IMG_OVERRIDES = {
-    "a-ellipticum": G + "0efa32f02249658e53ece5f17d7f4a5c1ccba81be49caff5e606a82cd6b946e7.jpeg",
-    "p-erubescens": G + "c00e6da67487815ec789ac1061fb66808f7122f4c296cecc4cb7e2af780eedec.jpeg",
-    "co-black-magic": G + "3380b8fee7ef5f08ca985749569a79b0f1f5191f2c1b9278a0c30cce203d9d32.jpeg",
-    "al-zebrina": G + "758a23b3b66ecef0ca3dd8aef153f25fb9c17c8f277bfac73aa0760a5f12f56f.jpeg",
-    "p-gloriosum": G + "a511dc39915e5086edf4e90c54757d9e042e2bedcbddcf2e3c5382edaf7b469b.jpeg",
-    "b-maculata-vaso": G + "ece9aefde5d4496c5e7d982066f135dd61d92229d70fae4a0f94ab8bf314420b.jpeg",
+    "a-ellipticum": G + "0efa32f02249658e53ece5f17d7f4a5c1ccba81be49caff5e606a82cd6b946e7.webp",
+    "p-erubescens": G + "c00e6da67487815ec789ac1061fb66808f7122f4c296cecc4cb7e2af780eedec.webp",
+    "co-black-magic": G + "3380b8fee7ef5f08ca985749569a79b0f1f5191f2c1b9278a0c30cce203d9d32.webp",
+    "al-zebrina": G + "758a23b3b66ecef0ca3dd8aef153f25fb9c17c8f277bfac73aa0760a5f12f56f.webp",
+    "p-gloriosum": G + "a511dc39915e5086edf4e90c54757d9e042e2bedcbddcf2e3c5382edaf7b469b.webp",
+    "b-maculata-vaso": G + "ece9aefde5d4496c5e7d982066f135dd61d92229d70fae4a0f94ab8bf314420b.webp",
 }
 NAME_OVERRIDES = {"al-macrorrhiza": "Alocasia Macrorrhiza", "co-esculenta": "Colocasia Esculenta"}
 
@@ -118,6 +118,159 @@ NEW_TIPS = {
 }
 
 
+
+# Plantas do frontend que não estavam em nenhum seed (espelho de frontend/src/data/plants.js).
+# Sem elas, o sync não atualizava os preços dessas plantas no banco — o site usava só o
+# fallback do frontend. A Monstera Adansonii (m-adansonii) fica de fora de propósito:
+# ela está em REMOVED (duplicata antiga no banco) e o preço dela vive só no frontend.
+# A foto do Epipremnum Pinnatum Verde é provisória (mesma da variegata) — a confirmar com o Víctor.
+NEW2 = [
+    {"id": "p-bipinnatifidum", "cat": "philodendros", "name": "Philodendron Bipinnatifidum", "tag": "Grande porte",
+     "popular": "", "summary": "", "light": "Luz difusa", "water": "Rega semanal",
+     "img": "https://images.unsplash.com/photo-1551970634-747846a548cb?auto=format&fit=crop&w=800&q=75&fm=webp",
+     "rare": False, "variegated": False, "novidade": False, "featured": False, "note": "", "pot": "", "potGuide": False,
+     "prices": {"P": 49.9, "G": 99.7}, "oldPrices": None},
+    {"id": "p-xanadu", "cat": "philodendros", "name": "Philodendron Xanadu", "tag": "Compacto",
+     "popular": "", "summary": "", "light": "Luz indireta", "water": "Solo úmido",
+     "img": G + "philodendron-xanadu.webp",
+     "rare": False, "variegated": False, "novidade": False, "featured": False, "note": "", "pot": "", "potGuide": False,
+     "prices": {"P": 49.56}, "oldPrices": None},
+    {"id": "p-gergaji-gold", "cat": "philodendros", "name": "Philodendron Gergaji Gold", "tag": "Folhas douradas",
+     "popular": "", "summary": "", "light": "Luz indireta clara", "water": "Regue quando o topo do substrato começar a secar.",
+     "img": G + "philodendron-gergaji-gold.webp",
+     "rare": False, "variegated": False, "novidade": False, "featured": True, "note": "", "pot": "", "potGuide": False,
+     "prices": {"G": 199.7}, "oldPrices": None},
+    {"id": "p-warscewiczii-aurea", "cat": "philodendros", "name": "Philodendron Warscewiczii 'Aurea'", "tag": "Aurea",
+     "popular": "Selloum Gold · Filodendro Neon Gold", "summary": "", "light": "Luz indireta clara", "water": "Regue quando o topo do substrato começar a secar.",
+     "img": G + "philodendron-warscewiczii-aurea.webp",
+     "rare": True, "variegated": False, "novidade": False, "featured": False, "note": "", "pot": "", "potGuide": False,
+     "prices": {"M": 99.9, "G": 199.56}, "oldPrices": None},
+    {"id": "cal-sheer-magic", "cat": "outras", "name": "Caladium Sheer Magic", "tag": "Caladium",
+     "popular": "", "summary": "", "light": "Luz filtrada", "water": "Mantenha o substrato levemente úmido.",
+     "img": G + "caladium-sheer-magic.webp",
+     "rare": False, "variegated": False, "novidade": False, "featured": False, "note": "", "pot": "", "potGuide": False,
+     "prices": {"P": 49.7, "M": 99.9, "G": 119.56}, "oldPrices": None},
+    {"id": "o-jiboia-neon-gold", "cat": "outras", "name": "Jiboia Neon/Gold", "tag": "Folhas neon",
+     "popular": "", "summary": "", "light": "Luz indireta", "water": "Regue quando o topo do substrato começar a secar.",
+     "img": G + "jiboia-neon-gold.webp",
+     "rare": False, "variegated": False, "novidade": False, "featured": False, "note": "", "pot": "", "potGuide": False,
+     "prices": {"P": 49.56, "M": 99.9, "Cuia": 54.9, "Tutor G": 299.7}, "oldPrices": None},
+    {"id": "p-houtianum", "cat": "philodendros", "name": "Philodendron Houtonianum", "tag": "Folhagem tropical",
+     "popular": "", "summary": "", "light": "Luz indireta", "water": "Regue quando o topo do substrato começar a secar.",
+     "img": G + "philodendron-houtianum.webp",
+     "rare": False, "variegated": False, "novidade": False, "featured": False, "note": "", "pot": "", "potGuide": False,
+     "prices": {"G": 154.9}, "oldPrices": None},
+    {"id": "p-roxo-congo", "cat": "philodendros", "name": "Roxo Congo", "tag": "Folhas arroxeadas",
+     "popular": "", "summary": "", "light": "Luz indireta", "water": "Regue quando o topo do substrato começar a secar.",
+     "img": G + "roxo-congo.webp",
+     "rare": False, "variegated": False, "novidade": False, "featured": False, "note": "", "pot": "", "potGuide": False,
+     "prices": {"M": 99.7, "GG": 499.56}, "oldPrices": None},
+    {"id": "p-green-congo", "cat": "philodendros", "name": "Green Congo", "tag": "Folhas verdes",
+     "popular": "", "summary": "", "light": "Luz indireta", "water": "Regue quando o topo do substrato começar a secar.",
+     "img": G + "green-congo.webp",
+     "rare": False, "variegated": False, "novidade": False, "featured": False, "note": "", "pot": "", "potGuide": False,
+     "prices": {"P": 79.9, "M": 124.7, "G": 299.56}, "oldPrices": None},
+    {"id": "p-imperial-green", "cat": "philodendros", "name": "Imperial Green", "tag": "Porte escultural",
+     "popular": "", "summary": "", "light": "Luz indireta", "water": "Regue quando o topo do substrato começar a secar.",
+     "img": G + "imperial-green.webp",
+     "rare": False, "variegated": False, "novidade": False, "featured": False, "note": "", "pot": "", "potGuide": False,
+     "prices": {"M": 149.9}, "oldPrices": None},
+    {"id": "p-mamei", "cat": "philodendros", "name": "Philodendron Mamei", "tag": "Folhas prateadas",
+     "popular": "", "summary": "", "light": "Luz indireta clara", "water": "Regue quando o topo do substrato começar a secar.",
+     "img": G + "philodendron-mamei.webp",
+     "rare": False, "variegated": False, "novidade": False, "featured": False, "note": "", "pot": "", "potGuide": False,
+     "prices": {"M": 181.7}, "oldPrices": None},
+    {"id": "p-black-princess", "cat": "philodendros", "name": "Black Princess", "tag": "Folhagem escura",
+     "popular": "", "summary": "", "light": "Luz indireta", "water": "Regue quando o topo do substrato começar a secar.",
+     "img": G + "philodendron-black-princess.webp",
+     "rare": False, "variegated": False, "novidade": False, "featured": True, "note": "", "pot": "", "potGuide": False,
+     "prices": {"G": 134.9}, "oldPrices": None},
+    {"id": "o-epipremnum-pinnatum", "cat": "outras", "name": "Epipremnum Pinnatum Variegata", "tag": "Variegada",
+     "popular": "", "summary": "", "light": "Luz indireta clara", "water": "Regue quando o topo do substrato começar a secar.",
+     "img": G + "epipremnum-pinnatum-variegata.webp",
+     "rare": False, "variegated": True, "novidade": False, "featured": False, "note": "", "pot": "", "potGuide": False,
+     "prices": {"P": 149.7, "G": 499.9}, "oldPrices": None},
+    {"id": "o-epipremnum-verde", "cat": "outras", "name": "Epipremnum Pinnatum Verde", "tag": "Trepadeira",
+     "popular": "", "summary": "", "light": "Luz indireta clara", "water": "Regue quando o topo do substrato começar a secar.",
+     "img": G + "epipremnum-pinnatum-variegata.webp",
+     "rare": False, "variegated": False, "novidade": False, "featured": False, "note": "", "pot": "", "potGuide": False,
+     "prices": {"G": 349.56}, "oldPrices": None},
+    {"id": "a-pentaphyllum", "cat": "anthurios", "name": "Anthurium Pentaphyllum", "tag": "Folhas recortadas",
+     "popular": "", "summary": "", "light": "Luz indireta", "water": "Regue quando o topo do substrato começar a secar.",
+     "img": G + "anthurium-pentaphyllum.webp",
+     "rare": False, "variegated": False, "novidade": False, "featured": False, "note": "", "pot": "", "potGuide": False,
+     "prices": {"P": 149.7, "G": 299.9}, "oldPrices": None},
+    {"id": "o-singonio-variegata", "cat": "outras", "name": "Syngonium Variegata", "tag": "Variegada",
+     "popular": "", "summary": "", "light": "Luz indireta", "water": "Regue quando o topo do substrato começar a secar.",
+     "img": G + "singonio-variegata.webp",
+     "rare": False, "variegated": True, "novidade": False, "featured": False, "note": "", "pot": "", "potGuide": False,
+     "prices": {"P": 54.7, "M": 64.56, "G": 74.9}, "oldPrices": None},
+    {"id": "p-anittae", "cat": "philodendros", "name": "Philodendron Anittae", "tag": "Folhagem tropical",
+     "popular": "", "summary": "", "light": "Luz indireta", "water": "Regue quando o topo do substrato começar a secar.",
+     "img": G + "philodendron-anittae.webp",
+     "rare": False, "variegated": False, "novidade": False, "featured": False, "note": "", "pot": "", "potGuide": False,
+     "prices": {"M": 149.56}, "oldPrices": None},
+    {"id": "o-comigo-ninguem-pode", "cat": "outras", "name": "Comigo Ninguém Pode", "tag": "Folhagem tropical",
+     "popular": "", "summary": "", "light": "Luz indireta", "water": "Regue quando o topo do substrato começar a secar.",
+     "img": G + "comigo-ninguem-pode.webp",
+     "rare": False, "variegated": False, "novidade": False, "featured": False, "note": "", "pot": "", "potGuide": False,
+     "prices": {"Único": 40}, "oldPrices": None},
+    {"id": "p-cara-de-cavalo", "cat": "philodendros", "name": "Philodendron Cara-de-Cavalo", "tag": "Folhas recortadas",
+     "popular": "", "summary": "", "light": "Luz indireta", "water": "Regue quando o topo do substrato começar a secar.",
+     "img": G + "philodendron-cara-de-cavalo.webp",
+     "rare": False, "variegated": False, "novidade": False, "featured": False, "note": "", "pot": "", "potGuide": False,
+     "prices": {"GG": 249.9}, "oldPrices": None},
+    {"id": "p-sp", "cat": "philodendros", "name": "Philodendron S.P.", "tag": "Colecionável",
+     "popular": "", "summary": "", "light": "Luz indireta", "water": "Regue quando o topo do substrato começar a secar.",
+     "img": G + "philodendron-sp.webp",
+     "rare": False, "variegated": False, "novidade": False, "featured": False, "note": "", "pot": "", "potGuide": False,
+     "prices": {"P": 39.9, "M": 74.7, "G": 99.56, "GG": 149.99}, "oldPrices": None},
+    {"id": "al-macrorrhiza-var", "cat": "alocasias", "name": "Alocasia Macrorrhiza Variegata", "tag": "Variegada",
+     "popular": "", "summary": "", "light": "Luz difusa ou sol da manhã", "water": "Regue quando o topo do substrato começar a secar.",
+     "img": "https://images.unsplash.com/photo-1560515240-2a94a9f04ebe?auto=format&fit=crop&w=800&q=75&fm=webp",
+     "rare": False, "variegated": True, "novidade": False, "featured": False, "note": "", "pot": "", "potGuide": False,
+     "prices": {"P": 99.49, "M": 199.7, "G": 299.9}, "oldPrices": None},
+    {"id": "o-ficus-lyrata", "cat": "outras", "name": "Ficus Lyrata Verde", "tag": "Figueira-lira",
+     "popular": "", "summary": "", "light": "Luz indireta clara", "water": "Regue quando o topo do substrato começar a secar.",
+     "img": G + "ficus-lyrata-verde.webp",
+     "rare": False, "variegated": False, "novidade": False, "featured": False, "note": "", "pot": "", "potGuide": False,
+     "prices": {"Único": 60}, "oldPrices": None},
+]
+
+# Preços por tamanho (P/M/G/GG) das plantas NEW — tabela final do Víctor (2026-12-05).
+PRICES_NEW = {
+    "al-shangrila": {"P": 49.99, "M": 99.7, "G": 149.56},
+    "co-mojito": {"P": 99.79, "M": 199.9, "G": 399.56},
+    "co-pinkchina": {"P": 99.9, "M": 199.49, "G": 299.7},
+    "p-pinkprincess": {"G": 137.5},
+    "m-adansonii-var": {"M": 1499.7},
+    "o-syngonium-albo": {"P": 54.7, "M": 64.56, "G": 74.9},
+    "al-frydek-var": {"P": 499.7},
+    "cal-red": {"P": 56.9, "M": 64.7, "G": 104.56},
+    "cal-white": {"P": 61.9, "M": 69.7, "G": 99.49},
+    "cal-pink": {"P": 59.7, "M": 99.9, "G": 139.56},
+    "cal-carolyn": {"P": 49.9, "M": 99.79, "G": 149.99},
+    "agl-red": {"P": 49.7, "M": 99.9, "G": 149.56},
+    "agl-silver": {"P": 49.9, "M": 99.7, "G": 149.99},
+    "o-jiboia": {"P": 49.7, "M": 99.9, "Tutor": 249.9},
+    "o-jiboia-marble": {"P": 49.9, "M": 99.56, "Cuia": 54.7, "Tutor G": 299.9},
+    "o-jiboia-neon": {"P": 49.56, "M": 99.9, "Cuia": 54.9, "Tutor G": 299.7},
+    "o-samambaia": {"Cuia": 74.9},
+    "o-samambaia-azul": {"Cuia": 149.7},
+    "o-samambaia-metro": {"Cuia": 499.56},
+    "co-illustris": {"P": 49.56, "M": 99.9, "G": 149.7},
+    "p-billietiae": {"G": 249.7},
+    "p-narrow": {"G": 94.9},
+}
+# Observação da Jiboia — SÓ nas #52 (verde) e #53 (Marble Queen), como o Víctor pediu.
+NOTES_NEW = {
+    "o-jiboia": "Com bastante luz indireta, esta jiboia fica marmorizada, como a Marble Queen. Se preferir, compre direto a variegata.",
+    "o-jiboia-marble": "Para manter o branco, dê bastante luz indireta — com pouca luz ela volta a ficar mais verde. A Jiboia verde também fica marmorizada conforme o sol.",
+}
+# Guia de tamanhos de pote (P = pote 9, demais em palavras) — SÓ onde ele mencionou pote/cuia.
+POTGUIDE_NEW = {"o-jiboia-marble", "o-jiboia-neon", "o-samambaia", "o-samambaia-azul", "o-samambaia-metro"}
+
+
 def _enrich(p):
     popular, summary, rare, varieg = META.get(p["id"], ("", "", False, False))
     return {**p, "popular": popular, "summary": summary, "rare": rare, "variegated": varieg, "novidade": False,
@@ -127,9 +280,10 @@ def _enrich(p):
 
 SEED = [_enrich(p) for p in BASE] + [
     {"id": i, "cat": c, "name": n, "tag": t, "popular": pop, "summary": s, "light": li, "water": w, "tips": NEW_TIPS[i],
-     "img": G + img + ".jpeg", "available": True, "rare": r, "variegated": v, "novidade": nov,
-     "order": ORDER_OVERRIDE.get(i, ORDER[c] * 100 + 50 + k)}
+     "img": G + img + ".webp", "available": True, "rare": r, "variegated": v, "novidade": nov,
+     "order": ORDER_OVERRIDE.get(i, ORDER[c] * 100 + 50 + k),
+     "prices": PRICES_NEW.get(i), "oldPrices": None, "note": NOTES_NEW.get(i, ""), "pot": "", "potGuide": i in POTGUIDE_NEW}
     for k, (i, c, n, t, pop, s, li, w, img, r, v, nov) in enumerate(NEW)
-]
+] + [{**p, "tips": TIPS[p["cat"]], "available": True} for p in NEW2]
 SEED = [{**p, "order": p["order"] if p["id"] in {x[0] for x in NEW} else ORDER[p["cat"]] * 100 + idx} for idx, p in enumerate(SEED)]
 SEED = [{**p, "stock": (3 if p.get("rare") else 4 if p.get("novidade") else 8), "featured": p["id"] in FEATURED} for p in SEED]

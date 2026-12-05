@@ -10,7 +10,8 @@ load_dotenv("/app/backend/.env")
 from motor.motor_asyncio import AsyncIOMotorClient  # noqa: E402
 from seed_extra import SEED, REMOVED  # noqa: E402
 
-FIELDS = ("popular", "summary", "rare", "variegated", "novidade", "img", "name", "order", "tag", "tips", "light", "water")
+FIELDS = ("popular", "summary", "rare", "variegated", "novidade", "img", "name", "order", "tag", "tips", "light", "water",
+          "prices", "oldPrices", "note", "pot", "potGuide")
 
 
 async def main():
@@ -20,7 +21,7 @@ async def main():
         if existing is None:
             await db.plants.insert_one(dict(p))
         else:
-            upd = {k: p[k] for k in FIELDS}
+            upd = {k: p.get(k) for k in FIELDS}
             for k in ("stock", "featured"):
                 if k not in existing and k in p:
                     upd[k] = p[k]

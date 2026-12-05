@@ -3,7 +3,7 @@ import { ArrowUpRight, Play } from "lucide-react";
 import { Reveal, Eyebrow } from "./Reveal";
 import { InstaIcon } from "./Icons";
 import { STORE } from "../data/plants";
-import { api } from "../lib/api";
+import { api, onImgError } from "../lib/api";
 
 export const InstaGallery = () => {
   const [posts, setPosts] = useState([]);
@@ -33,12 +33,13 @@ export const InstaGallery = () => {
             <Reveal key={p.id} delay={(i % 4) * 0.06}>
               <a data-testid={`instagram-post-${i}`} href={p.permalink} target="_blank" rel="noreferrer"
                 className="group relative block aspect-square overflow-hidden rounded-[22px] bg-mint">
-                <img src={p.media_type === "VIDEO" ? p.thumbnail_url : p.media_url} alt="Foto de planta da Monsteras por aí"
+                <img src={p.media_type === "VIDEO" ? p.thumbnail_url : p.media_url} alt="Foto de planta da Monsteras por aí" onError={onImgError}
                   loading="lazy" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
                 {p.media_type === "VIDEO" && <Play className="absolute top-3 right-3 w-5 h-5 text-white drop-shadow" />}
                 <div className="absolute inset-0 bg-[#203c32]/0 group-hover:bg-[#203c32]/30 transition-colors duration-500 flex items-end p-4">
                   <ArrowUpRight className="absolute top-3 left-3 w-5 h-5 text-white opacity-0 group-hover:opacity-100 transition-opacity" />
                 </div>
+                <span className="absolute bottom-2 right-2 z-10 rounded-full bg-black/55 px-2 py-0.5 text-[10px] font-medium text-white/90">Imagem ilustrativa</span>
               </a>
             </Reveal>
           ))}

@@ -1,28 +1,32 @@
 import { motion } from "framer-motion";
-import { ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
 import { Reveal, Eyebrow } from "./Reveal";
-import { IMG, PLANTS, STORE } from "../data/plants";
+import { GENERA, IMG, STORE } from "../data/plants";
+import { onImgError } from "../lib/api";
 import { InstaIcon, FacebookIcon } from "./Icons";
 import { scrollToId } from "./SmoothScroll";
 
-const img = (id) => PLANTS.find((p) => p.id === id)?.img;
-
-const Tile = ({ src, title, sub, cat, className, testid }) => (
-  <motion.button data-testid={testid} onClick={() => { window.dispatchEvent(new CustomEvent("pick-cat", { detail: cat })); scrollToId("catalogo"); }}
-    whileHover="hover" className={`group relative overflow-hidden rounded-[28px] bg-forest text-left min-h-[260px] ${className}`}>
-    <motion.img variants={{ hover: { scale: 1.08 } }} transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-      src={src} alt={title} className="absolute inset-0 w-full h-full object-cover" />
-    <div className="absolute inset-0 bg-gradient-to-t from-[#203c32]/95 via-[#203c32]/35 to-transparent" />
-    <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7 flex items-end justify-between gap-4 text-white">
-      <div>
-        <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-lime">{sub}</p>
-        <h3 className="font-display text-3xl sm:text-4xl leading-none mt-2">{title}</h3>
+// Banner largo estilo Planta Delivery: foto à esquerda, painel verde escuro
+// à direita com corte diagonal, nome do gênero e botão "Confira" verde-limão.
+// O botão filtra o catálogo para o gênero e rola até ele (evento pick-genus).
+const GenusBanner = ({ g, i }) => (
+  <Reveal delay={Math.min(i, 6) * 0.05}>
+    <motion.button data-testid={`genus-banner-${g.id}`} onClick={() => { window.dispatchEvent(new CustomEvent("pick-genus", { detail: g.id })); scrollToId("catalogo"); }}
+      whileHover="hover" className="group flex w-full overflow-hidden rounded-[28px] bg-forest text-left min-h-[150px] sm:min-h-[180px] shadow-[0_18px_42px_-30px_rgba(32,62,52,0.48)]">
+      <div className="relative w-[42%] sm:w-[36%] shrink-0 overflow-hidden">
+        <motion.img variants={{ hover: { scale: 1.06 } }} transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+          src={g.photo} alt={g.label} onError={onImgError} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
+        <span className="absolute bottom-2 right-7 z-10 rounded-full bg-black/55 px-2 py-0.5 text-[10px] font-medium text-white/90">Imagem ilustrativa</span>
       </div>
-      <span className="grid place-items-center shrink-0 w-12 h-12 rounded-full bg-white text-forest transition-transform duration-500 group-hover:rotate-45 group-hover:bg-lime">
-        <ArrowUpRight className="w-5 h-5" />
-      </span>
-    </div>
-  </motion.button>
+      <div className="relative flex-1 bg-forest text-white flex flex-col justify-center gap-1 sm:gap-2 py-5 pl-10 sm:pl-14 pr-5 sm:pr-8 -ml-6 sm:-ml-8 [clip-path:polygon(24px_0,100%_0,100%_100%,0_100%)]">
+        <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.25em] text-lime">Gênero</p>
+        <h3 className="font-display text-2xl sm:text-4xl leading-none">{g.label}</h3>
+        <span className="mt-2 sm:mt-3 inline-flex items-center gap-2 self-start rounded-full bg-[#84cc16] px-4 sm:px-5 h-9 sm:h-10 text-xs sm:text-sm font-semibold text-forest transition-colors duration-300 group-hover:bg-[#65a30d] group-hover:text-white">
+          Confira <ArrowRight className="w-4 h-4" />
+        </span>
+      </div>
+    </motion.button>
+  </Reveal>
 );
 
 export const Bento = () => (
@@ -30,29 +34,20 @@ export const Bento = () => (
     <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
       <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
         <div>
-          <Eyebrow>Coleções da estação</Eyebrow>
+          <Eyebrow>Coleções</Eyebrow>
           <h2 className="font-display text-forest text-5xl sm:text-6xl lg:text-7xl tracking-tight leading-[0.95] mt-5">
-            Um jardim de <em className="italic text-vivo font-light">folhas</em>,<br />escolhido à mão.
+            Compre por <em className="italic text-vivo font-light">gênero</em>.
           </h2>
         </div>
-        <p className="max-w-sm text-forest/70 text-base">Toque em uma coleção para ver as mudas disponíveis e encomendar a sua.</p>
+        <p className="max-w-sm text-forest/70 text-base">Toque em um gênero para ver as mudas disponíveis e encomendar a sua.</p>
       </Reveal>
-      <div className="grid grid-cols-1 md:grid-cols-4 md:grid-rows-[300px_300px] gap-4">
-        <Reveal className="md:col-span-2 md:row-span-2 h-full"><Tile testid="bento-monsteras" cat="monsteras" src={IMG.heroLeaf} sub="01 · Coleção" title="Monsteras" className="w-full h-full min-h-[420px]" /></Reveal>
-        <Reveal delay={0.08} className="md:col-span-1 h-full"><Tile testid="bento-anthurios" cat="anthurios" src={img("a-pentaphyllum")} sub="02" title="Anthurios" className="w-full h-full" /></Reveal>
-        <Reveal delay={0.16} className="md:col-span-1 h-full">
-          <div data-testid="bento-claim" className="h-full min-h-[260px] rounded-[28px] bg-[#d8c59a] p-7 flex flex-col justify-between">
-            <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-[#4a2f1a]">Entrega local em Goiatuba</p>
-            <p className="font-display text-[#3b2414] text-3xl leading-[1.05]">Cada muda sai com <em className="italic">guia de cuidados</em> do nosso jeito.</p>
-          </div>
-        </Reveal>
-        <Reveal delay={0.1} className="md:col-span-1 h-full"><Tile testid="bento-outras" cat="outras" src={img("o-comigo-ninguem-pode")} sub="03" title="Outras folhagens" className="w-full h-full" /></Reveal>
-        <Reveal delay={0.18} className="md:col-span-1 h-full"><Tile testid="bento-philodendros" cat="philodendros" src={IMG.philo} sub="04" title="Philodendros" className="w-full h-full" /></Reveal>
+      <div className="flex flex-col gap-4">
+        {GENERA.map((g, i) => <GenusBanner key={g.id} g={g} i={i} />)}
       </div>
       <Reveal delay={0.08} className="mt-4">
         <button data-testid="bento-variegadas-banner" onClick={() => { window.dispatchEvent(new CustomEvent("pick-cat", { detail: "variegadas" })); scrollToId("catalogo"); }}
           className="group relative w-full overflow-hidden rounded-[32px] min-h-[300px] text-left">
-          <img src={IMG.variegada} alt="Epipremnum Pinnatum Variegata" className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105" />
+          <img src={IMG.variegada} alt="Epipremnum Pinnatum Variegata" onError={onImgError} className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#203c32]/95 via-[#203c32]/70 to-transparent" />
           <div className="relative z-[1] max-w-xl p-8 sm:p-12 text-white">
             <span className="inline-flex items-center gap-2 rounded-full bg-pink/90 text-forest px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.25em]"><Sparkles className="w-3.5 h-3.5" /> Edição rara</span>
@@ -62,6 +57,7 @@ export const Bento = () => (
               Ver variegadas <ArrowUpRight className="w-5 h-5 transition-transform duration-500 group-hover:rotate-45" />
             </span>
           </div>
+          <span className="absolute bottom-2 right-2 z-10 rounded-full bg-black/55 px-2 py-0.5 text-[10px] font-medium text-white/90">Imagem ilustrativa</span>
         </button>
       </Reveal>
       <Reveal delay={0.1} className="mt-4 grid md:grid-cols-2 gap-4">

@@ -16,7 +16,7 @@ module.exports = {
       },
       colors: {
         forest: '#203c32',
-        vivo: '#61785d',
+        vivo: '#16a34a',
         lime: '#d8c59a',
         mint: '#e5ede3',
         paper: '#f5f2e9',

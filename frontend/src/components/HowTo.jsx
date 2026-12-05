@@ -1,9 +1,9 @@
 import { Reveal, Eyebrow } from "./Reveal";
 
 const steps = [
-  ["01", "Escolha a muda", "Navegue pelo catálogo e toque em “Quero essa!” na planta que você quer."],
-  ["02", "Fale no WhatsApp", "A mensagem já vai pronta. Confirmamos disponibilidade, tamanho e valor."],
-  ["03", "Receba e cuide", "Fazemos entrega local em Goiatuba. Para outros endereços e cidades, consulte disponibilidade e frete pelo WhatsApp."],
+  ["01", "Escolha a muda e o tamanho", "Navegue pelo catálogo, escolha o tamanho P, M, G ou GG e toque em “Adicionar ao carrinho”."],
+  ["02", "Finalize no WhatsApp", "No carrinho, informe seu CEP para calcular o frete e escolha um dos nossos WhatsApps. O pedido já vai pronto."],
+  ["03", "Pague com Pix", "A gente te envia a chave Pix no chat. É só pagar e enviar o comprovante. Retirada e entrega em Goiatuba são grátis."],
 ];
 
 export const HowTo = () => (

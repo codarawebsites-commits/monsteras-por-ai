@@ -3,7 +3,7 @@ import { Loader2, Upload } from "lucide-react";
 import { toast } from "sonner";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "../components/ui/dialog";
 import { CATEGORIES } from "../data/plants";
-import { api, errMsg, imgSrc } from "../lib/api";
+import { api, errMsg, imgSrc, onImgError } from "../lib/api";
 
 const EMPTY = { name: "", popular: "", summary: "", cat: "monsteras", tag: "", light: "", water: "", tips: "", img: "", available: true, rare: false, variegated: false, novidade: false, featured: false, stock: 0 };
 const input = "w-full rounded-xl border border-[#203c32]/15 bg-white px-4 py-3 text-forest text-sm outline-none focus:border-[#61785d] transition-colors";
@@ -68,7 +68,7 @@ export const PlantForm = ({ plant, onClose, onSaved }) => {
         <form onSubmit={save} className="space-y-4 mt-2">
           <div className="flex gap-4 items-center">
             <div className="w-24 h-28 shrink-0 rounded-t-full rounded-b-2xl bg-mint overflow-hidden">
-              {f.img && <img src={imgSrc(f.img)} alt="" className="w-full h-full object-cover" />}
+              {f.img && <img src={imgSrc(f.img)} alt="" onError={onImgError} className="w-full h-full object-cover" />}
             </div>
             <input ref={fileRef} type="file" accept="image/*" onChange={upload} className="hidden" data-testid="plant-image-input" />
             <button type="button" data-testid="plant-image-upload-btn" onClick={() => fileRef.current?.click()}

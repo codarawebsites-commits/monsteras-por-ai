@@ -34,18 +34,34 @@ html, body { background: #f5f2e9; overflow-x: clip; }
   .page-leaf-bg { background-size: 70% auto; background-position: right -10% center; opacity: 0.12; }
 }
 .bg-forest { background-color: #203c32; }
-.bg-vivo { background-color: #61785d; }
+.bg-vivo { background-color: #16a34a; }
 .bg-lime { background-color: #d8c59a; }
 .bg-mint { background-color: #e5ede3; }
 .text-forest { color: #203c32; }
-.text-vivo { color: #61785d; }
+.text-vivo { color: #16a34a; }
 .text-lime { color: #e4d4a9; }
 .border-forest { border-color: #203c32; }
 .hover\:bg-forest:hover { background-color: #203c32; }
 .hover\:bg-lime:hover { background-color: #d8c59a; }
 .hover\:bg-mint:hover { background-color: #e5ede3; }
-.hover\:text-vivo:hover { color: #61785d; }
+.hover\:text-vivo:hover { color: #16a34a; }
 .hover\:text-forest:hover { color: #203c32; }
+
+/* Toast de sucesso (planta adicionada ao carrinho) em verde vivo */
+.toaster [data-sonner-toast][data-type="success"] {
+  --success-bg: #16a34a;
+  --success-border: #15803d;
+  --success-text: #ffffff;
+  background: #16a34a !important;
+  border-color: #15803d !important;
+  color: #ffffff !important;
+}
+.toaster [data-sonner-toast][data-type="success"] [data-description] {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+.toaster [data-sonner-toast][data-type="success"] [data-icon] svg {
+  color: #ffffff !important;
+}
 
 .grain { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E"); }
 

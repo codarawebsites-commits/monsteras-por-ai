@@ -5,14 +5,14 @@ import { toast } from "sonner";
 import { Logo } from "../components/Logo";
 import { Switch } from "../components/ui/switch";
 import { CATEGORIES } from "../data/plants";
-import { api, errMsg, imgSrc } from "../lib/api";
+import { api, errMsg, imgSrc, onImgError } from "../lib/api";
 import { PlantForm } from "./PlantForm";
 
 const catLabel = (id) => CATEGORIES.find((c) => c.id === id)?.label ?? id;
 
 const Item = ({ p, onEdit, onToggle, onDelete }) => (
   <li data-testid={`admin-plant-${p.id}`} className="flex items-center gap-2 sm:gap-4 bg-white rounded-2xl p-3 pr-2 sm:pr-4 border border-[#203c32]/10">
-    <img src={imgSrc(p.img)} alt="" className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl object-cover bg-mint shrink-0" />
+    <img src={imgSrc(p.img)} alt="" onError={onImgError} className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl object-cover bg-mint shrink-0" />
     <div className="min-w-0 flex-1">
       <p className="font-display text-forest text-base sm:text-lg leading-tight line-clamp-2">{p.name}</p>
       <p className="text-xs text-forest/70">{catLabel(p.cat)}{p.tag ? ` · ${p.tag}` : ""}{p.rare ? " · Rara" : ""}{p.variegated ? " · Variegada" : ""}</p>

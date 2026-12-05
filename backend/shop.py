@@ -36,6 +36,11 @@ class PlantIn(BaseModel):
     tips: str = Field(default="", max_length=800)
     img: str = Field(min_length=1)
     available: bool = True
+    prices: Optional[dict] = None
+    oldPrices: Optional[dict] = None
+    note: str = ""
+    pot: str = ""
+    potGuide: bool = False
 
 
 class PlantPatch(BaseModel):
@@ -54,6 +59,11 @@ class PlantPatch(BaseModel):
     tips: Optional[str] = None
     img: Optional[str] = None
     available: Optional[bool] = None
+    prices: Optional[dict] = None
+    oldPrices: Optional[dict] = None
+    note: Optional[str] = None
+    pot: Optional[str] = None
+    potGuide: Optional[bool] = None
 
 
 class LoginIn(BaseModel):
@@ -76,10 +86,15 @@ ASSISTANT_SYSTEM = (
     "Sua missão é ajudar o cliente a escolher a muda ideal conforme a LUZ e o ESPAÇO que ele descrever. "
     "Recomende SOMENTE plantas que estão no catálogo abaixo, usando o nome exato. Sugira de 1 a 3 mudas, "
     "explicando em poucas palavras por que combinam com o ambiente dele e um cuidado principal (luz/rega). "
-    "Seja calorosa, acolhedora e objetiva (máximo ~120 palavras). NÃO invente preços: para valores, diga para "
-    "consultar pelo WhatsApp. Se faltar informação, faça 1 pergunta curta sobre a luz ou o espaço. "
+    "Seja calorosa, acolhedora e objetiva (máximo ~120 palavras). Informe os preços do catálogo quando perguntarem "
+    "(tamanho P/M/G/GG e promoção, quando houver) e lembre que o pagamento é só via Pix pelo WhatsApp. "
+    "Não invente preços fora do catálogo. Se faltar informação, faça 1 pergunta curta sobre a luz ou o espaço. "
     "Responda sempre em português do Brasil.\n\nCATÁLOGO DISPONÍVEL:\n{catalog}"
 )
+
+
+def _brl(n):
+    return f"R$ {n:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
 
 def build_router(db) -> APIRouter:
@@ -221,11 +236,13 @@ def build_router(db) -> APIRouter:
             raise HTTPException(503, "Assistente indisponível no momento.")
         plants = await db.plants.find(
             {"deleted": {"$ne": True}, "available": {"$ne": False}},
-            {"_id": 0, "name": 1, "popular": 1, "cat": 1, "light": 1, "water": 1, "rare": 1},
+            {"_id": 0, "name": 1, "popular": 1, "cat": 1, "light": 1, "water": 1, "rare": 1, "prices": 1, "oldPrices": 1},
         ).sort("order", 1).to_list(200)
         catalog = "\n".join(
             f"- {p['name']}" + (f" ({p['popular']})" if p.get("popular") else "")
             + f" | {p.get('cat','')} | luz: {p.get('light','')} | rega: {p.get('water','')}"
+            + (f" | preços: " + ", ".join(f"{k} {_brl(v)}" for k, v in (p.get("prices") or {}).items()) if p.get("prices") else "")
+            + (f" | promoção: " + ", ".join(f"{k} de {_brl(v)}" for k, v in (p.get("oldPrices") or {}).items()) if p.get("oldPrices") else "")
             + (" | rara" if p.get("rare") else "")
             for p in plants
         ) or "- (catálogo vazio)"
