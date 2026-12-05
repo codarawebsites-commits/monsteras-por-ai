@@ -1,4 +1,5 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
+import { applyStoreSettings } from "./lib/settings";
 import "@/App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Toaster } from "./components/ui/sonner";
@@ -44,6 +45,12 @@ function Landing() {
 }
 
 function App() {
+  // Aplica as configurações salvas no painel do dono (WhatsApps e frete).
+  // Sem nada salvo, os padrões continuam valendo — a loja não muda.
+  useEffect(() => {
+    applyStoreSettings();
+  }, []);
+
   return (
     <BrowserRouter>
       <CartProvider>

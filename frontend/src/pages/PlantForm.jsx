@@ -1,15 +1,17 @@
-import { useRef, useState } from "react";
-import { Loader2, Upload } from "lucide-react";
+import { useState } from "react";
+import { Loader2, Check } from "lucide-react";
 import { toast } from "sonner";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "../components/ui/dialog";
 import { CATEGORIES } from "../data/plants";
-import { api, errMsg, imgSrc, onImgError } from "../lib/api";
+import { errMsg, imgSrc, onImgError } from "../lib/api";
+import { savePlant, isDemo } from "../lib/admin";
+import { LOCAL_PHOTOS } from "../lib/localPhotos";
 
-const EMPTY = { name: "", popular: "", summary: "", cat: "monsteras", tag: "", light: "", water: "", tips: "", img: "", available: true, rare: false, variegated: false, novidade: false, featured: false, stock: 0 };
 const input = "w-full rounded-xl border border-[#203c32]/15 bg-white px-4 py-3 text-forest text-sm outline-none focus:border-[#61785d] transition-colors";
-
 const CATS = CATEGORIES.filter((c) => c.id !== "variegadas");
-const Check = ({ label, checked, onChange, testid }) => (
+const ADD_SIZES = ["P", "M", "G", "GG", "Único", "Cuia", "Tutor", "Tutor G"];
+
+const CheckRow = ({ label, checked, onChange, testid }) => (
   <label className="flex items-center gap-3 text-forest text-sm">
     <input data-testid={testid} type="checkbox" checked={!!checked} onChange={(e) => onChange(e.target.checked)} className="w-5 h-5 accent-[#61785d]" />
     {label}
@@ -20,38 +22,76 @@ const Field = ({ label, children }) => (
   <label className="block"><span className="block font-mono text-[11px] uppercase tracking-widest text-emerald-700 mb-1.5">{label}</span>{children}</label>
 );
 
-export const PlantForm = ({ plant, onClose, onSaved }) => {
-  const [f, setF] = useState(plant?.id ? { ...EMPTY, ...plant } : EMPTY);
-  const [uploading, setUploading] = useState(false);
-  const [saving, setSaving] = useState(false);
-  const fileRef = useRef(null);
-  const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
+// Preços como texto no formulário (para permitir campo vazio = tamanho removido).
+const toText = (obj) => Object.fromEntries(Object.entries(obj || {}).map(([k, v]) => [k, v == null ? "" : String(v)]));
+const toNumbers = (obj) => {
+  const out = {};
+  for (const [k, v] of Object.entries(obj || {})) {
+    const n = parseFloat(String(v).replace(",", "."));
+    if (Number.isFinite(n) && n >= 0) out[k] = n;
+  }
+  return out;
+};
 
-  const upload = async (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    setUploading(true);
-    try {
-      const fd = new FormData();
-      fd.append("file", file);
-      const { data } = await api.post("/admin/upload", fd);
-      setF((cur) => ({ ...cur, img: data.url }));
-    } catch (err) {
-      toast.error(errMsg(err));
-    } finally {
-      setUploading(false);
-    }
+export const PlantForm = ({ plant, onClose, onSaved }) => {
+  const [f, setF] = useState(() => ({
+    name: plant?.name || "",
+    popular: plant?.popular || "",
+    summary: plant?.summary || "",
+    cat: plant?.cat || "monsteras",
+    tag: plant?.tag || "",
+    light: plant?.light || "",
+    water: plant?.water || "",
+    tips: plant?.tips || "",
+    img: plant?.img || "",
+    available: plant?.available !== false,
+    rare: !!plant?.rare,
+    variegated: !!plant?.variegated,
+    novidade: !!plant?.novidade,
+    featured: !!plant?.featured,
+    stock: plant?.stock ?? 0,
+    prices: toText(plant?.prices),
+    promo: !!(plant?.oldPrices && Object.keys(plant.oldPrices).length > 0),
+    oldPrices: toText(plant?.oldPrices),
+  }));
+  const [addSize, setAddSize] = useState("P");
+  const [saving, setSaving] = useState(false);
+  const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
+  const setPrice = (key, field) => (e) => setF({ ...f, [field]: { ...f[field], [key]: e.target.value } });
+
+  const addPriceSize = () => {
+    if (f.prices[addSize] !== undefined) return;
+    setF({ ...f, prices: { ...f.prices, [addSize]: "" } });
   };
 
   const save = async (e) => {
     e.preventDefault();
-    if (!f.img) return toast.error("Envie uma foto da planta");
+    if (!f.name.trim()) return toast.error("Informe o nome da planta");
+    if (!f.img) return toast.error("Escolha uma foto da planta");
     setSaving(true);
     try {
-      const body = { name: f.name, popular: f.popular, summary: f.summary, cat: f.cat, tag: f.tag, light: f.light, water: f.water, tips: f.tips, img: f.img, available: f.available, rare: f.rare, variegated: f.variegated, novidade: f.novidade, featured: f.featured, stock: Number(f.stock) || 0 };
-      if (f.id) await api.patch(`/admin/plants/${f.id}`, body);
-      else await api.post("/admin/plants", body);
-      toast.success("Planta salva");
+      const prices = toNumbers(f.prices);
+      const body = {
+        name: f.name.trim(),
+        popular: f.popular,
+        summary: f.summary,
+        cat: f.cat,
+        tag: f.tag,
+        light: f.light,
+        water: f.water,
+        tips: f.tips,
+        img: f.img,
+        available: f.available,
+        rare: f.rare,
+        variegated: f.variegated,
+        novidade: f.novidade,
+        featured: f.featured,
+        stock: Number(f.stock) || 0,
+        prices,
+        oldPrices: f.promo ? toNumbers(f.oldPrices) : {},
+      };
+      await savePlant(plant.id, body);
+      toast.success(isDemo() ? "Salvo neste navegador (modo demonstração)" : "Planta salva");
       onSaved();
     } catch (err) {
       toast.error(errMsg(err));
@@ -60,25 +100,37 @@ export const PlantForm = ({ plant, onClose, onSaved }) => {
     }
   };
 
+  const priceKeys = Object.keys(f.prices);
+  const chosenImg = f.img && f.img.includes("images/plants/") ? f.img.slice(f.img.indexOf("images/plants/") + "images/plants/".length).split(/[?#]/)[0] : "";
+
   return (
     <Dialog open={!!plant} onOpenChange={(o) => { if (!o) onClose(); }}>
       <DialogContent data-testid="plant-form-dialog" className="max-w-xl rounded-[28px] max-h-[92vh] overflow-y-auto font-body">
-        <DialogTitle className="font-display text-forest text-2xl font-normal">{f.id ? "Editar planta" : "Nova planta"}</DialogTitle>
+        <DialogTitle className="font-display text-forest text-2xl font-normal">Editar planta</DialogTitle>
         <DialogDescription className="sr-only">Formulário da planta</DialogDescription>
         <form onSubmit={save} className="space-y-4 mt-2">
-          <div className="flex gap-4 items-center">
-            <div className="w-24 h-28 shrink-0 rounded-t-full rounded-b-2xl bg-mint overflow-hidden">
-              {f.img && <img src={imgSrc(f.img)} alt="" onError={onImgError} className="w-full h-full object-cover" />}
-            </div>
-            <input ref={fileRef} type="file" accept="image/*" onChange={upload} className="hidden" data-testid="plant-image-input" />
-            <button type="button" data-testid="plant-image-upload-btn" onClick={() => fileRef.current?.click()}
-              className="flex items-center gap-2 h-11 px-5 rounded-full border border-[#203c32]/20 text-forest text-sm font-semibold hover:bg-mint transition-colors">
-              {uploading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />} {f.img ? "Trocar foto" : "Enviar foto"}
-            </button>
-          </div>
+          <Field label="Foto — escolha uma das fotos da loja">
+            <span className="block">
+              <span className="grid grid-cols-4 sm:grid-cols-6 gap-2 max-h-56 overflow-y-auto bg-mint/60 rounded-2xl p-2">
+                {LOCAL_PHOTOS.map((file) => {
+                  const url = `/images/plants/${file}`;
+                  const selected = chosenImg === file || f.img === url;
+                  return (
+                    <button key={file} type="button" data-testid={`plant-photo-${file}`} onClick={() => setF({ ...f, img: url })} aria-label={file}
+                      className={`relative aspect-square rounded-xl overflow-hidden bg-mint ${selected ? "ring-2 ring-vivo ring-offset-2" : ""}`}>
+                      <img src={imgSrc(url)} alt="" onError={onImgError} loading="lazy" className="w-full h-full object-cover" />
+                      {selected && <span className="absolute inset-0 grid place-items-center bg-black/30"><Check className="w-5 h-5 text-white" /></span>}
+                    </button>
+                  );
+                })}
+              </span>
+            </span>
+          </Field>
+
           <Field label="Nome"><input data-testid="plant-name-input" required minLength={2} value={f.name} onChange={set("name")} className={input} /></Field>
           <Field label="Nome popular"><input data-testid="plant-popular-input" value={f.popular} onChange={set("popular")} placeholder="Ex: Costela-de-Adão" className={input} /></Field>
           <Field label="Resumo de cuidados (aparece no cartão)"><textarea data-testid="plant-summary-input" rows={2} maxLength={300} value={f.summary} onChange={set("summary")} className={input} /></Field>
+
           <div className="grid grid-cols-2 gap-3">
             <Field label="Categoria">
               <select data-testid="plant-cat-select" value={f.cat} onChange={set("cat")} className={input}>
@@ -87,19 +139,50 @@ export const PlantForm = ({ plant, onClose, onSaved }) => {
             </Field>
             <Field label="Etiqueta"><input data-testid="plant-tag-input" value={f.tag} onChange={set("tag")} placeholder="Ex: Rara" className={input} /></Field>
           </div>
+
+          <Field label="Preços por tamanho (R$ — deixe vazio para remover o tamanho)">
+            <span className="block space-y-2">
+              {priceKeys.length === 0 && <span className="block text-sm text-forest/70">Sem preço — a planta aparece como “Sob consulta”.</span>}
+              {priceKeys.map((key) => (
+                <span key={key} className="flex items-center gap-2">
+                  <span className="w-20 shrink-0 text-sm text-forest font-semibold">{key}</span>
+                  <input data-testid={`plant-price-${key}`} type="number" min={0} step="0.01" value={f.prices[key]} onChange={setPrice(key, "prices")} className={input} placeholder="0,00" />
+                </span>
+              ))}
+              <span className="flex items-center gap-2">
+                <select data-testid="plant-add-size-select" value={addSize} onChange={(e) => setAddSize(e.target.value)} className={`${input} w-28`}>
+                  {ADD_SIZES.map((s) => <option key={s} value={s}>{s}</option>)}
+                </select>
+                <button type="button" data-testid="plant-add-size-btn" onClick={addPriceSize} className="h-11 px-4 rounded-full border border-[#203c32]/20 text-forest text-sm font-semibold hover:bg-mint transition-colors whitespace-nowrap">Adicionar tamanho</button>
+              </span>
+            </span>
+          </Field>
+
+          <CheckRow testid="plant-promo-checkbox" label="Em promoção (mostra o preço antigo riscado e o selo de desconto)" checked={f.promo} onChange={(v) => setF({ ...f, promo: v })} />
+          {f.promo && (
+            <Field label="Preço antigo por tamanho (R$ — o valor “de”)">
+              <span className="block space-y-2">
+                {priceKeys.map((key) => (
+                  <span key={key} className="flex items-center gap-2">
+                    <span className="w-20 shrink-0 text-sm text-forest font-semibold">{key}</span>
+                    <input data-testid={`plant-oldprice-${key}`} type="number" min={0} step="0.01" value={f.oldPrices[key] ?? ""} onChange={setPrice(key, "oldPrices")} className={input} placeholder="0,00" />
+                  </span>
+                ))}
+              </span>
+            </Field>
+          )}
+
           <Field label="Luz"><input data-testid="plant-light-input" value={f.light} onChange={set("light")} placeholder="Ex: Luz difusa, sem sol direto" className={input} /></Field>
           <Field label="Rega"><input data-testid="plant-water-input" value={f.water} onChange={set("water")} placeholder="Ex: 2x por semana" className={input} /></Field>
           <Field label="Dica de cuidado (guia completo)"><textarea data-testid="plant-tips-input" rows={3} value={f.tips} onChange={set("tips")} className={input} /></Field>
           <Field label="Mudas em estoque (mostra “restam X mudas” quando for de 1 a 5)"><input data-testid="plant-stock-input" type="number" min={0} value={f.stock} onChange={set("stock")} placeholder="Ex: 3" className={input} /></Field>
-          <label className="flex items-center gap-3 text-forest text-sm">
-            <input data-testid="plant-available-checkbox" type="checkbox" checked={f.available} onChange={(e) => setF({ ...f, available: e.target.checked })} className="w-5 h-5 accent-[#61785d]" />
-            Disponível (desmarque para mostrar como esgotada)
-          </label>
-          <Check testid="plant-featured-checkbox" label="Destaque da semana (aparece no topo do catálogo)" checked={f.featured} onChange={(v) => setF({ ...f, featured: v })} />
-          <Check testid="plant-rare-checkbox" label="Etiqueta “Rara”" checked={f.rare} onChange={(v) => setF({ ...f, rare: v })} />
-          <Check testid="plant-variegated-checkbox" label="Variegada (aparece na aba Variegadas)" checked={f.variegated} onChange={(v) => setF({ ...f, variegated: v })} />
-          <Check testid="plant-novidade-checkbox" label="Novidade (mostra o selo “Novidade” no catálogo)" checked={f.novidade} onChange={(v) => setF({ ...f, novidade: v })} />
-          <button data-testid="plant-save-btn" disabled={saving || uploading} className="w-full h-12 rounded-full bg-vivo text-white font-semibold hover:bg-forest transition-colors flex items-center justify-center gap-2">
+          <CheckRow testid="plant-available-checkbox" label="Disponível (desmarque para mostrar como esgotada)" checked={f.available} onChange={(v) => setF({ ...f, available: v })} />
+          <CheckRow testid="plant-featured-checkbox" label="Destaque da semana (aparece no topo do catálogo)" checked={f.featured} onChange={(v) => setF({ ...f, featured: v })} />
+          <CheckRow testid="plant-rare-checkbox" label="Etiqueta “Rara”" checked={f.rare} onChange={(v) => setF({ ...f, rare: v })} />
+          <CheckRow testid="plant-variegated-checkbox" label="Variegada (aparece na aba Variegadas)" checked={f.variegated} onChange={(v) => setF({ ...f, variegated: v })} />
+          <CheckRow testid="plant-novidade-checkbox" label="Novidade (mostra o selo “Novidade” no catálogo)" checked={f.novidade} onChange={(v) => setF({ ...f, novidade: v })} />
+
+          <button data-testid="plant-save-btn" disabled={saving} className="w-full h-12 rounded-full bg-vivo text-white font-semibold hover:bg-forest transition-colors flex items-center justify-center gap-2">
             {saving && <Loader2 className="w-4 h-4 animate-spin" />} Salvar
           </button>
         </form>

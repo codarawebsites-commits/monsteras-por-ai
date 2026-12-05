@@ -7,12 +7,18 @@
 export const ORIGIN_CEP = "75604-188";
 
 // Preço do frete por faixa e por maior porte do pedido (valores em R$).
-export const FREIGHT_TABLE = {
+// A tabela pode ser substituída pela que o dono salva no painel (veja
+// lib/settings.js); sem nada salvo, valem estes valores padrão.
+export let FREIGHT_TABLE = {
   A: { label: "Cidades vizinhas (até ~60 km)", cities: "Morrinhos, Pontalina e região", P: 9.9, M: 14.9, G: 19.9, GG: 29.9 },
   B: { label: "Até ~120 km", cities: "Itumbiara, Caldas Novas, Acreúna", P: 14.9, M: 19.9, G: 24.9, GG: 39.9 },
   C: { label: "Até ~200 km", cities: "Rio Verde, Goiânia, Quirinópolis, Santa Helena de Goiás", P: 19.9, M: 24.9, G: 34.9, GG: 49.9 },
   D: { label: "Acima de ~200 km", cities: "Jataí, Catalão, Anápolis, Uberlândia e demais localidades", P: 24.9, M: 34.9, G: 44.9, GG: 59.9 },
 };
+
+export function setFreightTable(table) {
+  if (table && typeof table === "object") FREIGHT_TABLE = { ...FREIGHT_TABLE, ...table };
+}
 
 // Variantes que não são tamanho (cuia/tutor) equivalem a um porte para o frete.
 export const VARIANT_TIER = { P: "P", M: "M", G: "G", GG: "GG", Cuia: "M", Tutor: "G", "Tutor G": "G" };

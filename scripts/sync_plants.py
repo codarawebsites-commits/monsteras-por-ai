@@ -8,27 +8,14 @@ from dotenv import load_dotenv  # noqa: E402
 
 load_dotenv("/app/backend/.env")
 from motor.motor_asyncio import AsyncIOMotorClient  # noqa: E402
-from seed_extra import SEED, REMOVED  # noqa: E402
-
-FIELDS = ("popular", "summary", "rare", "variegated", "novidade", "img", "name", "order", "tag", "tips", "light", "water",
-          "prices", "oldPrices", "note", "pot", "potGuide")
+from sync_logic import run_sync  # noqa: E402
 
 
 async def main():
     db = AsyncIOMotorClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
-    for p in SEED:
-        existing = await db.plants.find_one({"id": p["id"]})
-        if existing is None:
-            await db.plants.insert_one(dict(p))
-        else:
-            upd = {k: p.get(k) for k in FIELDS}
-            for k in ("stock", "featured"):
-                if k not in existing and k in p:
-                    upd[k] = p[k]
-            await db.plants.update_one({"id": p["id"]}, {"$set": upd})
-    for rid in REMOVED:
-        await db.plants.update_one({"id": rid}, {"$set": {"deleted": True}})
-    print(await db.plants.count_documents({"deleted": {"$ne": True}}))
+    summary = await run_sync(db)
+    print(f"inseridas: {summary['inserted']} | atualizadas: {summary['updated']} | removidas: {summary['removed']}")
+    print(summary["active"])
 
 
 asyncio.run(main())

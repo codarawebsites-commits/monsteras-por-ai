@@ -1,6 +1,7 @@
 import os
 import uuid
 import json
+import hmac
 import logging
 import asyncio
 from datetime import datetime, timezone
@@ -15,6 +16,7 @@ from emergentintegrations.llm.chat import LlmChat, UserMessage, TextDelta, Strea
 from auth import verify_password, create_access_token, make_current_admin, seed_admin
 from storage import put_object, get_object, init_storage, APP_NAME
 from seed_extra import SEED
+from sync_logic import run_sync
 
 log = logging.getLogger("shop")
 Cat = Literal["monsteras", "anthurios", "philodendros", "alocasias", "begonias", "outras"]
@@ -69,6 +71,95 @@ class PlantPatch(BaseModel):
 class LoginIn(BaseModel):
     email: str
     password: str
+
+
+class AdminLoginIn(BaseModel):
+    username: str = ""
+    password: str = ""
+
+
+class OrderItemIn(BaseModel):
+    plantId: str = ""
+    name: str = Field(min_length=1, max_length=120)
+    size: str = Field(default="", max_length=20)
+    qty: int = Field(default=1, ge=1)
+    price: float = Field(default=0, ge=0)
+
+
+class OrderIn(BaseModel):
+    customerName: str = Field(min_length=2, max_length=120)
+    customerPhone: str = Field(default="", max_length=30)
+    items: list[OrderItemIn] = Field(min_length=1)
+    status: Literal["Novo", "Pago", "Enviado", "Entregue"] = "Novo"
+    notes: str = Field(default="", max_length=500)
+    date: str = Field(default="", max_length=10)
+
+
+class OrderPatch(BaseModel):
+    customerName: Optional[str] = None
+    customerPhone: Optional[str] = None
+    items: Optional[list[OrderItemIn]] = None
+    status: Optional[Literal["Novo", "Pago", "Enviado", "Entregue"]] = None
+    notes: Optional[str] = None
+    date: Optional[str] = None
+
+
+# Configurações da loja (editadas no painel do dono). Valores padrão = os que
+# hoje vivem fixos no frontend (freight.js / plants.js STORE). A loja pública
+# lê GET /api/admin/settings e usa estes valores, caindo para o padrão quando
+# nada foi salvo. NUNCA inclua chave Pix aqui: ela é enviada pelo dono no chat.
+DEFAULT_SETTINGS = {
+    "whatsapp": "5564992998746",
+    "whatsappDisplay": "(64) 99299-8746",
+    "whatsapp2": "5511970747615",
+    "whatsapp2Display": "(11) 97074-7615",
+    "freight": {
+        "A": {"label": "Cidades vizinhas (até ~60 km)", "cities": "Morrinhos, Pontalina e região", "P": 9.9, "M": 14.9, "G": 19.9, "GG": 29.9},
+        "B": {"label": "Até ~120 km", "cities": "Itumbiara, Caldas Novas, Acreúna", "P": 14.9, "M": 19.9, "G": 24.9, "GG": 39.9},
+        "C": {"label": "Até ~200 km", "cities": "Rio Verde, Goiânia, Quirinópolis, Santa Helena de Goiás", "P": 19.9, "M": 24.9, "G": 34.9, "GG": 49.9},
+        "D": {"label": "Acima de ~200 km", "cities": "Jataí, Catalão, Anápolis, Uberlândia e demais localidades", "P": 24.9, "M": 34.9, "G": 44.9, "GG": 59.9},
+    },
+    "freePickup": True,
+    # Lembrete de carrinho abandonado: só o modelo da mensagem e liga/desliga.
+    # O envio automático precisa da API do WhatsApp Business (não conectada).
+    "cartReminder": {
+        "enabled": False,
+        "message": "Oi! Você deixou umas mudinhas no carrinho da Monsteras por aí 🌿 Quer finalizar seu pedido? Chama a gente no WhatsApp!",
+    },
+}
+
+
+class SettingsIn(BaseModel):
+    whatsapp: Optional[str] = None
+    whatsappDisplay: Optional[str] = None
+    whatsapp2: Optional[str] = None
+    whatsapp2Display: Optional[str] = None
+    freight: Optional[dict] = None
+    freePickup: Optional[bool] = None
+    cartReminder: Optional[dict] = None
+
+
+# Usuário do painel do dono (não é segredo; a senha é a variável ADMIN_PASSWORD).
+ADMIN_USERNAME = "monsteras"
+
+
+def _admin_password():
+    # Senha do painel, lida da variável de ambiente ADMIN_PASSWORD.
+    # None = não configurada (o painel abre em modo demonstração).
+    return os.environ.get("ADMIN_PASSWORD")
+
+
+async def admin_simple(request: Request):
+    """Proteção simples do painel: o token é a própria senha do admin,
+    enviada no header Authorization: Bearer <senha>."""
+    pw = _admin_password()
+    if not pw:
+        raise HTTPException(503, "Senha do admin não configurada")
+    header = request.headers.get("Authorization", "")
+    token = header[7:] if header.startswith("Bearer ") else ""
+    if not token or not hmac.compare_digest(token, pw):
+        raise HTTPException(401, "Não autorizado")
+    return {"admin": True}
 
 
 class ChatIn(BaseModel):
@@ -161,6 +252,94 @@ def build_router(db) -> APIRouter:
         if not res.matched_count:
             raise HTTPException(404, "Planta não encontrada")
         return {"ok": True}
+
+    # --- Painel do dono (token simples: a senha do admin) ---
+    @r.post("/admin/login")
+    async def admin_login(body: AdminLoginIn):
+        pw = _admin_password()
+        if not pw:
+            raise HTTPException(503, "Senha do admin não configurada")
+        if body.username != ADMIN_USERNAME or not hmac.compare_digest(body.password, pw):
+            raise HTTPException(401, "Usuário ou senha incorretos")
+        return {"token": body.password}
+
+    @r.put("/plants/{pid}")
+    async def update_plant_simple(pid: str, body: PlantPatch, _=Depends(admin_simple)):
+        changes = {k: v for k, v in body.model_dump().items() if v is not None}
+        res = await db.plants.find_one_and_update({"id": pid, "deleted": {"$ne": True}}, {"$set": changes}, projection={"_id": 0}, return_document=True)
+        if not res:
+            raise HTTPException(404, "Planta não encontrada")
+        return res
+
+    @r.get("/admin/settings")
+    async def get_settings():
+        doc = await db.meta.find_one({"key": "admin_settings"}, {"_id": 0})
+        stored = (doc or {}).get("value") or {}
+        merged = {**DEFAULT_SETTINGS, **stored}
+        merged["freight"] = {**DEFAULT_SETTINGS["freight"], **(stored.get("freight") or {})}
+        return merged
+
+    @r.put("/admin/settings")
+    async def put_settings(body: SettingsIn, _=Depends(admin_simple)):
+        changes = {k: v for k, v in body.model_dump().items() if v is not None}
+        doc = await db.meta.find_one({"key": "admin_settings"}, {"_id": 0})
+        stored = (doc or {}).get("value") or {}
+        merged = {**DEFAULT_SETTINGS, **stored, **changes}
+        if "freight" in changes:
+            merged["freight"] = {**DEFAULT_SETTINGS["freight"], **stored.get("freight", {}), **changes["freight"]}
+        await db.meta.update_one({"key": "admin_settings"}, {"$set": {"value": merged}}, upsert=True)
+        return merged
+
+    @r.post("/admin/sync")
+    async def admin_sync(_=Depends(admin_simple)):
+        """Sincroniza o banco com os dados de seed (preços, imagens, notas,
+        potes) — o mesmo trabalho do script scripts/sync_plants.py, mas
+        rodando no próprio backend, sem precisar do Shell do Render."""
+        try:
+            return await run_sync(db)
+        except Exception as e:
+            log.error("Admin sync failed: %s", e)
+            raise HTTPException(500, "A sincronização falhou. Tente novamente.")
+
+    # --- Pedidos (painel v3): registrados pelo dono a partir do WhatsApp ---
+    def _order_total(items):
+        total = 0.0
+        for it in items or []:
+            total += float(it.get("price") or 0) * int(it.get("qty") or 0)
+        return round(total, 2)
+
+    @r.get("/admin/orders")
+    async def list_orders(_=Depends(admin_simple)):
+        docs = await db.orders.find({}, {"_id": 0}).sort("createdAt", -1).to_list(500)
+        return docs
+
+    @r.post("/admin/orders")
+    async def create_order(body: OrderIn, _=Depends(admin_simple)):
+        items = [it.model_dump() for it in body.items]
+        doc = {
+            "id": str(uuid.uuid4()),
+            "customerName": body.customerName,
+            "customerPhone": body.customerPhone,
+            "items": items,
+            "status": body.status,
+            "notes": body.notes,
+            "date": body.date or datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+            "total": _order_total(items),
+            "createdAt": datetime.now(timezone.utc).isoformat(),
+        }
+        await db.orders.insert_one(dict(doc))
+        return doc
+
+    @r.put("/admin/orders/{oid}")
+    async def update_order(oid: str, body: OrderPatch, _=Depends(admin_simple)):
+        changes = {k: v for k, v in body.model_dump().items() if v is not None}
+        if "items" in changes:
+            changes["items"] = [it.model_dump() if hasattr(it, "model_dump") else it for it in changes["items"]]
+            changes["total"] = _order_total(changes["items"])
+        res = await db.orders.find_one_and_update({"id": oid}, {"$set": changes}, projection={"_id": 0}, return_document=True)
+        if not res:
+            raise HTTPException(404, "Pedido não encontrado")
+        return res
 
     @r.post("/admin/upload")
     async def upload(file: UploadFile = File(...), _=Depends(admin)):

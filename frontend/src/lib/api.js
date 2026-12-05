@@ -5,7 +5,9 @@ export const api = axios.create({ baseURL: `${BACKEND}/api` });
 
 api.interceptors.request.use((cfg) => {
   const t = localStorage.getItem("mpa_token");
-  if (t) cfg.headers.Authorization = `Bearer ${t}`;
+  // Não sobrescreve um Authorization já definido (o painel do dono usa o
+  // próprio header com o token simples do admin).
+  if (t && !cfg.headers.Authorization) cfg.headers.Authorization = `Bearer ${t}`;
   return cfg;
 });
 
