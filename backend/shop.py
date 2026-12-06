@@ -25,6 +25,8 @@ Cat = Literal["monsteras", "anthurios", "philodendros", "alocasias", "begonias",
 class PlantIn(BaseModel):
     name: str = Field(min_length=2, max_length=80)
     cat: Cat
+    genus: str = Field(default="", max_length=40)
+    genusLabel: str = Field(default="", max_length=60)
     tag: str = Field(default="", max_length=40)
     popular: str = Field(default="", max_length=120)
     summary: str = Field(default="", max_length=300)
@@ -48,6 +50,8 @@ class PlantIn(BaseModel):
 class PlantPatch(BaseModel):
     name: Optional[str] = None
     cat: Optional[Cat] = None
+    genus: Optional[str] = None
+    genusLabel: Optional[str] = None
     tag: Optional[str] = None
     popular: Optional[str] = None
     summary: Optional[str] = None
@@ -232,7 +236,7 @@ def build_router(db) -> APIRouter:
         return await db.plants.find({"deleted": {"$ne": True}}, {"_id": 0}).sort("order", 1).to_list(500)
 
     @r.post("/admin/plants")
-    async def create_plant(body: PlantIn, _=Depends(admin)):
+    async def create_plant(body: PlantIn, _=Depends(admin_simple)):
         last = await db.plants.find_one({}, {"order": 1}, sort=[("order", -1)])
         doc = {"id": str(uuid.uuid4()), **body.model_dump(), "order": (last or {}).get("order", 0) + 1}
         await db.plants.insert_one(dict(doc))
@@ -342,7 +346,7 @@ def build_router(db) -> APIRouter:
         return res
 
     @r.post("/admin/upload")
-    async def upload(file: UploadFile = File(...), _=Depends(admin)):
+    async def upload(file: UploadFile = File(...), _=Depends(admin_simple)):
         ext = ALLOWED.get(file.content_type or "")
         if not ext:
             raise HTTPException(400, "Envie uma imagem JPG, PNG, WEBP ou HEIC")

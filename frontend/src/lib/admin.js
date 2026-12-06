@@ -17,6 +17,7 @@ export const ADMIN_DEMO_KEY = "mpa_admin_demo";
 const DEMO_OVERRIDES_KEY = "mpa_admin_demo_overrides_v1";
 const DEMO_SETTINGS_KEY = "mpa_admin_demo_settings_v1";
 const DEMO_ORDERS_KEY = "mpa_admin_demo_orders_v3";
+const DEMO_CREATED_KEY = "mpa_admin_demo_created_v1";
 
 // Credenciais do modo demonstração, injetadas SÓ na hora do build da prévia
 // (REACT_APP_DEMO_ADMIN_USER / REACT_APP_DEMO_ADMIN_PASS). Nunca aparecem
@@ -128,9 +129,41 @@ export function loadDemoSettings() {
   }
 }
 
+// --- Plantas criadas em modo demonstração (só neste navegador) ---
+// A planta criada no painel precisa aparecer no catálogo da loja na prévia:
+// o catálogo (Catalog.jsx) lê esta lista quando está em demonstração.
+export function loadDemoCreatedPlants() {
+  try {
+    const list = JSON.parse(localStorage.getItem(DEMO_CREATED_KEY) || "[]");
+    return Array.isArray(list) ? list : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveDemoCreatedPlants(list) {
+  try {
+    localStorage.setItem(DEMO_CREATED_KEY, JSON.stringify(list));
+  } catch {}
+}
+
+function saveDemoCreatedPlant(plant) {
+  const list = loadDemoCreatedPlants();
+  const i = list.findIndex((p) => p.id === plant.id);
+  if (i >= 0) list[i] = { ...list[i], ...plant };
+  else list.push(plant);
+  saveDemoCreatedPlants(list);
+  return plant;
+}
+
 // --- Plantas ---
 export async function savePlant(id, patch) {
   if (isDemo()) {
+    // Planta criada em demonstração: edita a planta criada, não o override.
+    if (String(id || "").startsWith("demo-")) {
+      saveDemoCreatedPlant({ id, ...patch });
+      return { ...patch, id };
+    }
     saveDemoOverride(id, patch);
     return { ...patch, id };
   }
@@ -138,16 +171,89 @@ export async function savePlant(id, patch) {
   return data;
 }
 
+// Cria uma planta nova. No modo real, POST /admin/plants (token simples);
+// em demonstração, salva na lista de criadas deste navegador.
+export async function createPlant(body) {
+  if (isDemo()) {
+    const created = {
+      ...body,
+      id: `demo-${Date.now().toString(36)}`,
+      createdAt: new Date().toISOString(),
+    };
+    saveDemoCreatedPlant(created);
+    return created;
+  }
+  const { data } = await api.post("/admin/plants", body, { headers: adminHeaders() });
+  return data;
+}
+
+// Foto da planta enviada do aparelho. No modo real, sobe para o backend
+// (POST /admin/upload, token simples) e devolve a URL servida por ele.
+// Em demonstração não há backend novo publicado: a foto é reduzida no
+// navegador (máx. 800 px, JPEG) e guardada como data URL na planta —
+// nunca finge que subiu para o servidor.
+export async function uploadPhoto(file) {
+  if (!file) throw new Error("Escolha uma foto");
+  if (isDemo()) {
+    return fileToDataUrl(file, 800);
+  }
+  const form = new FormData();
+  form.append("file", file);
+  const { data } = await api.post("/admin/upload", form, { headers: adminHeaders() });
+  return data.url;
+}
+
+// Reduz a imagem no navegador e devolve uma data URL JPEG.
+// Serve para a foto enviada em modo demonstração caber no localStorage.
+function fileToDataUrl(file, maxDim = 800) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("Não consegui ler essa foto"));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error("Não consegui abrir essa foto"));
+      img.onload = () => {
+        const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+        const w = Math.max(1, Math.round(img.width * scale));
+        const h = Math.max(1, Math.round(img.height * scale));
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+        canvas.toBlob(
+          (blob) => {
+            if (!blob) return reject(new Error("Não consegui processar essa foto"));
+            const r2 = new FileReader();
+            r2.onerror = () => reject(new Error("Não consegui processar essa foto"));
+            r2.onload = () => resolve(String(r2.result));
+            r2.readAsDataURL(blob);
+          },
+          "image/jpeg",
+          0.82
+        );
+      };
+      img.src = String(reader.result);
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
 // Carrega o catálogo real da API; se o backend não responder, usa as plantas
-// do frontend como segurança. As edições de demonstração são aplicadas por cima.
+// do frontend como segurança. As edições de demonstração são aplicadas por cima
+// e as plantas criadas em demonstração entram no fim da lista.
 export async function loadAdminPlants() {
+  let list;
   try {
     const r = await api.get("/plants");
-    const list = (Array.isArray(r.data) ? r.data : []).map((p) => withExtras(p, p.img));
-    return applyDemoOverrides(list);
+    list = (Array.isArray(r.data) ? r.data : []).map((p) => withExtras(p, p.img));
   } catch {
-    return applyDemoOverrides(PLANTS.map(withExtras));
+    list = PLANTS.map(withExtras);
   }
+  const withOv = applyDemoOverrides(list);
+  const created = loadDemoCreatedPlants()
+    .map((p) => withExtras(p, p.img))
+    .filter((p) => !withOv.some((q) => q.id === p.id));
+  return [...withOv, ...applyDemoOverrides(created)];
 }
 
 // --- Configurações da loja ---

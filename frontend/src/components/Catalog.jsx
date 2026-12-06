@@ -5,6 +5,7 @@ import { CareDialog } from "./CareDialog";
 import { PlantCard as Card } from "./PlantCard";
 import { CATEGORIES, GENERA, PLANTS, STORE, USES, withExtras } from "../data/plants";
 import { api } from "../lib/api";
+import { isDemo, loadDemoCreatedPlants } from "../lib/admin";
 
 export const Catalog = () => {
   const [cat, setCat] = useState("todas");
@@ -14,6 +15,10 @@ export const Catalog = () => {
   const [care, setCare] = useState(null);
   const [visibleCount, setVisibleCount] = useState(16);
   useEffect(() => {
+    // Plantas criadas no painel em modo demonstração: ficam só neste
+    // navegador, mas aparecem no catálogo da prévia para o dono conferir.
+    const demoCreated = () =>
+      isDemo() ? loadDemoCreatedPlants().map((p) => withExtras(p, p.img)) : [];
     api.get("/plants").then((r) => {
       if (!Array.isArray(r.data)) return;
       const savedById = new Map(r.data.map((p) => [p.id, p]));
@@ -23,8 +28,12 @@ export const Catalog = () => {
         return withExtras(saved ? { ...p, available: saved.available ?? p.available, stock: saved.stock ?? p.stock } : p, saved?.img);
       });
       const additions = r.data.filter((p) => !curatedIds.has(p.id)).map(withExtras);
-      setPlants([...curated, ...additions]);
-    }).catch(() => {});
+      const seen = new Set([...curated, ...additions].map((p) => p.id));
+      const created = demoCreated().filter((p) => !seen.has(p.id));
+      setPlants([...curated, ...additions, ...created]);
+    }).catch(() => {
+      if (isDemo()) setPlants([...PLANTS.map(withExtras), ...demoCreated()]);
+    });
   }, []);
   useEffect(() => {
     const on = (e) => { setCat(e.detail); setGenus(null); };

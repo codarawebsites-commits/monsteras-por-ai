@@ -183,8 +183,10 @@ const GENUS_BY_FIRST_WORD = {
   syngonium: "syngonium", calathea: "calathea", samambaia: "samambaia",
   jiboia: "jiboia", ficus: "ficus",
 };
+// Gênero escolhido no painel (p.genus) vale primeiro; sem ele, deriva do
+// nome como antes. Gênero novo (sem banner) continua valendo para o filtro.
 export const genusOf = (p) =>
-  GENUS_BY_ID[p.id] || GENUS_BY_FIRST_WORD[(p.name || "").split(" ")[0].toLowerCase()] || null;
+  p.genus || GENUS_BY_ID[p.id] || GENUS_BY_FIRST_WORD[(p.name || "").split(" ")[0].toLowerCase()] || null;
 
 // Gêneros com banner na seção Coleções (ordem: os que o Víctor priorizou primeiro).
 // photo: foto representativa do gênero (arquivo local quando existe).

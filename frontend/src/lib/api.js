@@ -13,6 +13,8 @@ api.interceptors.request.use((cfg) => {
 
 export const imgSrc = (img) => {
   if (!img) return "";
+  // Foto enviada no modo demonstração: data URL gerada no navegador.
+  if (img.startsWith("data:")) return img;
   if (typeof img === "string") {
     // Qualquer caminho que contenha images/plants/<arquivo> vira o arquivo
     // local — vale para URLs da API, caminhos de prévia e do backend.

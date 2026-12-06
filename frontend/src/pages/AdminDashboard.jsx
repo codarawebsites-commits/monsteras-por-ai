@@ -4,7 +4,7 @@ import { Pencil, LogOut, ExternalLink, Search, Save, Loader2, MessageCircle, Plu
 import { toast } from "sonner";
 import { Logo } from "../components/Logo";
 import { Switch } from "../components/ui/switch";
-import { GENERA, genusOf } from "../data/plants";
+import { GENERA, PLANTS, genusOf, withExtras } from "../data/plants";
 import { errMsg, imgSrc, onImgError } from "../lib/api";
 import { brl } from "../lib/format";
 import {
@@ -483,10 +483,31 @@ export default function AdminDashboard() {
   const nav = useNavigate();
   const [plants, setPlants] = useState(null);
   const [editing, setEditing] = useState(null);
+  const [creating, setCreating] = useState(false);
   const [tab, setTab] = useState("plantas");
   const [query, setQuery] = useState("");
   const [genus, setGenus] = useState("todas");
   const demo = isDemo();
+
+  // Nome da planta de cada foto local — o seletor de foto do formulário
+  // mostra a planta (não uma grade anônima). Vem das plantas carregadas
+  // (API, com as fotos resolvidas) e, por segurança, do catálogo local.
+  const photoLabels = useMemo(() => {
+    const map = {};
+    const addFrom = (list) => {
+      (list || []).forEach((p) => {
+        const img = p?.img;
+        if (!img || typeof img !== "string") return;
+        const idx = img.indexOf("images/plants/");
+        if (idx < 0) return;
+        const file = img.slice(idx + "images/plants/".length).split(/[?#]/)[0];
+        if (file && !map[file]) map[file] = p.name;
+      });
+    };
+    addFrom(plants);
+    addFrom(PLANTS.map(withExtras));
+    return map;
+  }, [plants]);
 
   const load = useCallback(() => {
     loadAdminPlants().then(setPlants).catch(() => setPlants([]));
@@ -591,6 +612,9 @@ export default function AdminDashboard() {
                 <Search className="w-4 h-4 text-forest/50 absolute left-4 top-1/2 -translate-y-1/2" />
                 <input data-testid="admin-search-input" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar planta…" className={`${input} pl-11`} />
               </div>
+              <button data-testid="admin-new-plant-btn" onClick={() => setCreating(true)} className="h-12 px-5 rounded-full bg-vivo text-white text-sm font-semibold hover:bg-forest transition-colors flex items-center gap-1.5 shrink-0">
+                <Plus className="w-4 h-4" /> Nova planta
+              </button>
             </div>
             <div className="flex gap-2 mt-3 overflow-x-auto pb-1">
               <button data-testid="admin-genus-todas" onClick={() => setGenus("todas")} className={`h-9 px-4 rounded-full text-xs font-semibold whitespace-nowrap ${genus === "todas" ? "bg-forest text-white" : "bg-white text-forest border border-[#203c32]/15"}`}>Todas</button>
@@ -615,7 +639,15 @@ export default function AdminDashboard() {
         {tab === "pagamento" && <PaymentTab />}
         {tab === "config" && <div className="mt-4"><SettingsTab /></div>}
       </main>
-      {editing && <PlantForm plant={editing} onClose={() => setEditing(null)} onSaved={() => { setEditing(null); load(); }} />}
+      {(editing || creating) && (
+        <PlantForm
+          plant={editing}
+          isNew={creating}
+          photoLabels={photoLabels}
+          onClose={() => { setEditing(null); setCreating(false); }}
+          onSaved={() => { setEditing(null); setCreating(false); load(); }}
+        />
+      )}
     </div>
   );
 }
